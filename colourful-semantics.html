@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Colourful Semantics Sentence Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#F1F7FC; --panel:#FFFFFF; --ink:#1E2A38; --soft:#5B6B7C; --line:#D5E2EE;
+  --who:#E8731A; --who-f:#FDE6D2;
+  --doing:#C99F00; --doing-f:#FFF4BF;
+  --what:#2E9E4A; --what-f:#DCF2E0;
+  --where:#2C7BD6; --where-f:#DAE9FB;
+  --when:#8A5A2E; --when-f:#F0E2D2;
+  --like:#9447C9; --like-f:#EFE0FA;
+  --why:#D63A3A; --why-f:#FBDCDC;
+  --btn:#2C7BD6; --btn-ink:#FFFFFF;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#14202B; --panel:#1C2B38; --ink:#EEF3F8; --soft:#A9B8C7; --line:#2E4152;
+    --who-f:#4A2A12; --doing-f:#43380A; --what-f:#143A1F; --where-f:#13304F;
+    --when-f:#3A2818; --like-f:#33194A; --why-f:#4A1A1A; --doing:#E8C21A;
+    --btn:#4C95E6;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14202B; --panel:#1C2B38; --ink:#EEF3F8; --soft:#A9B8C7; --line:#2E4152;
+  --who-f:#4A2A12; --doing-f:#43380A; --what-f:#143A1F; --where-f:#13304F;
+  --when-f:#3A2818; --like-f:#33194A; --why-f:#4A1A1A; --doing:#E8C21A;
+  --btn:#4C95E6;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Lexend","Century Gothic","Trebuchet MS",Arial,sans-serif;line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding:1.25rem 1rem 3rem}
+header h1{font-size:clamp(1.7rem,4vw,2.4rem);margin:0;line-height:1.15;font-weight:700}
+header p{margin:.25rem 0 0;color:var(--soft);font-size:.95rem}
+
+/* Tabs */
+.tabs{display:flex;gap:.5rem;overflow-x:auto;padding:1rem 0 .75rem;scrollbar-width:thin}
+.tab{flex:0 0 auto;display:flex;align-items:center;gap:.5rem;border:2px solid var(--line);
+  background:var(--panel);color:var(--ink);font:inherit;font-weight:500;font-size:.95rem;
+  padding:.5rem .85rem .5rem .5rem;border-radius:999px;cursor:pointer}
+.tab .dot{width:1.9rem;height:1.9rem;border-radius:50%;display:grid;place-items:center;
+  color:#fff;font-weight:700;font-size:.95rem;background:var(--tc)}
+.tab[aria-selected="true"]{border-color:var(--tc);box-shadow:0 0 0 3px color-mix(in srgb,var(--tc) 30%,transparent)}
+.tab:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--btn);outline-offset:3px}
+.tabgroup-label{flex:0 0 auto;align-self:center;color:var(--soft);font-size:.85rem;padding:0 .25rem 0 .5rem}
+
+/* Panel */
+.panel{background:var(--panel);border:2px solid var(--line);border-radius:22px;padding:1.25rem clamp(1rem,3vw,2rem) 1.5rem}
+.intro{font-size:clamp(1.2rem,2.6vw,1.5rem);font-weight:500;margin:0 0 1rem}
+
+/* Sentence strip: the hero */
+.strip{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.75rem;padding:.5rem 0 1rem}
+.card{--c:var(--who);--f:var(--who-f);position:relative;background:var(--f);border:4px solid var(--c);
+  border-radius:16px;padding:.5rem .6rem .6rem;min-width:9.5rem;display:flex;flex-direction:column;align-items:center}
+.card .q{font-size:.9rem;font-weight:700;color:var(--ink);margin-bottom:.15rem}
+.card .pic{font-size:2.6rem;line-height:1.1;height:3rem;display:grid;place-items:center}
+.card .pic.empty{opacity:.35}
+.selwrap{position:relative;width:100%}
+.selwrap::after{content:"▾";position:absolute;right:.55rem;top:50%;transform:translateY(-50%);pointer-events:none;font-size:1.1rem;color:var(--ink)}
+select{appearance:none;-webkit-appearance:none;width:100%;font:inherit;font-size:1.15rem;font-weight:500;
+  color:var(--ink);background:var(--panel);border:2px solid var(--c);border-radius:10px;
+  padding:.45rem 1.9rem .45rem .6rem;cursor:pointer}
+.fixed{font-size:1.25rem;font-weight:700;padding:.45rem .6rem;min-height:2.6rem}
+.mv{display:flex;gap:.4rem;margin-top:.45rem}
+.mv button{font:inherit;font-size:1rem;width:2.4rem;height:2.1rem;border-radius:8px;border:2px solid var(--c);
+  background:var(--panel);color:var(--ink);cursor:pointer}
+.mv button:disabled{opacity:.3;cursor:default}
+.stop{font-size:3rem;font-weight:700;line-height:1;padding:0 .2rem .4rem}
+.r-who{--c:var(--who);--f:var(--who-f)} .r-doing,.r-aux{--c:var(--doing);--f:var(--doing-f)}
+.r-what{--c:var(--what);--f:var(--what-f)} .r-where{--c:var(--where);--f:var(--where-f)}
+.r-when{--c:var(--when);--f:var(--when-f)} .r-like{--c:var(--like);--f:var(--like-f)}
+.r-why{--c:var(--why);--f:var(--why-f)}
+
+/* Read-back line */
+.readback{font-size:clamp(1.35rem,3.2vw,1.9rem);font-weight:500;line-height:1.7;margin:.25rem 0 1rem;
+  padding:.75rem 1rem;border-radius:14px;background:var(--bg)}
+.readback span{border-bottom:5px solid var(--c);padding:0 .1rem}
+.readback .gap{color:var(--soft)}
+
+.actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1rem}
+.actions button{font:inherit;font-size:1.05rem;font-weight:500;border-radius:12px;padding:.6rem 1.1rem;cursor:pointer;
+  border:2px solid var(--btn);background:var(--panel);color:var(--ink)}
+.actions button.primary{background:var(--btn);color:var(--btn-ink)}
+
+.check{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
+.check li{display:flex;align-items:center;gap:.4rem;border:2px solid var(--c);background:var(--f);
+  border-radius:999px;padding:.25rem .75rem;font-size:.95rem}
+.check li .tick{font-weight:700;width:1.1rem;text-align:center}
+.checktitle{font-weight:700;margin:0 0 .5rem}
+
+.cheer{min-height:2.2rem;font-size:1.25rem;font-weight:700;margin:1rem 0 0}
+.hint{margin:.75rem 0 0;padding:.6rem .9rem;border-radius:12px;border:2px dashed var(--doing);font-size:1.05rem}
+@media (prefers-reduced-motion:no-preference){
+  .cheer.pop{animation:pop .5s ease-out}
+  @keyframes pop{0%{transform:scale(.7);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+}
+
+details{margin-top:1.25rem;border-top:2px solid var(--line);padding-top:.75rem;color:var(--soft)}
+summary{cursor:pointer;font-weight:500;color:var(--ink)}
+details p{margin:.4rem 0}
+.key{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
+.key span{border:3px solid var(--c);background:var(--f);color:var(--ink);border-radius:8px;padding:.1rem .5rem;font-size:.85rem;font-weight:500}
+footer{color:var(--soft);font-size:.85rem;margin-top:1rem}
+@media (max-width:520px){.card{min-width:calc(50% - .5rem);flex:1 1 calc(50% - .5rem)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Build a sentence</h1>
+    <p>Colourful Semantics for Nova Education Trust academies. Pick a word for each colour, then read your sentence.</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Stages and challenges" id="tabs"></nav>
+
+  <main class="panel" role="tabpanel" id="panel" aria-live="polite"></main>
+
+  <footer>Colourful Semantics was developed by speech and language therapist Alison Bryan. Follow any individual advice from a child's speech and language therapist.</footer>
+</div>
+
+<script>
+// ---------- Word banks (first items are used on the earliest stages) ----------
+const WHO = [
+  {e:"👦",t:"the boy"},{e:"👧",t:"the girl"},{e:"🐶",t:"the dog"},{e:"🐱",t:"the cat"},
+  {e:"👶",t:"the baby"},{e:"🧑‍🏫",t:"the teacher"},{e:"🐵",t:"the monkey"},
+  {e:"🧒🧒",t:"the children",pl:true},{e:"🦖",t:"the dinosaur"},{e:"👵",t:"Grandma"}
+];
+const DOING_SIMPLE = [
+  {e:"🏃",t:"running"},{e:"🦘",t:"jumping"},{e:"😴",t:"sleeping"},{e:"💃",t:"dancing"},{e:"😋",t:"eating"}
+];
+const DOING = [
+  {e:"🦶",t:"kicking"},{e:"😋",t:"eating"},{e:"📖",t:"reading"},{e:"🤾",t:"throwing"},
+  {e:"🎨",t:"painting"},{e:"🤲",t:"holding"},{e:"🧽",t:"washing"},{e:"✏️",t:"drawing"},
+  {e:"🧤",t:"catching"},{e:"🏃",t:"chasing"}
+];
+const WHAT = [
+  {e:"⚽",t:"ball"},{e:"🍎",t:"apple"},{e:"📖",t:"book"},{e:"🎂",t:"cake"},{e:"🪁",t:"kite"},
+  {e:"🚗",t:"car"},{e:"🍌",t:"banana"},{e:"🧸",t:"teddy"},{e:"☂️",t:"umbrella"},{e:"🥪",t:"sandwich"}
+];
+const WHERE = [
+  {e:"🌳",t:"in the park"},{e:"🏫",t:"at school"},{e:"🌷",t:"in the garden"},{e:"🏖️",t:"at the beach"},
+  {e:"🍳",t:"in the kitchen"},{e:"🚌",t:"on the bus"},{e:"🦁",t:"at the zoo"},{e:"🖍️",t:"in the classroom"},
+  {e:"🌲",t:"under a tree"},{e:"❄️",t:"in the snow"}
+];
+const WHEN = [
+  {e:"🌅",t:"in the morning"},{e:"🍽️",t:"after lunch"},{e:"🛝",t:"at playtime"},{e:"📅",t:"on Monday"},
+  {e:"☀️",t:"today"},{e:"🌙",t:"at night"},{e:"🎒",t:"after school"},{e:"🔁",t:"every day"},
+  {e:"🎈",t:"on my birthday"},{e:"🌞",t:"in the summer"}
+];
+const LIKE = [
+  {e:"🔴",t:"red"},{e:"🐘",t:"big"},{e:"🐜",t:"tiny"},{e:"✨",t:"shiny"},{e:"🟣",t:"spotty"},
+  {e:"🔵",t:"blue"},{e:"🟠",t:"orange"},{e:"☁️",t:"soft"},{e:"😂",t:"funny"},{e:"🏔️",t:"enormous"}
+];
+const WHY = [
+  {e:"🥳",t:"because it is fun"},{e:"☀️",t:"because it is sunny"},{e:"🛝",t:"because it is playtime"},
+  {e:"🎉",t:"because it is a special day"},{e:"🤩",t:"because it is exciting"},{e:"🍽️",t:"because it is lunchtime"},
+  {e:"🎂",t:"because it is a birthday"},{e:"🏆",t:"because they want to win"},{e:"😊",t:"because it makes everyone smile"},
+  {e:"🏖️",t:"because it is the holidays"}
+];
+
+const ROLE = {
+  who:{q:"Who?",bank:WHO}, doing:{q:"What doing?",bank:DOING}, what:{q:"What?",bank:WHAT},
+  where:{q:"Where?",bank:WHERE}, when:{q:"When?",bank:WHEN}, like:{q:"What like?",bank:LIKE},
+  why:{q:"Why?",bank:WHY}, aux:{q:"What doing?"}
+};
+const article = w => /^[aeiou]/i.test(w) ? "an" : "a";
+
+// ---------- Tabs ----------
+const TABS = [
+  {id:"s1",label:"Who?",dot:"1",tc:"var(--who)",group:"Stages",
+   intro:"Who is it? Pick a person or animal.",
+   cards:[{r:"who",n:4}],
+   ask:"\"Who is it?\" \"Who is in the picture?\"",
+   secure:"the child answers \"who?\" correctly and independently, with pictures they have not seen before."},
+  {id:"s2",label:"What doing?",dot:"2",tc:"var(--doing)",
+   intro:"Who is it? What are they doing?",
+   cards:[{r:"who",n:5},{r:"doing",n:5,simple:true}],
+   ask:"\"What is he doing?\"",
+   secure:"the child says or builds \"who + what doing\" for new pictures, without the adult modelling first."},
+  {id:"s3",label:"What?",dot:"3",tc:"var(--what)",
+   intro:"Who is it? What are they doing? What are they doing it to?",
+   cards:[{r:"who",n:6},{r:"doing",n:6},{r:"what",n:6}],
+   ask:"\"What is he kicking?\"",
+   secure:"the child produces three-part sentences for different pictures and in different lessons."},
+  {id:"s4",label:"Where?",dot:"4",tc:"var(--where)",
+   intro:"Now add where it is happening.",
+   cards:[{r:"who",n:8},{r:"doing",n:8},{r:"what",n:8},{r:"where",n:8}],
+   ask:"\"Where is he?\"",
+   secure:"the child says and writes four-part sentences independently, including outside intervention sessions."},
+  {id:"s5",label:"Extending",dot:"5",tc:"var(--like)",
+   intro:"Make a super sentence! Add when, a describing word and why.",
+   cards:[{r:"when",n:10},{r:"who",n:10},{r:"doing",n:10},{r:"like",n:10},{r:"what",n:10},{r:"where",n:10},{r:"why",n:10}],
+   ask:"\"When?\" \"What is it like?\" \"Why?\"",
+   secure:"the child plans and writes extended sentences without the coloured frame, and uses colours to check and edit their own work."},
+  {id:"c1",label:"Where goes first",dot:"★",tc:"var(--where)",group:"Challenges",
+   intro:"Challenge: start your sentence with where.",
+   cards:[{r:"where",n:10},{r:"who",n:10},{r:"doing",n:10},{r:"what",n:10}],
+   ask:"\"Can you start with where it happened?\"",
+   secure:"the child moves the place to the front, adds a comma, and the sentence still makes sense."},
+  {id:"c2",label:"When goes first",dot:"★",tc:"var(--when)",
+   intro:"Challenge: start your sentence with when.",
+   cards:[{r:"when",n:10},{r:"who",n:10},{r:"doing",n:10},{r:"what",n:10},{r:"where",n:10}],
+   ask:"\"Can you start with when it happened?\"",
+   secure:"the child starts with a time word or phrase, followed by a comma, in their own sentences."},
+  {id:"c3",label:"Ask a question",dot:"★",tc:"var(--doing)",
+   intro:"Challenge: turn it into a question. The yellow card splits in two!",
+   cards:[{r:"aux"},{r:"who",n:10},{r:"doing",n:10,bare:true},{r:"what",n:10},{r:"where",n:10}],
+   end:"?",
+   ask:"\"Can you ask me a question about the picture?\"",
+   secure:"the child moves \"is\" or \"are\" to the front and ends with a question mark."},
+  {id:"c4",label:"Why goes first",dot:"★",tc:"var(--why)",
+   intro:"Challenge: start your sentence with because.",
+   cards:[{r:"why",n:10},{r:"who",n:10},{r:"doing",n:10},{r:"what",n:10},{r:"where",n:10}],
+   ask:"\"Why are they doing it? Can you say the reason first?\"",
+   secure:"the child opens a sentence with a \"because\" clause and a comma, and the main part still makes sense."},
+  {id:"c5",label:"Move the cards",dot:"★",tc:"var(--what)",
+   intro:"Challenge: use the arrows to move the cards. Which orders still make sense?",
+   cards:[{r:"who",n:10},{r:"doing",n:10},{r:"what",n:10},{r:"where",n:10},{r:"when",n:10}],
+   movable:true,
+   ask:"\"Where else could this card go? Does it still make sense?\"",
+   secure:"the child can explain that who, what doing and what stay together, but when and where can move."}
+];
+
+// state[tabId] = { picks:{role:index|""}, order:[roles] }
+const state = {};
+TABS.forEach(t => state[t.id] = {picks:{}, order:t.cards.map(c=>c.r)});
+let current = TABS[0];
+let wasComplete = false;
+
+const tabsEl = document.getElementById("tabs");
+const panel = document.getElementById("panel");
+
+function buildTabs(){
+  TABS.forEach(t=>{
+    if(t.group){
+      const g=document.createElement("span");g.className="tabgroup-label";g.textContent=t.group;tabsEl.appendChild(g);
+    }
+    const b=document.createElement("button");
+    b.className="tab";b.setAttribute("role","tab");b.id="tab-"+t.id;
+    b.style.setProperty("--tc",t.tc);
+    b.innerHTML=`<span class="dot" aria-hidden="true">${t.dot}</span>${t.label}`;
+    b.setAttribute("aria-controls","panel");
+    b.addEventListener("click",()=>{current=t;wasComplete=false;render();});
+    tabsEl.appendChild(b);
+  });
+}
+
+function cardSpec(tab, role){ return tab.cards.find(c=>c.r===role); }
+function whoItem(tab){ const i=state[tab.id].picks.who; return (i===""||i===undefined)?null:WHO[i]; }
+function hasLike(tab){ return tab.cards.some(c=>c.r==="like"); }
+function bankFor(spec){ return spec.r==="doing" && spec.simple ? DOING_SIMPLE : ROLE[spec.r].bank; }
+
+// Text of one item as it appears in the sentence
+function itemText(tab, spec, item){
+  const plural = (whoItem(tab)||{}).pl;
+  switch(spec.r){
+    case "doing": return spec.bare ? item.t : (plural?"are ":"is ")+item.t;
+    case "what":  return hasLike(tab) ? item.t : article(item.t)+" "+item.t;
+    case "like":  return article(item.t)+" "+item.t;
+    default:      return item.t;
+  }
+}
+
+function pieceText(tab, role){
+  const spec = cardSpec(tab, role);
+  if(role==="aux"){ const w=whoItem(tab); return w ? (w.pl?"are":"is") : null; }
+  const i = state[tab.id].picks[role];
+  if(i===""||i===undefined) return null;
+  return itemText(tab, spec, bankFor(spec)[i]);
+}
+
+function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+
+function sentenceParts(tab){
+  const order = state[tab.id].order;
+  return order.map((role, idx)=>{
+    let txt = pieceText(tab, role);
+    if(txt && idx===0) txt = cap(txt);
+    const comma = idx===0 && order.length>1 && ["when","where","why"].includes(role);
+    return {role, txt, comma};
+  });
+}
+
+function render(){
+  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected", b.id==="tab-"+current.id));
+  const tab = current, st = state[tab.id];
+  panel.setAttribute("aria-labelledby","tab-"+tab.id);
+
+  let html = `<p class="intro">${tab.intro}</p><div class="strip">`;
+  st.order.forEach((role, idx)=>{
+    const spec = cardSpec(tab, role);
+    const label = ROLE[role].q;
+    if(role==="aux"){
+      const t = pieceText(tab,"aux");
+      html += `<div class="card r-aux"><span class="q">${label}</span>
+        <div class="pic ${t?"":"empty"}" aria-hidden="true">${t?"❓":"❔"}</div>
+        <div class="fixed">${t?cap(t):"Is / Are"}</div></div>`;
+      return;
+    }
+    const bank = bankFor(spec).slice(0, spec.n);
+    const sel = st.picks[role]; const chosen = (sel===""||sel===undefined)?null:bankFor(spec)[sel];
+    const sid = `sel-${tab.id}-${role}`;
+    html += `<div class="card r-${role}">
+      <label class="q" for="${sid}">${label}</label>
+      <div class="pic ${chosen?"":"empty"}" aria-hidden="true">${chosen?chosen.e:"❔"}</div>
+      <div class="selwrap"><select id="${sid}" data-role="${role}">
+        <option value="">Choose…</option>
+        ${bank.map((it,i)=>`<option value="${i}" ${String(sel)===String(i)?"selected":""}>${it.e} ${itemText(tab,spec,it)}</option>`).join("")}
+      </select></div>
+      ${tab.movable?`<div class="mv">
+        <button type="button" data-move="-1" data-role="${role}" aria-label="Move ${label} left" ${idx===0?"disabled":""}>◀</button>
+        <button type="button" data-move="1" data-role="${role}" aria-label="Move ${label} right" ${idx===st.order.length-1?"disabled":""}>▶</button>
+      </div>`:""}
+    </div>`;
+  });
+  html += `<div class="stop" aria-hidden="true">${tab.end||"."}</div></div>`;
+
+  // Read-back sentence
+  const parts = sentenceParts(tab);
+  html += `<div class="readback" aria-label="Your sentence">` + parts.map(p=>{
+    const r = p.role==="aux"?"doing":p.role;
+    return `<span class="r-${r}" style="--c:var(--${r})">${p.txt?p.txt:'<span class="gap">_____</span>'}</span>${p.comma?",":""}`;
+  }).join(" ") + `${tab.end||"."}</div>`;
+
+  html += `<div class="actions">
+    <button class="primary" type="button" id="speak">🔊 Read it to me</button>
+    <button type="button" id="mix">🎲 Mix it up</button>
+    <button type="button" id="reset">↺ Start again</button>
+  </div>`;
+
+  // Checklist
+  const roles = tab.cards.map(c=>c.r).filter(r=>r!=="aux");
+  html += `<p class="checktitle">Have I got…</p><ul class="check">` + roles.map(r=>{
+    const ok = pieceText(tab,r)!==null;
+    const nm = ROLE[r].q.replace("?","").toLowerCase();
+    return `<li class="r-${r}"><span class="tick" aria-hidden="true">${ok?"✓":"○"}</span>a ${nm}?<span class="sr" style="position:absolute;left:-9999px">${ok?"yes":"not yet"}</span></li>`;
+  }).join("") + `</ul>`;
+
+  // Sense check for movable tab
+  if(tab.movable){
+    const o = st.order, a=o.indexOf("who"), b=o.indexOf("doing"), c=o.indexOf("what");
+    if(!(b===a+1 && c===b+1)){
+      html += `<p class="hint">🤔 Read it out loud. Does it sound right? Try keeping <strong>Who?</strong>, <strong>What doing?</strong> and <strong>What?</strong> next to each other.</p>`;
+    }
+  }
+
+  const complete = roles.every(r=>pieceText(tab,r)!==null) && (!tab.movable || isSensible(tab));
+  const cheers = ["⭐ Brilliant sentence!","🌟 Super work!","🎉 You did it!","⭐ Fantastic sentence!"];
+  html += `<p class="cheer ${complete&&!wasComplete?"pop":""}" id="cheer">${complete?cheers[Math.floor(Math.random()*cheers.length)]:""}</p>`;
+  wasComplete = complete;
+
+  // Adult notes
+  html += `<details><summary>For adults</summary>
+    <p><strong>Staff ask:</strong> ${tab.ask}</p>
+    <p><strong>Secure when:</strong> ${tab.secure}</p>
+    <p>Say the sentence out loud together before writing it. Accept signing, symbols or AAC. Model, don't correct: repeat the sentence back correctly with the cards.</p>
+    <div class="key">${["who","doing","what","where","when","like","why"].map(r=>`<span class="r-${r}">${ROLE[r].q}</span>`).join("")}</div>
+  </details>`;
+
+  panel.innerHTML = html;
+  wire();
+}
+
+function isSensible(tab){
+  const o=state[tab.id].order, a=o.indexOf("who"), b=o.indexOf("doing"), c=o.indexOf("what");
+  return b===a+1 && c===b+1;
+}
+
+function plainSentence(tab){
+  const parts = sentenceParts(tab).filter(p=>p.txt);
+  return parts.map(p=>p.txt+(p.comma?",":"")).join(" ") + (tab.end||".");
+}
+
+function wire(){
+  const tab = current, st = state[tab.id];
+  panel.querySelectorAll("select").forEach(s=>s.addEventListener("change",e=>{
+    st.picks[e.target.dataset.role] = e.target.value;
+    const id = e.target.id;
+    render();
+    const again = document.getElementById(id); if(again) again.focus();
+  }));
+  panel.querySelectorAll("[data-move]").forEach(btn=>btn.addEventListener("click",()=>{
+    const role=btn.dataset.role, d=+btn.dataset.move, o=st.order, i=o.indexOf(role), j=i+d;
+    if(j<0||j>=o.length) return;
+    [o[i],o[j]]=[o[j],o[i]];
+    render();
+    const nb = panel.querySelector(`[data-role="${role}"][data-move="${d}"]`);
+    if(nb && !nb.disabled) nb.focus();
+  }));
+  document.getElementById("speak").addEventListener("click",()=>speak(plainSentence(tab)));
+  document.getElementById("mix").addEventListener("click",()=>{
+    tab.cards.forEach(c=>{ if(c.r!=="aux") st.picks[c.r]=String(Math.floor(Math.random()*c.n)); });
+    render();
+  });
+  document.getElementById("reset").addEventListener("click",()=>{
+    st.picks={}; st.order=tab.cards.map(c=>c.r); wasComplete=false; render();
+  });
+}
+
+function speak(text){
+  if(!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang="en-GB"; u.rate=0.85;
+  const v = window.speechSynthesis.getVoices().find(v=>v.lang==="en-GB");
+  if(v) u.voice=v;
+  window.speechSynthesis.speak(u);
+}
+if("speechSynthesis" in window){ window.speechSynthesis.getVoices(); }
+
+buildTabs();
+render();
+</script>
+</body>
+</html>
