@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEND Curriculum Adaptations Briefing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, professional briefing for primary leaders; practical, not theatrical
+   IDEA: a trust briefing pack: DfE text distilled, then "what it means at Nova"
+   PICTURE: the six-step adaptation cycle drawn as a ring, plus an "adaptation or not?" sorter
+   COLOUR and TYPE: Nova plum ground for bands, teal and coral accents, lilac tint; Jost + Lora
+   LAYOUT: hero band, sticky section links, stacked sections, glossary, source footer */
+:root{color-scheme:light dark;
+--plum:#4d2f48;--teal:#5ab7b2;--tealD:#3e8f8a;--coral:#f0907b;--slate:#7c98ab;
+--bg:light-dark(#ffffff,#1a1219);--ink:light-dark(#2a1f29,#f1e9ef);--soft:light-dark(#5c4d5a,#cbbcc7);
+--tint:light-dark(#f4eef2,#2a1d28);--tint2:light-dark(#eae0e6,#352533);--line:light-dark(#e2d6de,#46333f);
+--card:light-dark(#ffffff,#221820);--head:light-dark(#4d2f48,#e9c9df);--sub:light-dark(#3e8f8a,#7fd0ca)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Jost,"Century Gothic",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+a{color:var(--sub)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:Lora,Georgia,serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(28px,3.4vw,38px);color:var(--head)}
+h3{font-size:20px;color:var(--sub);font-family:Jost,sans-serif;font-weight:600;line-height:1.3}
+p{margin:0 0 1em;max-width:70ch}
+.lede{font-size:19px;color:var(--soft)}
+/* hero */
+.hero{background:#4d2f48;color:#fff}
+.brand{display:flex;align-items:center;gap:12px;font-weight:600;letter-spacing:.02em;margin-bottom:28px;font-size:15px}
+.brand svg{flex:none}
+.hero h1{font-size:clamp(32px,4.6vw,52px);max-width:22ch}
+.hero .lede{color:#e9dbe5;max-width:62ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 14px;font-size:14px;white-space:nowrap}
+.chip.c{background:#f0907b;border-color:#f0907b;color:#2a1f29;font-weight:600}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+.key{background:rgba(255,255,255,.08);border-radius:14px;padding:18px 20px;border-top:4px solid var(--teal)}
+.key:nth-child(2){border-top-color:#f0907b}.key:nth-child(3){border-top-color:#a9bdcb}
+.key b{display:block;font-size:18px;margin-bottom:4px}
+.key span{color:#e9dbe5;font-size:15.5px}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);overflow-x:auto;max-width:1240px;margin:0 auto}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-size:15px;padding:10px 14px;border-radius:999px;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--tint)}
+@media(max-width:900px){nav{position:static}}
+.alt{background:var(--tint)}
+/* is / isn't */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.box.is{border-top:5px solid var(--plum)}.box.not{border-top:5px solid var(--teal)}
+.box ul{margin:0;padding-left:1.2em}.box li{margin-bottom:6px}
+.note{border-left:4px solid var(--coral);background:var(--card);padding:14px 18px;border-radius:0 10px 10px 0;margin:20px 0 0;max-width:80ch}
+/* sorter */
+.sorter{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.sorter .q{font-size:18px;font-weight:500;min-height:3.2em}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+button{font:inherit;font-size:16px;min-height:44px;padding:8px 18px;border-radius:10px;border:2px solid var(--plum);background:transparent;color:var(--ink);cursor:pointer}
+button.p{background:var(--plum);color:#fff}
+:root[data-theme=dark] button{border-color:#c79bbd}
+button:focus-visible,nav a:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.fb{border-radius:10px;padding:12px 16px;background:var(--tint);min-height:3em}
+.fb.ok{background:light-dark(#e3f4f2,#18322f)}.fb.no{background:light-dark(#fde9e4,#3a221d)}
+.meta{font-size:14px;color:var(--soft);margin-top:8px}
+/* principles */
+.pr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;list-style:none;padding:0;margin:0}
+.pr li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-weight:500}
+.pr li small{display:block;font-weight:400;color:var(--soft);font-size:15px;margin-top:4px}
+/* prereqs */
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+summary{cursor:pointer;padding:14px 18px;font-weight:600;list-style:none;display:flex;gap:12px;align-items:baseline;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--plum);color:#fff;display:grid;place-items:center;font-size:14px}
+summary::after{content:"+";margin-left:auto;font-size:22px;color:var(--sub)}
+details[open] summary::after{content:"\2212"}
+details>div{padding:0 18px 14px 60px}
+details ul{margin:0;padding-left:1.1em}
+/* cycle */
+.cyc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.fig{position:relative;aspect-ratio:1/1;max-width:480px;width:100%;margin:0 auto}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig g.st{cursor:pointer}
+.fig g.st:focus{outline:none}.fig g.st:focus circle,.fig g.st.on circle{stroke:var(--coral);stroke-width:5}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;min-height:260px}
+.step .k{font-size:14px;color:var(--soft)}
+/* responses */
+.resp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.resp div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:15.5px}
+.resp b{display:block;color:var(--head);margin-bottom:6px;font-size:16px;line-height:1.3}
+/* phase */
+.ph{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+/* examples */
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.ex article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column}
+.tag{align-self:flex-start;font-size:13px;font-weight:600;border-radius:999px;padding:3px 12px;margin-bottom:10px}
+.tag.n{background:light-dark(#e3f4f2,#18322f);color:var(--sub)}.tag.y{background:light-dark(#f4e4ef,#3a2236);color:var(--head)}
+.ex dl{margin:0 0 12px;font-size:15.5px}.ex dt{font-weight:600;margin-top:8px}.ex dd{margin:0}
+.core{margin-top:auto;background:var(--tint);border-radius:10px;padding:10px 14px;font-family:Lora,serif;font-style:italic}
+/* nova */
+.nova{background:#4d2f48;color:#fff}
+.nova h2{color:#fff}.nova .lede{color:#e9dbe5}
+.nova table{width:100%;border-collapse:collapse;background:rgba(255,255,255,.06);border-radius:12px;overflow:hidden;font-size:16px}
+.nova th{background:#3e2742;text-align:left;padding:12px 14px;font-weight:600}
+.nova td{padding:12px 14px;border-top:1px solid rgba(255,255,255,.14);vertical-align:top}
+.nova td:first-child{font-weight:600;color:#f6c3b6;width:28%}
+.qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.qs div{background:rgba(255,255,255,.08);border-radius:12px;padding:16px 18px;border-left:4px solid var(--teal)}
+.qs b{display:block;margin-bottom:6px}
+.qs ul{margin:0;padding-left:1.1em;font-size:15.5px;color:#eadfe7}
+.flag{font-size:14px;color:#e9dbe5;margin-top:16px}
+/* glossary */
+.gl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.gl dt{font-weight:600;color:var(--head);margin-top:14px}.gl dd{margin:2px 0 0;color:var(--soft)}
+footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+@media(max-width:900px){.grid3,.pr,.qs{grid-template-columns:minmax(0,1fr)}.resp{grid-template-columns:repeat(2,minmax(0,1fr))}.cyc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.two,.ph,.gl,.resp{grid-template-columns:minmax(0,1fr)}details>div{padding-left:18px}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;text-align:start}.nova td:first-child{width:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero band"><div class="wrap">
+  <div class="brand">
+    <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="18" fill="#5ab7b2"/><path d="M11 27V11l16 16V11" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Nova Education Trust · Primary Briefing
+  </div>
+  <h1>Curriculum offer adaptations for pupils with SEND</h1>
+  <p class="lede">A summary of the Department for Education's new draft guidance for Nova primary headteachers, SENDCos and curriculum leaders. It covers what the guidance says, how the process works, and what it means for us.</p>
+  <div class="chips">
+    <span class="chip c">Draft guidance</span>
+    <span class="chip">Published 30 November 2026</span>
+    <span class="chip">England</span>
+    <span class="chip">Final version after sector work in 2027</span>
+  </div>
+  <div class="grid3">
+    <div class="key"><b>Adapt the curriculum, not just the teaching</b><span>An adaptation changes what a pupil is meant to learn, or its order, breadth, emphasis or pathway. Changing how we teach or how pupils show learning doesn't count as one.</span></div>
+    <div class="key"><b>Safeguards, not hurdles</b><span>Check the environment, the curriculum, our teaching, reasonable adjustments and specialist advice first. But don't let a child struggle for months before acting.</span></div>
+    <div class="key"><b>Proportionate and reviewed</b><span>Make the narrowest change that will work, record it in the systems we already have, review it and look for ways to widen access again.</span></div>
+  </div>
+</div></header>
+
+<nav aria-label="Sections"><div class="scroll">
+  <a href="#what">What counts</a><a href="#principles">Principles</a><a href="#prereqs">Before adapting</a><a href="#cycle">The cycle</a><a href="#responses">Responses</a><a href="#phase">EYFS and primary</a><a href="#examples">Examples</a><a href="#nova">At Nova</a><a href="#terms">Key terms</a>
+</div></nav>
+
+<main>
+<section id="what" class="band"><div class="wrap">
+  <h2>What counts as a curriculum offer adaptation</h2>
+  <p class="lede">The test is whether the <em>intended learning</em> has changed, not which teaching technique we used.</p>
+  <div class="two">
+    <div class="box is"><h3>It is an adaptation when we change…</h3>
+      <ul><li><b>What is learned:</b> prioritising particular content, going back to earlier content, setting personalised learning intentions, securing foundational concepts first, changing breadth or balance</li>
+      <li><b>How learning is organised:</b> a different, sequenced pathway from peers, a changed sequence, blended mainstream and specialist provision, an adjusted timetable, decisions made subject by subject</li></ul></div>
+    <div class="box not"><h3>It is not an adaptation on its own when we…</h3>
+      <ul><li>change teaching methods, scaffolding or practice</li><li>make reasonable adjustments</li><li>use other ways for a pupil to take part, adapted resources or assistive technology</li><li>use specialist teaching approaches</li><li>let pupils record or show learning another way</li><li>revisit prior learning <em>within</em> the planned sequence</li></ul></div>
+  </div>
+  <p class="note"><b>Adaptation and disapplication are not the same thing.</b> Most adaptations won't involve disapplication, which is a separate legal mechanism with its own statutory guidance. A pupil spending a sustained period securing much earlier learning, so that the planned sequence changes, may well be an adaptation.</p>
+
+  <div class="sorter" aria-live="polite">
+    <h3>Quick check: adaptation or not?</h3>
+    <p class="q" id="sq"></p>
+    <div class="btns"><button class="p" data-a="1">Adaptation</button><button data-a="0">Not an adaptation</button></div>
+    <div class="fb" id="sf">Choose an answer to see the reasoning.</div>
+    <div class="btns"><button id="snext">Next scenario</button></div>
+    <div class="meta" id="sc"></div>
+  </div>
+</div></section>
+
+<section id="principles" class="band alt"><div class="wrap">
+  <h2>Six core principles</h2>
+  <p class="lede">The guidance is mainly for mainstream settings. It applies whatever a pupil's type or level of SEND support, and decisions rest on the individual child, not their diagnosis or support level.</p>
+  <ul class="pr">
+    <li>Keep access to a broad and ambitious curriculum<small>This stays the starting point.</small></li>
+    <li>Understand strengths, needs and barriers<small>Look at the whole child, not a label.</small></li>
+    <li>Involve the child and their parents or carers<small>Throughout the process, not at a single meeting.</small></li>
+    <li>Use specialist expertise to sharpen judgement<small>It supports professional judgement and doesn't replace it.</small></li>
+    <li>Balance ambition, meaningful learning, participation and access<small>Being in the room doesn't mean the child can access the learning.</small></li>
+    <li>Review decisions as needs and evidence change<small>An adaptation can be kept, refined or removed.</small></li>
+  </ul>
+</div></section>
+
+<section id="prereqs" class="band"><div class="wrap">
+  <h2>Nine checks before adapting</h2>
+  <p class="lede">The DfE describes these as safeguards, not hurdles or a fixed sequence. An adaptation shouldn't be our first response, but a pupil shouldn't face sustained failure or reach crisis before getting the right one. If the evidence already shows a bigger response is needed, don't hold it back to try smaller options first.</p>
+  <div id="pq"></div>
+</div></section>
+
+<section id="cycle" class="band alt"><div class="wrap">
+  <h2>The adaptation cycle</h2>
+  <p class="lede">Six steps that guide professional judgement rather than fix a process. Schools can start at any stage or come back to one as the evidence changes. Select a step.</p>
+  <div class="cyc">
+    <div class="fig"><svg id="ring" viewBox="0 0 480 480" role="group" aria-label="Six-step curriculum offer adaptation cycle"></svg></div>
+    <div class="step" id="sd" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section id="responses" class="band"><div class="wrap">
+  <h2>Five types of curriculum response</h2>
+  <p class="lede">These aren't a hierarchy, an escalation route or a set order. Pick the most precise, proportionate response, and don't automatically apply it to other subjects.</p>
+  <div class="resp">
+    <div><b>Secure prerequisite knowledge</b>Go back to specific earlier content, then link it back to the current sequence.</div>
+    <div><b>Change the sequence or time</b>Deliberately change the planned order, or give sustained extra time where this changes the pathway.</div>
+    <div><b>Personalised intentions in shared experiences</b>Keep the common topic but change the intended learning. Keep it meaningful and ambitious.</div>
+    <div><b>Adjust breadth, depth or emphasis</b>Prioritise specific content while keeping the curriculum coherent. Any narrowing needs a clear educational rationale.</div>
+    <div><b>Teach part through a different arrangement</b>Use another group, space or provider for a defined curriculum purpose, keeping links to peers and to subject expertise. Placement alone isn't an adaptation.</div>
+  </div>
+  <p class="note"><b>Record it proportionately.</b> Use the systems we already have to record the response, its intended outcome, who's responsible and the review point. Don't create a separate adaptation plan. The bigger the change, the more senior the scrutiny. Leaders should also look at patterns across the school, as these may point to a wider issue with curriculum design or teaching.</p>
+</div></section>
+
+<section id="phase" class="band alt"><div class="wrap">
+  <h2>Early years and primary</h2>
+  <p class="lede">Age and phase give context, but they shouldn't decide the adaptation. Foundational learning matters at any age and isn't the same thing as an earlier year group's curriculum.</p>
+  <div class="ph">
+    <div class="box"><h3>Early years</h3><ul>
+      <li>The EYFS remains the statutory framework. Apply the guidance in line with good early years pedagogy.</li>
+      <li>First check whether changes to teaching, play, practice or the environment would remove the barrier.</li>
+      <li>Weigh up communication and language, interaction and engagement, breadth of experience across the areas of learning, and learning through play.</li>
+      <li>Use assessment information to plan for transition points. The DfE's SEND assessment resources for early years providers are signposted.</li></ul></div>
+    <div class="box"><h3>Primary</h3><ul>
+      <li>Keep pupils' access to a broad, ambitious curriculum while pinning down exactly where gaps in prerequisites, language, communication or other barriers are limiting learning.</li>
+      <li>Possible responses: targeted teaching of prerequisites, a change of sequence or sustained curriculum time where the evidence calls for it, and personalised learning intentions where needed.</li>
+      <li>Watch the <b>cumulative effect of interventions and time out of lessons</b>.</li>
+      <li>Plan for continuity at transition to secondary. A change of phase shouldn't automatically continue or end an adaptation. Pass the evidence on and review the adaptation in the new setting.</li></ul></div>
+  </div>
+</div></section>
+
+<section id="examples" class="band"><div class="wrap">
+  <h2>Five worked examples</h2>
+  <p class="lede">These show the reasoning, not set answers. In two of the five the right decision is <em>no adaptation</em>.</p>
+  <div class="ex" id="exs"></div>
+</div></section>
+
+<section id="nova" class="nova band"><div class="wrap">
+  <h2>What this means at Nova</h2>
+  <p class="lede">This is our own reading of how the draft fits the Primary Playbook 26-27. It isn't DfE wording, and we'll revisit it when the final guidance is published.</p>
+  <table class="stack">
+    <thead><tr><th>Guidance expects</th><th>Where it already sits at Nova</th></tr></thead>
+    <tbody>
+      <tr><td>Check high-quality inclusive teaching first</td><td>The ILP strands. Direct Instruction, Independent Practice, Assessment and Feedback are the first lens. Ask whether modelling, We Do checks and gradual release are consistently in place before deciding the curriculum is the barrier.</td></tr>
+      <tr><td>Remove barriers in the environment</td><td>The Therapeutic Learning Environments Playbook and the Primary Behaviour Playbook (routines, micro-behaviours and relationships). The DfE explicitly lists behaviour as communication, regulation and belonging here.</td></tr>
+      <tr><td>Access tools are not adaptations</td><td>Showbie, Kaligo, Reading Progress, iPads and accessibility features are reasonable adjustments or inclusive teaching. They are "useful for all, essential for some", but on their own they aren't a curriculum change.</td></tr>
+      <tr><td>Use existing evidence and records</td><td>Tracker+ is the record. PITA notes (current ability, key gaps, next steps) should show the barrier and any adaptation, linked to the pupil's SEN support plan or EHCP, without a separate adaptation document.</td></tr>
+      <tr><td>Proportionate oversight and patterns</td><td>Termly SEND QA with Rachel Mousley, half-termly TSIMs, and the Nova Self-Evaluation Tool. A cluster of adaptations in one year group or subject is a curriculum or teaching signal to act on.</td></tr>
+      <tr><td>Keep the curriculum coherent</td><td>Subject playbooks set out the prerequisite knowledge and concepts, so leaders can pin down exactly which prerequisite is missing rather than lowering expectations across a whole subject.</td></tr>
+    </tbody>
+  </table>
+  <div class="qs">
+    <div><b>Headteachers</b><ul><li>Do we know which pupils have a changed curriculum offer, and why?</li><li>Are any "reduced" timetables really adaptations with a review date?</li><li>What do our patterns say about teaching?</li></ul></div>
+    <div><b>SENDCos</b><ul><li>Can we tell an adjustment apart from an adaptation in our records?</li><li>Is specialist advice being put into practice, as well as received?</li><li>Are families clear on why a change was made?</li></ul></div>
+    <div><b>Teachers and subject leads</b><ul><li>Which exact prerequisite is missing?</li><li>Is the pupil learning, or just taking part in the activity?</li><li>How much learning is lost to interventions?</li></ul></div>
+  </div>
+  <p class="flag">This guidance is still in draft. Please don't change your school's policies yet. Talk any live cases through with your SENDCo and Rachel Mousley.</p>
+</div></section>
+
+<section id="terms" class="band alt"><div class="wrap">
+  <h2>Key terms</h2>
+  <dl class="gl">
+    <dt>Curriculum access</dt><dd>Meaningful engagement with the intended learning. Physical presence or a heavily supported task doesn't show this on its own.</dd>
+    <dt>Curriculum offer adaptation</dt><dd>A change to intended learning, sequence, breadth, emphasis or pathway, considered when teaching, adjustments, targeted support and specialist advice haven't given the pupil meaningful access.</dd>
+    <dt>Curriculum pathway</dt><dd>The planned, sequenced curriculum experience across subjects or over time.</dd>
+    <dt>Foundational knowledge</dt><dd>Important learning that underpins later development or participation. It's relevant at any age and isn't the same as an earlier age-related curriculum.</dd>
+    <dt>High-quality inclusive teaching</dt><dd>Universal approaches, adaptations and additional support that keep expectations high and keep pupils' access to the intended learning.</dd>
+    <dt>Personalised learning intention</dt><dd>An intended learning outcome for an individual pupil, including within a shared topic.</dd>
+    <dt>Prerequisite learning</dt><dd>Specific knowledge, skills or concepts that must be secure before later learning is possible.</dd>
+    <dt>Progression</dt><dd>Development towards agreed outcomes. It may not move at the same age-related pace as peers.</dd>
+    <dt>Reasonable adjustment</dt><dd>An adjustment to avoid substantial disadvantage for a disabled pupil. The Equality Act duty is statutory, anticipatory and ongoing, and it doesn't depend on a diagnosis or an EHC plan.</dd>
+  </dl>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <p>Source: Department for Education, <a href="https://www.gov.uk/government/publications/curriculum-offer-adaptations-for-children-and-young-people-with-send-draft-guidance/curriculum-offer-adaptations-for-children-and-young-people-with-send-draft-guidance">Curriculum offer adaptations for children and young people with SEND: draft guidance</a> (30 November 2026). Contains public sector information licensed under the Open Government Licence v3.0. The DfE content has been summarised for Nova colleagues. The "What this means at Nova" section is Nova's own interpretation.</p>
+  <p>Prepared by Nova Education Trust Primary Support Team, December 2026.</p>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const pre=[
+['Barriers in the learning environment','Look at the physical and sensory environment, routines, relationships, communication, belonging, regulation, wellbeing, behaviour as communication and transitions. Fixing these may improve access without any change to the curriculum.'],
+['The child\'s strengths, needs and barriers','Take a holistic view drawing on teacher assessment, attendance, engagement, specialist information and a clear picture of strengths. A diagnosis can inform the response but should never decide it alone. Avoid assumptions based on diagnosis, support level or group.'],
+['Barriers in the curriculum itself','What does the sequence assume is already secure? Which specific part is hard to access? Are prerequisites identified accurately? Are language or sensory demands creating avoidable barriers? Could a change for the whole class fix it?'],
+['Inclusive curriculum design and teaching','Is high-quality inclusive teaching consistent? Look at explicit instruction, scaffolding, feedback, communication strategies, grouping, technology, sequencing, overlearning and practice. The EEF\'s guide to inclusive teaching is signposted.'],
+['Reasonable adjustments and targeted support','The Equality Act duty is statutory, anticipatory and ongoing. It isn\'t a stage to finish before adapting. No diagnosis or EHC plan is needed. An adaptation never replaces adjustments, though it can form part of them.'],
+['Specialist advice','Educational psychologists, speech and language therapists, OTs, specialist teachers and outreach services can all contribute. Asking for advice isn\'t enough: staff need the skills and resources to put it into practice, and to check its impact. Involvement should be proportionate, not an extra threshold. The school keeps responsibility for the decision.'],
+['Child, young person and family input','Find out what the child and family think, what they hope for and what helps or hinders. Explain why a change is being considered and how their views shaped the decision, including when we take a different view.'],
+['Evidence of impact of existing support','There\'s no minimum time period. Look at progress, wellbeing, attendance, regulation, independence, how much adult prompting is needed, and how much effort, fatigue or distress is involved. Completing a task doesn\'t prove the pupil has accessed the learning.'],
+['Connection with wider inclusion arrangements','Link the adaptation to existing plans, EHC plans, specialist input and provision planning, so that it fits the school\'s overall approach to inclusion.']];
+document.getElementById('pq').innerHTML=pre.map((p,i)=>`<details><summary><span class="n">${i+1}</span>${esc(p[0])}</summary><div><p>${esc(p[1])}</p></div></details>`).join('');
+
+const steps=[
+['Bring together the evidence','Use the evidence we already have rather than repeating assessments: teacher assessment, observation, plans and records, the child\'s and family\'s views, what has been tried and specialist advice. Agree a shared understanding of the barrier and of what needs a curriculum response.'],
+['Define the intended outcomes','What does success look like, and which barrier are we tackling? Think about longer-term aspirations and preparation for adulthood. Any reduction in content, breadth or workload needs a clear educational rationale, especially where it may be hard to return to the full curriculum later.'],
+['Choose the curriculum response','Choose the most precise, proportionate option and be clear on why it\'s needed, what it should achieve and when it will be reviewed. It shouldn\'t automatically apply to other subjects. Record it in our existing systems with proportionate senior oversight.'],
+['Plan the adapted offer','Set out what will change, who is responsible, what support or expertise is needed, and how and when it will be reviewed. Bigger, longer-term or hard-to-reverse changes need more planning and more leadership involvement. Tell staff, the child and parents or carers.'],
+['Monitor, review and refine','Agree in advance which evidence will inform the review and when it will happen: implementation, progress, participation, independence, wellbeing, attendance, and the child\'s and family\'s views. Then decide whether to continue, change or stop.'],
+['Look for chances to increase access','At every review, ask whether the adaptation is still needed and whether access can be widened. Widening access isn\'t the only measure of success: an adapted offer may still be the best route to ambitious learning.']];
+const ring=document.getElementById('ring'),sd=document.getElementById('sd');
+const cx=240,cy=240,R=165,cols=['#4d2f48','#3e8f8a','#7c98ab','#4d2f48','#3e8f8a','#7c98ab'];
+let svg=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--line)" stroke-width="14"/>`;
+svg+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#5ab7b2" stroke-width="3" stroke-dasharray="6 10"/>`;
+svg+=`<text x="${cx}" y="${cy-6}" text-anchor="middle" font-family="Lora,serif" font-size="22" fill="var(--head)">Adaptation</text><text x="${cx}" y="${cy+22}" text-anchor="middle" font-family="Lora,serif" font-size="22" fill="var(--head)">cycle</text>`;
+steps.forEach((s,i)=>{const a=-Math.PI/2+i*Math.PI/3,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a);
+ svg+=`<g class="st" tabindex="0" role="button" data-i="${i}" aria-label="Step ${i+1}: ${esc(s[0])}"><circle cx="${x}" cy="${y}" r="44" fill="${cols[i]}" stroke="var(--bg)" stroke-width="4"/><text x="${x}" y="${y+10}" text-anchor="middle" font-family="Jost,sans-serif" font-weight="700" font-size="30" fill="#fff">${i+1}</text></g>`;});
+ring.innerHTML=svg;
+const show=i=>{ring.querySelectorAll('g.st').forEach(g=>g.classList.toggle('on',+g.dataset.i===i));
+ sd.innerHTML=`<div class="k">Step ${i+1} of 6</div><h3 style="font-family:Lora,serif;font-size:26px;color:var(--head)">${esc(steps[i][0])}</h3><p>${esc(steps[i][1])}</p><div class="btns"><button id="cp">Previous</button><button class="p" id="cn">Next step</button></div>`;
+ sd.querySelector('#cp').onclick=()=>show((i+5)%6);sd.querySelector('#cn').onclick=()=>show((i+1)%6);};
+ring.addEventListener('click',e=>{const g=e.target.closest('g.st');if(g)show(+g.dataset.i)});
+ring.addEventListener('keydown',e=>{const g=e.target.closest('g.st');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(+g.dataset.i)}});
+show(0);
+
+const ex=[
+[0,'1. Communication and language','A Year 2 child is making limited progress in several subjects.','The barrier is the language used in teaching, not the content itself.','Explicit vocabulary teaching, visual supports, pre-teaching of key concepts and planned chances to rehearse language.','No adaptation. The child makes progress in the intended curriculum.','Identify the barrier before changing the curriculum.'],
+[0,'2. Sensory and regulation needs','A child often becomes overwhelmed and disengages. Staff consider reducing demands.','Sensory demands, anxiety, transitions and regulation. The learning itself is appropriate.','Review the environment, routines, communication and transitions, and use consistent regulation strategies.','No adaptation. Participation improves and the full curriculum remains.','Distress, disengagement, poor attendance or behaviour shouldn\'t automatically lead to an adaptation.'],
+[1,'3. Shared topic, personalised intentions','A child with significant communication and cognitive needs is in a geography topic but can\'t access the intended learning, even with support.','Key concepts and vocabulary aren\'t yet secure. Support helps them join in but doesn\'t give real access.','Personalised intentions within the shared topic, focused on fewer concepts, plus communication goals. Staff assess what the child increasingly understands.','Adaptation, reviewed for independence and for chances to widen access.','Being present or joining a themed activity isn\'t, by itself, evidence of learning.'],
+[1,'4. Different responses across subjects','A secondary pupil\'s attendance falls and staff consider reducing the whole curriculum.','Anxiety affects the whole day. Gaps in prerequisites block some subjects but not others.','No blanket reduction. Keep the intended learning where it\'s accessible, with an adapted sequence in selected subjects, all on a coordinated timetable.','Adaptation in selected subjects only.','Identify barriers and responses subject by subject.'],
+[1,'5. Immediate substantial need','A child can\'t access large parts of the curriculum despite strong teaching, adjustments and extensive support.','Clear evidence shows a substantial response is needed now.','A personalised offer matched to immediate needs, without waiting for failure or crisis. Content is reintroduced in a planned way as evidence allows.','Adaptation, reviewed regularly.','Match the response to the scale of need, not to how much time has passed.']];
+document.getElementById('exs').innerHTML=ex.map(e=>`<article><span class="tag ${e[0]?'y':'n'}">${e[0]?'Adaptation':'No adaptation'}</span><h3>${esc(e[1])}</h3><dl><dt>Concern</dt><dd>${esc(e[2])}</dd><dt>Evidence</dt><dd>${esc(e[3])}</dd><dt>Response</dt><dd>${esc(e[4])}</dd><dt>Decision</dt><dd>${esc(e[5])}</dd></dl><p class="core">${esc(e[6])}</p></article>`).join('');
+
+const sc=[
+['A Year 4 pupil records their science explanation as a Showbie voice note instead of writing it.',0,'The intended learning is unchanged. Only the way the pupil shows it has changed, so this is an adjustment or inclusive teaching.'],
+['A Year 5 pupil spends most maths lessons for a term securing place value from Year 2 instead of following the Year 5 sequence.',1,'Sustained time on much earlier learning that changes the intended sequence is likely to be an adaptation.'],
+['The teacher pre-teaches key vocabulary to a small group before a history lesson.',0,'This is targeted support within the planned sequence. The intended learning stays the same.'],
+['A pupil joins the class geography topic but works towards three personalised concepts rather than the class learning intention.',1,'The intended learning has changed for this pupil within a shared experience: a personalised learning intention.'],
+['A child uses a writing slope, ear defenders and a visual timetable.',0,'These are reasonable adjustments to the environment and to access. The curriculum hasn\'t changed.'],
+['A pupil is taught phonics in a small group for a defined purpose, with a clear link back to class reading and a review date.',1,'Part of the curriculum is delivered through a different arrangement for a defined purpose. But the group placement on its own wouldn\'t count: it\'s the change to what is learned that matters.'],
+['A pupil revisits last week\'s fractions learning in a retrieval starter before moving on with the class.',0,'Revisiting prior learning within the planned sequence is good inclusive teaching, not an adaptation.']];
+let k=0,score=0,done=0,answered=false;
+const q=document.getElementById('sq'),f=document.getElementById('sf'),c=document.getElementById('sc');
+const load=()=>{answered=false;q.textContent=sc[k][0];f.className='fb';f.textContent='Choose an answer to see the reasoning.';c.textContent=`Scenario ${k+1} of ${sc.length} · ${score} correct so far`;};
+document.querySelectorAll('.sorter [data-a]').forEach(b=>b.addEventListener('click',()=>{if(answered)return;answered=true;done++;
+ const ok=+b.dataset.a===sc[k][1];if(ok)score++;f.className='fb '+(ok?'ok':'no');
+ f.textContent=(ok?'Right. ':'Not quite. ')+(sc[k][1]?'This is an adaptation. ':'This is not an adaptation on its own. ')+sc[k][2];
+ c.textContent=`Scenario ${k+1} of ${sc.length} · ${score} correct so far`;}));
+document.getElementById('snext').addEventListener('click',()=>{k=(k+1)%sc.length;if(k===0){score=0;done=0}load();});
+load();
+}
+</script>
+</body>
+</html>
