@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Nova CPD and Resources</title>
+<meta name="description" content="CPD, playbooks, staff guides and pupil tools for Nova Education Trust primary schools.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --plum: #4d2f48;
+    --plum-deep: #3a2236;
+    --coral: #f0907b;
+    --teal: #5ab7b2;
+    --slate: #7c98ab;
+    --light: #f4eef2;
+    --ink: #2a1d28;
+    --muted: #5f5560;
+    --line: #e3d9e0;
+    --white: #ffffff;
+    --radius: 16px;
+    --shadow: 0 10px 30px rgba(77, 47, 72, 0.14);
+    --heading: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --body: "Lora", Georgia, "Times New Roman", serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--light); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6; }
+  a { color: var(--plum); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+  .skip { position: absolute; left: -9999px; top: 8px; background: var(--white); color: var(--plum); padding: 8px 14px; border-radius: 8px; font-family: var(--heading); z-index: 100; }
+  .skip:focus { left: 12px; }
+
+  /* Top bar */
+  .topbar { position: -webkit-sticky; position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, 0.96); border-bottom: 1px solid var(--line); -webkit-backdrop-filter: saturate(1.4) blur(8px); backdrop-filter: saturate(1.4) blur(8px); }
+  .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--plum); font-family: var(--heading); font-weight: 600; font-size: 18px; }
+  .brand img { height: 40px; width: auto; display: block; }
+  .brand .logo-fallback { display: none; height: 40px; min-width: 40px; padding: 0 10px; border-radius: 10px; background: var(--plum); color: var(--white); align-items: center; justify-content: center; font-weight: 700; letter-spacing: 0.04em; font-size: 15px; }
+  .brand.no-logo img { display: none; }
+  .brand.no-logo .logo-fallback { display: inline-flex; }
+  .brand-divider { width: 1px; height: 26px; background: var(--line); }
+  .topnav { display: flex; gap: 6px; flex-wrap: wrap; }
+  .topnav a { font-family: var(--heading); font-weight: 500; font-size: 15px; text-decoration: none; color: var(--plum); padding: 8px 12px; border-radius: 999px; }
+  .topnav a:hover { background: var(--light); }
+
+  /* Hero */
+  .hero { background: var(--plum); color: var(--white); padding: 72px 0 150px; position: relative; overflow: hidden; }
+  .hero::after { content: ""; position: absolute; right: -120px; top: -120px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(90, 183, 178, 0.35), rgba(90, 183, 178, 0) 70%); pointer-events: none; }
+  .eyebrow { font-family: var(--heading); text-transform: uppercase; letter-spacing: 0.14em; font-size: 13px; font-weight: 600; color: var(--coral); margin: 0 0 14px; }
+  .hero h1 { font-family: var(--heading); font-weight: 600; font-size: clamp(34px, 5vw, 56px); line-height: 1.1; margin: 0 0 18px; max-width: 16ch; }
+  .hero p.lede { font-size: 19px; max-width: 58ch; margin: 0 0 26px; color: rgba(255, 255, 255, 0.88); }
+  .pills { display: flex; gap: 10px; flex-wrap: wrap; list-style: none; padding: 0; margin: 0; }
+  .pills li { font-family: var(--heading); font-weight: 500; font-size: 14px; padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.35); }
+  .pills li:nth-child(1) { background: rgba(240, 144, 123, 0.22); }
+  .pills li:nth-child(2) { background: rgba(90, 183, 178, 0.22); }
+  .pills li:nth-child(3) { background: rgba(124, 152, 171, 0.28); }
+
+  /* Route cards */
+  .routes { margin-top: -100px; position: relative; z-index: 2; }
+  .routes .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .route { display: flex; flex-direction: column; gap: 8px; background: var(--white); border-radius: var(--radius); padding: 28px 26px; text-decoration: none; color: var(--ink); box-shadow: var(--shadow); border-top: 6px solid var(--teal); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+  .route:nth-child(2) { border-top-color: var(--coral); }
+  .route:nth-child(3) { border-top-color: var(--slate); }
+  .route:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(77, 47, 72, 0.2); }
+  .route h2 { font-family: var(--heading); font-size: 24px; font-weight: 600; color: var(--plum); margin: 0; }
+  .route p { margin: 0; color: var(--muted); font-size: 16px; }
+  .route .go { margin-top: auto; padding-top: 10px; font-family: var(--heading); font-weight: 600; font-size: 15px; color: var(--plum); }
+
+  /* Sections */
+  section.block { padding: 72px 0 8px; }
+  .section-head { margin-bottom: 26px; max-width: 70ch; }
+  .section-head h2 { font-family: var(--heading); font-size: clamp(28px, 3.4vw, 38px); font-weight: 600; color: var(--plum); margin: 0 0 8px; }
+  .section-head p { margin: 0; color: var(--muted); }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card { background: var(--white); border-radius: var(--radius); padding: 22px 22px 20px; display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--line); position: relative; }
+  .card h3 { font-family: var(--heading); font-weight: 600; font-size: 20px; line-height: 1.25; margin: 0; color: var(--plum); }
+  .card h3 a { text-decoration: none; color: inherit; }
+  .card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+  .card:hover { border-color: var(--slate); }
+  .card p { margin: 0; font-size: 16px; color: var(--muted); }
+  .meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-family: var(--heading); font-size: 13px; }
+  .tag { padding: 3px 10px; border-radius: 999px; background: var(--light); color: var(--plum); font-weight: 500; }
+  .tag.tag-area { color: var(--white); }
+  .tag.soon { background: #fbe3dd; color: #7a3424; }
+  .tag.pupil { background: #d8efed; color: #1f5f5b; }
+  .card .open { margin-top: auto; padding-top: 6px; font-family: var(--heading); font-weight: 600; font-size: 15px; color: var(--plum); }
+  .card.is-soon { background: rgba(255, 255, 255, 0.6); border-style: dashed; }
+  .card.is-soon h3 { color: var(--muted); }
+
+  /* Area cards */
+  .areas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .area { background: var(--white); border-radius: var(--radius); border: 1px solid var(--line); border-left: 8px solid var(--area, var(--teal)); padding: 22px 24px; }
+  .area h3 { font-family: var(--heading); font-weight: 600; font-size: 21px; color: var(--plum); margin: 0 0 4px; }
+  .area .lead { font-family: var(--heading); font-size: 14px; color: var(--muted); margin: 0 0 12px; }
+  .area ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+  .area li { font-size: 16px; }
+  .area li a { font-weight: 500; }
+  .area li.soon-item { color: var(--muted); }
+  .area li.soon-item span { font-family: var(--heading); font-size: 12px; margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: #fbe3dd; color: #7a3424; }
+  .area .empty { font-family: var(--heading); font-size: 14px; color: var(--muted); font-style: normal; }
+
+  /* Filters */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; padding: 0; list-style: none; }
+  .chip { font-family: var(--heading); font-size: 15px; font-weight: 500; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--white); color: var(--plum); cursor: pointer; min-height: 40px; -webkit-appearance: none; appearance: none; }
+  .chip:hover { border-color: var(--slate); }
+  .chip[aria-pressed="true"] { background: var(--plum); border-color: var(--plum); color: var(--white); }
+  .empty-state { background: var(--white); border: 1px dashed var(--line); border-radius: var(--radius); padding: 26px; color: var(--muted); font-family: var(--heading); }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+  /* Footer */
+  footer { margin-top: 80px; background: var(--plum-deep); color: rgba(255, 255, 255, 0.85); padding: 40px 0 48px; }
+  footer .motto { font-family: var(--heading); font-weight: 600; font-size: 22px; color: var(--white); margin: 0 0 10px; }
+  footer p { margin: 0 0 6px; font-size: 15px; }
+
+  @media (max-width: 960px) {
+    .cards { grid-template-columns: repeat(2, 1fr); }
+    .routes .grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .route { padding: 22px 18px; }
+    .route h2 { font-size: 21px; }
+  }
+  @media (max-width: 720px) {
+    .topbar .wrap { flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
+    .brand-divider { display: none; }
+    .hero { padding: 48px 0 120px; }
+    .routes { margin-top: -80px; }
+    .routes .grid, .cards, .areas { grid-template-columns: 1fr; }
+    .wrap { padding: 0 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .route { transition: none; }
+    .route:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Nova CPD and Resources home">
+      <!-- LOGO: assets/nova-logo.png is not in the repository yet. Upload it to assets/ and it will show here.
+           Until then the "NOVA" placeholder badge below is shown instead. -->
+      <img src="assets/nova-logo.png" alt="Nova Education Trust" onerror="this.parentNode.classList.add('no-logo')">
+      <span class="logo-fallback" aria-hidden="true" title="Placeholder: upload assets/nova-logo.png">NOVA</span>
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span>CPD and Resources</span>
+    </a>
+    <nav class="topnav" aria-label="Main">
+      <a href="#playbooks">Playbooks</a>
+      <a href="#school-improvement">School improvement</a>
+      <a href="#resources">Resources</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Nova primary schools</p>
+      <h1>Everything to teach, lead and improve, in one place.</h1>
+      <p class="lede">Playbooks, staff guides, briefings and pupil tools for every Nova primary school.</p>
+      <ul class="pills" aria-label="Nova values">
+        <li>Teamwork</li>
+        <li>Innovation</li>
+        <li>Results</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="routes">
+    <div class="wrap grid">
+      <a class="route" href="#playbooks">
+        <h2>Playbooks</h2>
+        <p>Our full playbooks and standards: what great practice looks like across Nova.</p>
+        <span class="go">See the playbooks</span>
+      </a>
+      <a class="route" href="#school-improvement">
+        <h2>School improvement</h2>
+        <p>Seven improvement areas, who leads each one, and what is ready to use.</p>
+        <span class="go">Explore the areas</span>
+      </a>
+      <a class="route" href="#resources">
+        <h2>Resources and tools</h2>
+        <p>Staff guides, briefings and tools, plus pupil tools for iPads.</p>
+        <span class="go">Browse resources</span>
+      </a>
+    </div>
+  </div>
+
+  <section class="block" id="playbooks" aria-labelledby="playbooks-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="playbooks-title">Playbooks</h2>
+        <p>The full playbooks and standards that set out how we work across Nova primary schools.</p>
+      </div>
+      <div class="cards" id="playbook-list"></div>
+    </div>
+  </section>
+
+  <section class="block" id="school-improvement" aria-labelledby="si-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="si-title">School improvement</h2>
+        <p>Each area has a trust lead. Live resources are linked; others are on the way.</p>
+      </div>
+      <div class="areas" id="area-list"></div>
+    </div>
+  </section>
+
+  <section class="block" id="resources" aria-labelledby="resources-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="resources-title">Resources and tools</h2>
+        <p>Staff guides, briefings and tools, and pupil tools for iPads. Choose an area to filter.</p>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Filter resources"></div>
+      <p class="sr-only" id="filter-status" aria-live="polite"></p>
+      <div class="cards" id="resource-list"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="motto">Teamwork. Innovation. Results. To transform lives.</p>
+    <p>Some links open Nova SharePoint and need a Nova sign-in.</p>
+    <p>Nova Education Trust</p>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   CATALOGUE: the single list of everything on this page.
+   ---------------------------------------------------------------------
+   The Playbooks cards, the School improvement area lists and the
+   Resources cards are ALL built from this array. To add something,
+   add ONE object here and nothing else.
+
+   {
+     title:       "Shown on the card",
+     href:        "relative/path/to/page.html"  (null while status is "soon"),
+     area:        one of: "teaching-and-learning", "curriculum",
+                  "inclusion-and-send", "behaviour-and-belonging",
+                  "digital-and-ai", "early-years", "leadership",
+     type:        "playbook", "guide", "briefing", "tool" or "standard",
+     audience:    "staff" or "pupils",
+     description: "One or two plain-English sentences",
+     version:     "1.0" or "" if not versioned,
+     status:      "live" or "soon"
+   }
+
+   Where things appear:
+   - type "playbook" or "standard"  -> Playbooks section
+   - every other type               -> Resources and tools section
+   - every item                     -> its area in School improvement
+   - audience "pupils"              -> also under the "Pupil tools" filter
+   ===================================================================== */
+const CATALOGUE = [
+  {
+    title: "The Showbie Standard",
+    href: "playbooks/showbie-standard.html",
+    area: "digital-and-ai",
+    type: "standard",
+    audience: "staff",
+    description: "A guide to consistent classroom practice with Showbie across Nova primary schools.",
+    version: "1.2",
+    status: "live"
+  },
+  {
+    title: "Vulnerable Pupils and Belonging",
+    href: "playbooks/vulnerable-pupils-and-belonging.html",
+    area: "behaviour-and-belonging",
+    type: "playbook",
+    audience: "staff",
+    description: "Principles, evidence and practice for supporting vulnerable pupils and building belonging in every Nova primary school.",
+    version: "1.1",
+    status: "live"
+  },
+  {
+    title: "Writing at Nova",
+    href: "playbooks/writing-at-nova.html",
+    area: "curriculum",
+    type: "playbook",
+    audience: "staff",
+    description: "How writing is taught at Nova, from Nursery to Year 6.",
+    version: "",
+    status: "live"
+  },
+  {
+    title: "SEND Curriculum Adaptations",
+    href: "resources/inclusion-and-send/send-curriculum-adaptations.html",
+    area: "inclusion-and-send",
+    type: "briefing",
+    audience: "staff",
+    description: "A staff briefing on adapting the curriculum offer for pupils with SEND.",
+    version: "",
+    status: "live"
+  },
+  {
+    title: "Colourful Semantics Sentence Builder",
+    href: "pupils/colourful-semantics.html",
+    area: "inclusion-and-send",
+    type: "tool",
+    audience: "pupils",
+    description: "Pupils pick a word for each colour, then read their sentence aloud.",
+    version: "",
+    status: "live"
+  },
+
+  /* ---------- Coming soon ---------- */
+  {
+    title: "ILP strands",
+    href: null,
+    area: "digital-and-ai",
+    type: "playbook",
+    audience: "staff",
+    description: "The Innovative Learning Partnership strands, set out in one place.",
+    version: "",
+    status: "soon"
+  },
+  {
+    title: "Behaviour Playbook",
+    href: null,
+    area: "behaviour-and-belonging",
+    type: "playbook",
+    audience: "staff",
+    description: "Our shared approach to behaviour across Nova primary schools.",
+    version: "",
+    status: "soon"
+  },
+  {
+    title: "Therapeutic Learning Environments",
+    href: null,
+    area: "behaviour-and-belonging",
+    type: "playbook",
+    audience: "staff",
+    description: "Designing calm, therapeutic classrooms and spaces.",
+    version: "",
+    status: "soon"
+  },
+  {
+    title: "Primary Playbook 26-27",
+    href: null,
+    area: "leadership",
+    type: "playbook",
+    audience: "staff",
+    description: "Priorities and expectations for Nova primary schools in 2026 to 2027.",
+    version: "",
+    status: "soon"
+  },
+  {
+    title: "Reading, Maths and Vocabulary",
+    href: null,
+    area: "curriculum",
+    type: "playbook",
+    audience: "staff",
+    description: "How we teach reading, maths and vocabulary at Nova.",
+    version: "",
+    status: "soon"
+  }
+];
+
+/* The seven school improvement areas, their trust leads and edge colours.
+   Only change this if an area or lead changes. */
+const AREAS = [
+  { slug: "teaching-and-learning",   name: "Teaching and learning",                  lead: "Dave Edwards",                        colour: "#5ab7b2" },
+  { slug: "curriculum",              name: "Curriculum and subjects",                lead: "Dave Edwards",                        colour: "#f0907b" },
+  { slug: "inclusion-and-send",      name: "Inclusion and SEND",                     lead: "Rachel Mousley",                      colour: "#4d2f48" },
+  { slug: "behaviour-and-belonging", name: "Behaviour, belonging and environments",  lead: "Robbie McGrath with Rachel Mousley",  colour: "#7c98ab" },
+  { slug: "digital-and-ai",          name: "Digital and AI",                         lead: "Dave Edwards with Charlotte Pindar",  colour: "#3e8f8a" },
+  { slug: "early-years",             name: "Early Years",                            lead: "Kelly Ryan",                          colour: "#d0705c" },
+  { slug: "leadership",              name: "Leadership and self-evaluation",         lead: "Robbie McGrath",                      colour: "#56707f" }
+];
+
+const TYPE_LABELS = { playbook: "Playbook", guide: "Guide", briefing: "Briefing", tool: "Tool", standard: "Standard" };
+const PLAYBOOK_TYPES = ["playbook", "standard"];
+
+function areaBySlug(slug) {
+  return AREAS.find(function (a) { return a.slug === slug; }) || { slug: slug, name: slug, lead: "", colour: "#7c98ab" };
+}
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text) node.textContent = text;
+  return node;
+}
+
+function isSharePoint(href) {
+  return /sharepoint\.com/i.test(href || "");
+}
+
+function buildCard(item) {
+  const live = item.status === "live" && item.href;
+  const card = el("article", "card" + (live ? "" : " is-soon"));
+  const area = areaBySlug(item.area);
+
+  const meta = el("div", "meta");
+  const areaTag = el("span", "tag tag-area", area.name);
+  areaTag.style.background = area.colour;
+  meta.appendChild(areaTag);
+  meta.appendChild(el("span", "tag", TYPE_LABELS[item.type] || item.type));
+  if (item.audience === "pupils") meta.appendChild(el("span", "tag pupil", "Pupil tool"));
+  if (!live) meta.appendChild(el("span", "tag soon", "Coming soon"));
+  card.appendChild(meta);
+
+  const h3 = el("h3");
+  if (live) {
+    const a = el("a", null, item.title);
+    a.href = item.href;
+    h3.appendChild(a);
+  } else {
+    h3.textContent = item.title;
+  }
+  card.appendChild(h3);
+
+  if (item.description) card.appendChild(el("p", null, item.description));
+  if (live) {
+    let label = "Open";
+    if (item.version) label += " (version " + item.version + ")";
+    if (isSharePoint(item.href)) label += ", Nova sign-in needed";
+    card.appendChild(el("span", "open", label));
+  }
+  return card;
+}
+
+function sortLiveFirst(list) {
+  return list.slice().sort(function (a, b) {
+    if (a.status === b.status) return 0;
+    return a.status === "live" ? -1 : 1;
+  });
+}
+
+/* Playbooks */
+function renderPlaybooks() {
+  const host = document.getElementById("playbook-list");
+  sortLiveFirst(CATALOGUE.filter(function (i) { return PLAYBOOK_TYPES.indexOf(i.type) !== -1; }))
+    .forEach(function (item) { host.appendChild(buildCard(item)); });
+}
+
+/* School improvement areas */
+function renderAreas() {
+  const host = document.getElementById("area-list");
+  AREAS.forEach(function (area) {
+    const box = el("article", "area");
+    box.style.setProperty("--area", area.colour);
+    box.appendChild(el("h3", null, area.name));
+    box.appendChild(el("p", "lead", "Lead: " + area.lead));
+
+    const items = sortLiveFirst(CATALOGUE.filter(function (i) { return i.area === area.slug; }));
+    if (!items.length) {
+      box.appendChild(el("p", "empty", "Coming soon"));
+    } else {
+      const ul = el("ul");
+      items.forEach(function (item) {
+        const li = el("li");
+        if (item.status === "live" && item.href) {
+          const a = el("a", null, item.title);
+          a.href = item.href;
+          li.appendChild(a);
+          if (item.audience === "pupils") li.appendChild(document.createTextNode(" (pupil tool)"));
+        } else {
+          li.className = "soon-item";
+          li.appendChild(document.createTextNode(item.title));
+          li.appendChild(el("span", null, "Coming soon"));
+        }
+        ul.appendChild(li);
+      });
+      box.appendChild(ul);
+    }
+    host.appendChild(box);
+  });
+}
+
+/* Resources and tools, with filter chips */
+const FILTERS = [{ key: "all", label: "All" }]
+  .concat(AREAS.map(function (a) { return { key: a.slug, label: a.name }; }))
+  .concat([{ key: "pupils", label: "Pupil tools" }]);
+
+function resourceItems() {
+  return CATALOGUE.filter(function (i) { return PLAYBOOK_TYPES.indexOf(i.type) === -1; });
+}
+
+function renderResources(filterKey) {
+  const host = document.getElementById("resource-list");
+  host.innerHTML = "";
+  const items = sortLiveFirst(resourceItems().filter(function (i) {
+    if (filterKey === "all") return true;
+    if (filterKey === "pupils") return i.audience === "pupils";
+    return i.area === filterKey;
+  }));
+  if (!items.length) {
+    host.appendChild(el("div", "empty-state", "Nothing here yet. New resources for this area are coming soon."));
+  } else {
+    items.forEach(function (item) { host.appendChild(buildCard(item)); });
+  }
+  const label = FILTERS.find(function (f) { return f.key === filterKey; }).label;
+  document.getElementById("filter-status").textContent =
+    "Showing " + items.length + (items.length === 1 ? " item" : " items") + " for " + label + ".";
+}
+
+function renderFilters() {
+  const host = document.getElementById("filters");
+  FILTERS.forEach(function (f, index) {
+    const btn = el("button", "chip", f.label);
+    btn.type = "button";
+    btn.setAttribute("aria-pressed", index === 0 ? "true" : "false");
+    btn.addEventListener("click", function () {
+      host.querySelectorAll(".chip").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+      btn.setAttribute("aria-pressed", "true");
+      renderResources(f.key);
+    });
+    host.appendChild(btn);
+  });
+}
+
+renderPlaybooks();
+renderAreas();
+renderFilters();
+renderResources("all");
+</script>
+</body>
+</html>
