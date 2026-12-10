@@ -2,10 +2,15 @@
 
 This repository is Nova-Education-Trust/resources. It is published with GitHub Pages at https://ilp.novaeducationtrust.net and hosts CPD resources and pupil tools for Nova Education Trust's primary schools.
 
+## Master copies live in SharePoint
+
+The master copy of every file is kept in SharePoint: **Nova Primary Schools > HTML SHARING**. That folder has exactly the same folders as this repository (`playbooks`, `resources/<area>`, `pupils`, `assets/images`, `assets/videos`, `assets/logos`), so a file's SharePoint folder tells you where it goes here. Keep the two matching: same folder, same file name.
+
 ## Never do these
 
 - **Never delete, move or edit `CNAME`.** Removing it takes the site off ilp.novaeducationtrust.net.
-- **The site is public.** Never add pupil data, IDSRs, outcomes, QA or TSIM notes, or anything marked confidential.
+- **The site is public.** Never add pupil data, photos of pupils, IDSRs, outcomes, QA or TSIM notes, or anything marked confidential.
+- **No file over 50MB.** Link long videos from Stream or YouTube instead of adding them here.
 - **Never link to anyone's personal OneDrive** (any `-my.sharepoint.com` address) from a new page. Use the Nova SharePoint site or this repository.
 - **Never commit straight to `main`.** Every change goes on a branch and through a pull request for review.
 
@@ -16,7 +21,10 @@ index.html            landing page (renders everything from CATALOGUE)
 CNAME                 do not touch
 README.md             short note for staff
 CLAUDE.md             this file
-assets/               shared images and styles (nova-logo.png, nova.css)
+assets/
+  logos/              logos (nova-logo.png)
+  images/             photos and pictures used inside pages
+  videos/             short clips used inside pages
 playbooks/            full playbooks and standards
 resources/<area>/     staff guides, briefings and tools, one folder per area:
   teaching-and-learning/
@@ -34,8 +42,15 @@ Which folder:
 - A full playbook or standard goes in `playbooks/`.
 - A staff guide, briefing or staff tool goes in `resources/<area>/`.
 - Anything pupils open themselves goes in `pupils/`.
+- Pictures used inside a page go in `assets/images/`, short video clips in `assets/videos/`, logos in `assets/logos/`.
 
-Keep a `.gitkeep` in any area folder that is empty.
+Keep a `.gitkeep` in any folder that is empty.
+
+## Images and videos
+
+- Reference them with relative paths from the page, for example `../assets/images/reading-corner.jpg` from `playbooks/`, or `../../assets/videos/model-lesson.mp4` from `resources/<area>/`.
+- No photos of pupils, ever.
+- No file over 50MB. Long videos go on Stream or YouTube and the page links to them.
 
 ## Naming
 
@@ -90,7 +105,8 @@ A file's live address is the site address plus its path in the repository, for e
 
 ## Before opening a pull request
 
-- Check every `href` in `CATALOGUE` points to a file that exists.
+- Check every `href` in `CATALOGUE` points to a file that exists, and that the logo loads.
+- Check no file is over 50MB.
 - Check the landing page at laptop width (1280px) and iPad width (820px).
 - Confirm `CNAME` is unchanged (`git diff main -- CNAME` shows nothing).
 - After moving or renaming a file, search every HTML file for links to the old path and fix them.
