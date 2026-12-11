@@ -33,7 +33,8 @@ assets/
 playbooks/            full playbooks only
 resources/<area>/     staff guides, briefings and tools, one folder per area:
   teaching-and-learning/
-  curriculum/
+  curriculum/         one subfolder per subject: maths/, writing/, geography/,
+                      history/, design-and-technology/ (add more the same way)
   inclusion-and-send/
   behaviour-and-belonging/
   digital-and-ai/
@@ -77,7 +78,7 @@ UK spelling. No em dashes anywhere: use commas, colons, brackets or full stops.
   <div style="background:#4d2f48;padding:8px 16px;margin:0;font:500 14px/1.4 Jost,system-ui,-apple-system,'Segoe UI',sans-serif;position:relative;z-index:1000;"><a href="../playbooks.html" style="color:#ffffff;text-decoration:none;">&larr; Back to Playbooks</a></div>
   ```
 
-  From `playbooks/` use `href="../playbooks.html"` and the text "Back to Playbooks". From `resources/<area>/` use `href="../../school-improvement.html#<area>"` (for example `#digital-and-ai`) and the text "Back to School improvement".
+  From `playbooks/` use `href="../playbooks.html"` and the text "Back to Playbooks". From `resources/<area>/` use `href="../../school-improvement.html#<area>"` (for example `#digital-and-ai`) and the text "Back to School improvement". From a subject folder such as `resources/curriculum/maths/` use `href="../../../school-improvement.html#curriculum"`.
 - **Pupil pages** (`pupils/`) do NOT get the back bar, because pupils open them from a home screen button.
 
 ## Stand-alone pages (top-level `safeguarding/`)
@@ -121,6 +122,14 @@ Everything on the hub pages is built from one array called `CATALOGUE` in `asset
   status: "live"               // live, or soon (with href: null)
 }
 ```
+
+Optional fields:
+
+- `alsoIn: ["inclusion-and-send"]` lists the item under more areas as well as its main `area`. The file stays in one folder only.
+- `subject: "Maths"` for Curriculum items. The Curriculum panel groups cards under subject headings. Use the subject folder name in title case: Maths, Writing, Reading, Vocabulary, Geography, History, Design and Technology.
+- `links: [{ label: "Appendices (PDF)", href: "playbooks/x-appendices.pdf" }]` adds small extra links on the card, for appendices, PDF versions or staff guides that belong with the item rather than having their own card.
+
+PDFs can be published too: put them in the same folder as the item they belong to, with a lowercase-hyphen name.
 
 - `type: "playbook"` items show on the Playbooks page and under their area on School improvement.
 - Every other `audience: "staff"` item shows under its area on School improvement.

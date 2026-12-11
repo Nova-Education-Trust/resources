@@ -1,0 +1,445 @@
+<!doctype html><html><head>
+<meta name="robots" content="noindex, nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div style="background:#4d2f48;padding:8px 16px;margin:0;font:500 14px/1.4 Jost,system-ui,-apple-system,'Segoe UI',sans-serif;position:relative;z-index:1000;"><a href="../../school-improvement.html#digital-and-ai" style="color:#ffffff;text-decoration:none;">&larr; Back to School improvement</a></div>
+<title>Help, Not Replace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+/* Layout: a single reading column with a plum masthead, then a working tool and role cards. Nova brand palette. */
+:root{
+  --plum:#4d2f48; --teal:#3e8f8a; --teal-soft:#5ab7b2; --coral:#d9705a; --slate:#7c98ab;
+  --bg:#fbf8fa; --surface:#ffffff; --tint:#f4eef2; --tint-2:#eae0e6;
+  --fg:#2a2129; --muted:#5f5560; --line:#e2d7de;
+  --on-plum:#ffffff; --mast:#4d2f48;
+  --ok:#2f7d5b; --ok-bg:#e6f4ec; --warn:#9a6212; --warn-bg:#fbf0dc; --stop:#b3412f; --stop-bg:#fbe7e2;
+  --display:"Jost","Century Gothic","Trebuchet MS",sans-serif;
+  --body:"Lora",Georgia,"Times New Roman",serif;
+  --ui:"Jost","Century Gothic","Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --plum:#d9b8d2; --teal:#6fc7c1; --teal-soft:#5ab7b2; --coral:#f0907b; --slate:#9fb5c4;
+  --bg:#1b1519; --surface:#251d23; --tint:#2e242c; --tint-2:#3a2e37;
+  --fg:#f1eaef; --muted:#bcaeb8; --line:#43363f; --on-plum:#ffffff; --mast:#3e2742;
+  --ok:#7fd1a8; --ok-bg:#1d3329; --warn:#f0c070; --warn-bg:#3a2e17; --stop:#f39a86; --stop-bg:#3d221d;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --plum:#d9b8d2; --teal:#6fc7c1; --teal-soft:#5ab7b2; --coral:#f0907b; --slate:#9fb5c4;
+  --bg:#1b1519; --surface:#251d23; --tint:#2e242c; --tint-2:#3a2e37;
+  --fg:#f1eaef; --muted:#bcaeb8; --line:#43363f; --on-plum:#ffffff; --mast:#3e2742;
+  --ok:#7fd1a8; --ok-bg:#1d3329; --warn:#f0c070; --warn-bg:#3a2e17; --stop:#f39a86; --stop-bg:#3d221d;
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.65}
+.wrap{max-width:980px;margin:0 auto;padding-inline:20px}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.6rem,3.5vw,2.1rem);font-weight:600;color:var(--plum)}
+h3{font-size:1.2rem;font-weight:600}
+p{margin:0}
+.eyebrow{font-family:var(--ui);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--teal)}
+a{color:var(--teal)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+
+/* Masthead */
+.mast{background:var(--mast);color:var(--on-plum)}
+.mast .wrap{padding-block:28px 44px;display:grid;gap:22px}
+.brandrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-family:var(--ui);font-size:.85rem;letter-spacing:.06em}
+.wordmark{font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.wordmark span{color:#f0907b}
+.tag{border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:3px 12px}
+.mast h1{font-size:clamp(2.2rem,6.5vw,4rem);font-weight:600;max-width:15ch}
+.mast h1 em{font-style:normal;color:#f0907b}
+.mast .lede{font-size:1.15rem;max-width:62ch;color:#efe4ec}
+.mast .lede strong{color:#fff}
+.splitbar{display:grid;grid-template-columns:1fr 1fr;border-radius:10px;overflow:hidden;font-family:var(--ui);max-width:640px}
+.splitbar div{padding:14px 16px}
+.splitbar .h{background:#5ab7b2;color:#10302e}
+.splitbar .r{background:#f0907b;color:#3d1710}
+.splitbar b{display:block;font-size:1.05rem}
+.splitbar small{font-size:.88rem}
+
+section{padding-block:56px;border-bottom:1px solid var(--line)}
+.sec-head{display:grid;gap:10px;margin-bottom:28px;max-width:70ch}
+.sec-head p{color:var(--muted)}
+
+/* Report facts */
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:26px}
+.fact{background:var(--tint);border-radius:10px;padding:16px}
+.fact b{display:block;font-family:var(--display);font-size:2rem;font-weight:600;color:var(--plum);font-variant-numeric:tabular-nums;line-height:1.1}
+.fact span{font-family:var(--ui);font-size:.9rem;color:var(--muted)}
+.prose{display:grid;gap:14px;max-width:68ch}
+.note{font-family:var(--ui);font-size:.88rem;color:var(--muted);border-left:3px solid var(--slate);padding:6px 0 6px 12px;max-width:70ch}
+
+/* Conditions table */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.95rem}
+th{background:var(--mast);color:var(--on-plum);font-family:var(--ui);font-weight:600;text-align:left;padding:12px 14px;font-size:.9rem}
+td{padding:14px;vertical-align:top;border-top:1px solid var(--line)}
+tbody tr:nth-child(even) td{background:var(--tint)}
+td:first-child{font-family:var(--display);font-weight:600;color:var(--plum);width:18%}
+
+/* Strands */
+.strands{display:grid;gap:14px}
+.strand{display:grid;grid-template-columns:200px 1fr 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.strand .name{background:var(--tint);padding:16px;font-family:var(--display);font-weight:600;color:var(--plum);font-size:1.05rem}
+.strand .name small{display:block;font-family:var(--ui);font-weight:400;color:var(--muted);font-size:.82rem;margin-top:4px}
+.strand .col{padding:16px;min-width:0}
+.strand .col h4{font-family:var(--ui);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.strand .help h4{color:var(--teal)}
+.strand .repl{border-left:1px solid var(--line)}
+.strand .repl h4{color:var(--coral)}
+.strand p{font-size:.95rem}
+
+/* Primary callout */
+.callout{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;display:grid;gap:10px;align-content:start}
+.panel.feature{background:var(--tint);border-color:transparent}
+.panel ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:.96rem}
+
+/* Checker */
+.checker{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
+.examples{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{font-family:var(--ui);font-size:.85rem;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:99px;padding:6px 12px;cursor:pointer}
+.chip:hover{border-color:var(--teal)}
+.chip[aria-pressed="true"]{background:var(--mast);color:var(--on-plum);border-color:var(--mast)}
+.q{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--surface);margin:0 0 12px}
+.q legend{font-family:var(--ui);font-weight:600;font-size:.98rem;padding:0 4px}
+.q legend span{color:var(--teal);margin-right:6px}
+.q .hint{font-family:var(--ui);font-size:.84rem;color:var(--muted);margin:2px 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{font-family:var(--ui);font-size:.9rem;border:1px solid var(--line);border-radius:8px;padding:7px 11px;cursor:pointer;display:flex;align-items:center;gap:7px;background:var(--bg)}
+.opts input{accent-color:var(--teal)}
+.opts label:has(input:checked){border-color:var(--teal);background:var(--tint)}
+.verdict{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);border-radius:12px;padding:20px;display:grid;gap:12px;border:2px solid var(--line);background:var(--surface)}
+.verdict .badge{font-family:var(--display);font-size:1.6rem;font-weight:600}
+.verdict.helps{border-color:var(--ok);background:var(--ok-bg)} .verdict.helps .badge{color:var(--ok)}
+.verdict.care{border-color:var(--warn);background:var(--warn-bg)} .verdict.care .badge{color:var(--warn)}
+.verdict.replaces,.verdict.stop{border-color:var(--stop);background:var(--stop-bg)} .verdict.replaces .badge,.verdict.stop .badge{color:var(--stop)}
+.verdict ul{margin:0;padding-left:18px;font-size:.95rem;display:grid;gap:6px}
+.verdict .strandtag{font-family:var(--ui);font-size:.82rem;color:var(--muted)}
+.reset{font-family:var(--ui);font-size:.85rem;background:none;border:none;color:var(--teal);text-decoration:underline;cursor:pointer;padding:0;justify-self:start}
+
+/* Roles */
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.role{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;display:grid;gap:10px;align-content:start}
+.role h3{color:var(--plum)}
+.role .who{font-family:var(--ui);font-size:.85rem;color:var(--muted)}
+.role ul{margin:0;padding-left:20px;display:grid;gap:7px;font-size:.95rem}
+
+.sources ol{margin:0;padding-left:20px;display:grid;gap:8px;font-family:var(--ui);font-size:.92rem}
+footer{padding-block:28px 40px;font-family:var(--ui);font-size:.85rem;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width:760px){
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .strand{grid-template-columns:1fr}
+  .strand .repl{border-left:none;border-top:1px solid var(--line)}
+  .callout,.checker,.roles{grid-template-columns:1fr}
+  .verdict{position:static}
+  section{padding-block:40px}
+}
+@media (prefers-reduced-motion:no-preference){.verdict{transition:background-color .25s,border-color .25s}}
+</style>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="brandrow">
+      <span class="wordmark">Nova <span>Education Trust</span></span>
+      <span class="tag">inNOVAtive learning · Primary · 2026-27</span>
+    </div>
+    <h1>Does AI <em>help</em> the learning, or <em>do</em> the learning?</h1>
+    <p class="lede">A new review of the research on young people and generative AI gives us one question to ask every time AI comes near a lesson. This page sets out what the review says, how it fits <strong>ILP</strong>, and what it means for Nova primaries this year.</p>
+    <div class="splitbar" role="img" aria-label="Two outcomes: AI helps the learning, or AI replaces the learning">
+      <div class="h"><b>Helps</b><small>Pupils still do the thinking the lesson is for</small></div>
+      <div class="r"><b>Replaces</b><small>The tool does the thinking the lesson is for</small></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="report">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">The report</span>
+      <h2>Young people, learning and generative AI</h2>
+      <p>A rapid literature review from the Barker Institute and the University of Sydney, published August 2026, with implications for PreK-12 education.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>975</b><span>publications screened</span></div>
+      <div class="fact"><b>271</b><span>met the inclusion criteria</span></div>
+      <div class="fact"><b>5</b><span>conditions that decide the outcome</span></div>
+      <div class="fact"><b>3 to 18</b><span>age range covered (PreK-12)</span></div>
+    </div>
+    <div class="prose">
+      <p>The review deliberately moves the debate on from "is AI good or bad for learning?" Its answer is that it depends, and it names what it depends on: the learner, the design of the tool, the task, who else is involved, and the wider culture and context of the school.</p>
+      <p>Two ideas sit at the centre. The first is the difference between <em>cognition</em> (the thinking itself) and <em>metacognition</em> (knowing what thinking a task needs and managing it). The second is <em>strategic cognitive offloading</em>: deciding on purpose what to hand to a tool and what thinking to keep. The skill pupils need is knowing which is which. The question for teachers is whether AI supports the learning goal or replaces the learning.</p>
+      <p>That is the same principle we already use for iPads: <strong>useful for all, essential for some</strong>, as long as the device serves the learning rather than standing in for it.</p>
+    </div>
+    <p class="note" style="margin-top:22px">The full report is saved in Nova Primary Schools › ILP. Figures and the framework above are taken from the Barker Institute's launch page and the authors' AI in Education Podcast interview (20 August 2026). Everything below the report section is Nova's application of it, not a summary of the report's own recommendations.</p>
+  </div>
+</section>
+
+<section id="conditions">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">How it fits Nova</span>
+      <h2>The five conditions, in our language</h2>
+      <p>Each condition in the review already has a home in the Primary Playbook 26-27. This is where to look when deciding whether an AI use is a good idea.</p>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Condition</th><th>The question it raises</th><th>Where it lives at Nova</th></tr></thead>
+        <tbody>
+          <tr><td>The learner</td><td>Does this pupil already have the knowledge the tool would take over? You can only offload strategically what you already know.</td><td>PITA and Tracker+ notes on gaps; phonics, Reading Progress, Kaligo and Magma data on foundational skills; SEND profiles and IEPs.</td></tr>
+          <tr><td>The tool</td><td>Was it built for learning, is it age-appropriate, and does it keep data inside our tenant?</td><td>Trust-approved tools only: Copilot as the base product, Showbie AI insights, Magma AI assessment creation, Reading Progress. Nova AI policy and DPIA.</td></tr>
+          <tr><td>The task</td><td>What thinking is this task for? If the tool does that thinking, the task has lost its point.</td><td>ILP strands as the lesson design frame: I do, we do, you do; independent practice where pupils think hard.</td></tr>
+          <tr><td>Who else is involved</td><td>Is a teacher or TA checking, questioning and deciding, or is the pupil alone with the tool?</td><td>The We Do phase and quick whole-class checks; adult-led use in KS1; teacher judgement over every AI insight.</td></tr>
+          <tr><td>The context</td><td>Do the school's culture, routines and policy make good use the default?</td><td>Innovation pillar (Grow, Improve, Simplify); Doing More with Less; Workflow: Simple and Safe; Showbie routines and pupil user agreement.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="ilp">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">ILP strand by strand</span>
+      <h2>Where AI helps, and where it would replace</h2>
+      <p>Examples from tools we already use. The test is the same in every strand: who is doing the thinking that the learning needs?</p>
+    </div>
+    <div class="strands">
+      <div class="strand">
+        <div class="name">Direct Instruction<small>Explanation, modelling, guided practice</small></div>
+        <div class="col help"><h4>Helps</h4><p>A teacher uses Copilot to draft worked examples, non-examples or a hinge question, then sharpens them. Rewind the teacher lets pupils replay the modelling.</p></div>
+        <div class="col repl"><h4>Replaces</h4><p>A chatbot explanation stands in for teacher modelling, so pupils never see the thinking made visible or practise it with an adult in the We Do.</p></div>
+      </div>
+      <div class="strand">
+        <div class="name">Independent Practice<small>Thinking hard, retrieval, fluency</small></div>
+        <div class="col help"><h4>Helps</h4><p>Magma adapts practice to each pupil; Fact Fluency separates recall from counting. Speech to text lets a pupil with a transcription barrier compose at the level of their ideas.</p></div>
+        <div class="col repl"><h4>Replaces</h4><p>A pupil asks AI to write the paragraph, solve the problem or "find" the answer, so the practice that builds memory and fluency never happens.</p></div>
+      </div>
+      <div class="strand">
+        <div class="name">Assessment<small>Woven through, especially the We Do</small></div>
+        <div class="col help"><h4>Helps</h4><p>Showbie AI insights and Magma heat maps show who is ready, who is secure and who has a barrier, with no waiting time between assessment and teaching.</p></div>
+        <div class="col repl"><h4>Replaces</h4><p>The insight is accepted without the teacher looking at the work, or data is generated and filed without changing what happens next lesson.</p></div>
+      </div>
+      <div class="strand">
+        <div class="name">Feedback<small>Timely, targeted, leads to improvement</small></div>
+        <div class="col help"><h4>Helps</h4><p>AI drafts feedback or groups common errors; the teacher checks, adjusts and decides. Pupils then act on it themselves in lesson time.</p></div>
+        <div class="col repl"><h4>Replaces</h4><p>AI rewrites the pupil's work for them. It looks improved, but the pupil has not done the improving, so nothing is learned.</p></div>
+      </div>
+      <div class="strand">
+        <div class="name">Workflow: Simple and Safe<small>The enabler strand</small></div>
+        <div class="col help"><h4>Helps</h4><p>AI takes routine admin off teachers so time goes back into planning, modelling and feedback. Tools run inside the Nova tenant.</p></div>
+        <div class="col repl"><h4>Replaces</h4><p>Unapproved apps, pupil data pasted into consumer chatbots, or an extra tool that adds a step instead of removing one.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="primary">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">What this means for primary</span>
+      <h2>Foundations first, then offloading</h2>
+      <p>The review covers ages 3 to 18. Our pupils sit at the younger end, which changes the balance.</p>
+    </div>
+    <div class="callout">
+      <div class="panel feature">
+        <h3>Our working position</h3>
+        <ul>
+          <li>Pupils cannot offload strategically until they hold the knowledge themselves. Reading, writing, number facts and oracy are built by pupils, not handed to tools.</li>
+          <li>In Nova primaries, generative AI is mainly teacher-facing. Pupil-facing AI sits inside trust-approved, learning-designed tools such as Showbie, Magma and Reading Progress.</li>
+          <li>Pupils do not use open consumer chatbots in school. Most set minimum ages of 13 or above.</li>
+          <li>Accessibility is offloading done well: speech to text frees composition when transcription is not the goal. When transcription is the goal, Kaligo and handwriting practice come first.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Teaching the metacognition</h3>
+        <p>The review's key pupil skill, deciding what to keep and what to hand over, starts long before pupils use AI. It is the same self-regulation the EEF describes: plan, monitor, evaluate.</p>
+        <ul>
+          <li>Name the thinking: "Today the hard part is choosing the best evidence. That is your job."</li>
+          <li>Ask pupils when a tool helped and when it would have stopped them learning.</li>
+          <li>Link to the computing and PSHE units on what AI is and how it can be wrong.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="checker">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Classroom decision tool</span>
+      <h2>Help or replace? Check a use in five questions</h2>
+      <p>Pick an example to see how it works, or answer the questions for something you are planning. The verdict updates as you go.</p>
+    </div>
+    <div class="examples" role="group" aria-label="Example scenarios">
+      <button class="chip" type="button" data-ex="0" aria-pressed="true">Teacher drafts worked examples with Copilot</button>
+      <button class="chip" type="button" data-ex="1" aria-pressed="false">Y5 pupil asks a chatbot to write a paragraph</button>
+      <button class="chip" type="button" data-ex="2" aria-pressed="false">Speech to text for a Y4 pupil with a transcription barrier</button>
+      <button class="chip" type="button" data-ex="3" aria-pressed="false">Showbie AI insights after a quiz</button>
+    </div>
+    <div class="checker">
+      <form id="form" novalidate>
+        <fieldset class="q">
+          <legend><span>1</span>Who uses the AI?</legend>
+          <div class="opts">
+            <label><input type="radio" name="who" id="who-t" value="teacher">Teacher or TA</label>
+            <label><input type="radio" name="who" id="who-p" value="pupil">Pupil</label>
+          </div>
+        </fieldset>
+        <fieldset class="q">
+          <legend><span>2</span>Is it a trust-approved tool, with no personal data going outside Nova?</legend>
+          <div class="opts">
+            <label><input type="radio" name="safe" id="safe-y" value="yes">Yes</label>
+            <label><input type="radio" name="safe" id="safe-n" value="no">No or not sure</label>
+          </div>
+        </fieldset>
+        <fieldset class="q">
+          <legend><span>3</span>What thinking is the task for, and who does it?</legend>
+          <p class="hint">Think about the learning goal, not the activity.</p>
+          <div class="opts">
+            <label><input type="radio" name="think" id="think-p" value="pupil">The pupil still does it</label>
+            <label><input type="radio" name="think" id="think-a" value="ai">The AI does it</label>
+            <label><input type="radio" name="think" id="think-n" value="na">Not pupil learning (planning, admin)</label>
+          </div>
+        </fieldset>
+        <fieldset class="q">
+          <legend><span>4</span>Is the pupil already secure in what the AI takes over?</legend>
+          <div class="opts">
+            <label><input type="radio" name="secure" id="sec-y" value="yes">Yes, or it is not the goal</label>
+            <label><input type="radio" name="secure" id="sec-n" value="no">No, they are still learning it</label>
+            <label><input type="radio" name="secure" id="sec-na" value="na">Not applicable</label>
+          </div>
+        </fieldset>
+        <fieldset class="q">
+          <legend><span>5</span>Does an adult check the output before it shapes learning?</legend>
+          <div class="opts">
+            <label><input type="radio" name="check" id="chk-y" value="yes">Yes</label>
+            <label><input type="radio" name="check" id="chk-n" value="no">No</label>
+          </div>
+        </fieldset>
+      </form>
+      <aside id="verdict" class="verdict" aria-live="polite">
+        <span class="eyebrow">Verdict</span>
+        <div class="badge" id="badge">Answer the questions</div>
+        <ul id="reasons"><li>Choose an example above or work through the five questions.</li></ul>
+        <span class="strandtag" id="strand"></span>
+        <button class="reset" type="button" id="reset">Clear answers</button>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="actions">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Implications and actions</span>
+      <h2>What we do with this in 2026-27</h2>
+      <p>Timed to the improvement phase after October half term, so new approaches go in on top of secure routines.</p>
+    </div>
+    <div class="roles">
+      <div class="role">
+        <h3>Teachers and TAs</h3>
+        <span class="who">Every classroom</span>
+        <ul>
+          <li>Use the five questions before any new AI use in a lesson.</li>
+          <li>Use AI for your preparation (examples, questions, adapted texts) and check everything before it reaches pupils.</li>
+          <li>Act on Showbie AI insights and Magma heat maps in the next lesson, not the next week.</li>
+          <li>Tell pupils which part of the thinking is theirs, every time.</li>
+        </ul>
+      </div>
+      <div class="role">
+        <h3>inNOVAtors</h3>
+        <span class="who">One per school, half-termly network</span>
+        <ul>
+          <li>Run the help-or-replace check through the Canvas trial: does it remove a step or add one?</li>
+          <li>Collect one "helps" and one "replaces" example from your school for the next meeting.</li>
+          <li>Use the weekly KS2 T&amp;L assembly to model the language of keeping the thinking.</li>
+        </ul>
+      </div>
+      <div class="role">
+        <h3>Headteachers and SLT</h3>
+        <span class="who">Self-evaluation and QA</span>
+        <ul>
+          <li>Add "who is doing the thinking?" to ILP walks and QA visits, in line with how we already look at independent practice.</li>
+          <li>Check the Nova AI policy and approved tools list are known by all staff, including supply and new starters.</li>
+          <li>Where AI features in the SEF, describe the impact on learning, not the number of tools.</li>
+        </ul>
+      </div>
+      <div class="role">
+        <h3>Central team</h3>
+        <span class="who">Primary Support Team, IT</span>
+        <ul>
+          <li>Build the five questions into ILP strand CPD and the accreditation pathway.</li>
+          <li>Align the Nova AI policy and DPIA with the five conditions, especially pupil-facing use and age limits.</li>
+          <li>Feed the "useful for all, essential for some" framing into Rachel's accessibility and adaptation training.</li>
+          <li>Brief trustees through the Education Board on the help-or-replace principle as part of Doing More with Less.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sources" class="sources">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Sources</span><h2>Read further</h2></div>
+    <ol>
+      <li>Barker Institute and University of Sydney (2026). <em>Young people, learning, and generative AI: a rapid literature review and implications for PreK-12 education.</em> <a href="https://doi.org/10.25910/89n4-a383">doi.org/10.25910/89n4-a383</a>. Copy saved in Nova Primary Schools › ILP.</li>
+      <li>Barker Institute launch article. <a href="https://barker.institute/news/young-people-learning-and-generative-ai-a-rapid-literature-review-and-implications-for-prek-12-education/">barker.institute</a></li>
+      <li>AI in Education Podcast, "When does AI help learning, and when does it replace it?", 20 August 2026, with Dr Natasha Arthars, Dr Hongzhi (Veronica) Yang and Dr Matthew Hill. <a href="https://podcasts.apple.com/gb/podcast/when-does-ai-help-learning-and-when-does-it-replace-it/id1481311877?i=1000784665994">Apple Podcasts</a></li>
+      <li>Education Endowment Foundation. <em>Metacognition and self-regulated learning</em> guidance report. <a href="https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/metacognition">eef.org.uk</a></li>
+      <li>Nova Primary Playbook 26-27; ILP strands; Nova AI policy.</li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Nova Education Trust · Teamwork. Innovation. Results.</span><span>Primary School Improvement · October 2026</span></div></footer>
+
+<script>
+(function(){
+  var form=document.getElementById('form');
+  var box=document.getElementById('verdict'),badge=document.getElementById('badge'),reasons=document.getElementById('reasons'),strand=document.getElementById('strand');
+  var chips=[].slice.call(document.querySelectorAll('.chip'));
+  var examples=[
+    {who:'teacher',safe:'yes',think:'na',secure:'na',check:'yes'},
+    {who:'pupil',safe:'no',think:'ai',secure:'no',check:'no'},
+    {who:'pupil',safe:'yes',think:'pupil',secure:'yes',check:'yes'},
+    {who:'teacher',safe:'yes',think:'pupil',secure:'na',check:'yes'}
+  ];
+  function val(n){var el=form.querySelector('input[name="'+n+'"]:checked');return el?el.value:null}
+  function set(a){['who','safe','think','secure','check'].forEach(function(n){
+    form.querySelectorAll('input[name="'+n+'"]').forEach(function(i){i.checked=(i.value===a[n])})})}
+  function render(cls,title,list,tag){
+    box.className='verdict'+(cls?' '+cls:'');badge.textContent=title;
+    reasons.innerHTML='';list.forEach(function(t){var li=document.createElement('li');li.textContent=t;reasons.appendChild(li)});
+    strand.textContent=tag||'';
+  }
+  function evaluate(){
+    var a={who:val('who'),safe:val('safe'),think:val('think'),secure:val('secure'),check:val('check')};
+    var answered=Object.keys(a).filter(function(k){return a[k]}).length;
+    if(a.safe==='no'){return render('stop','Stop: not safe to use',['Use a trust-approved tool instead, and keep pupil names and data inside the Nova tenant.','Most consumer chatbots set minimum ages of 13 or above, so they are not for primary pupils.','Check the Nova AI policy or ask your inNOVAtor.'],'ILP strand: Workflow, Simple and Safe')}
+    if(a.think==='ai'){return render('replaces','Replaces the learning',['The AI is doing the thinking the task exists to build.','Redesign so the pupil does the hard part and AI supports around it, or remove the AI from this task.','Ask: what should the pupil be able to do without it by the end of the unit?'],'ILP strand: Independent Practice')}
+    if(a.who==='pupil'&&a.secure==='no'){return render('replaces','Likely replaces the learning',['The pupil is not yet secure in what the tool takes over, so they cannot offload it strategically.','Build the foundation first through modelling and practice, then reintroduce the tool.','Exception: an assessed access need. Record it in the pupil profile and keep teaching the skill alongside.'],'ILP strands: Direct Instruction, Independent Practice')}
+    if(answered<5){return render('','Keep going',['Answer all five questions for a verdict.'],'')}
+    if(a.check==='no'){return render('care','Proceed with care',['The use looks sound, but nobody checks the output before it shapes learning.','AI makes confident mistakes. Build in a teacher check, especially in the We Do phase.'],'ILP strands: Assessment, Feedback')}
+    var tag=a.think==='na'?'ILP strand: Workflow, Simple and Safe':(a.who==='teacher'?'ILP strands: Assessment, Feedback':'ILP strand: Independent Practice');
+    var list=a.think==='na'?['This is preparation or admin, so no pupil learning is offloaded.','Time saved should go back into modelling, feedback and adaptive teaching (Doing More with Less).','Check accuracy before anything reaches pupils.']
+      :['The pupil keeps the thinking the lesson is for, and an adult checks what the tool produces.','Name for pupils which part is theirs and which part the tool supports.','Look for the impact in their work, not just the activity completed.'];
+    render('helps','Helps the learning',list,tag);
+  }
+  form.addEventListener('change',function(){chips.forEach(function(c){c.setAttribute('aria-pressed','false')});evaluate()});
+  form.addEventListener('submit',function(e){e.preventDefault()});
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    chips.forEach(function(x){x.setAttribute('aria-pressed','false')});c.setAttribute('aria-pressed','true');
+    set(examples[+c.dataset.ex]);evaluate()})});
+  document.getElementById('reset').addEventListener('click',function(){
+    form.reset();chips.forEach(function(x){x.setAttribute('aria-pressed','false')});
+    render('','Answer the questions',['Choose an example above or work through the five questions.'],'')});
+  set(examples[0]);evaluate();
+})();
+</script>
+
+</body></html>

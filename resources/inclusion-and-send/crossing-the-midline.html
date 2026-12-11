@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crossing the Midline: Lesson Overview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --plum:#4D2F48; --coral:#F0907B; --teal:#5AB7B2; --grey:#7C98AB;
+  --bg:#FFFFFF; --surface:#F3F6F8; --ink:#4D2F48; --text:#2E1F2C; --muted:#5B6B78;
+  --line:#D5DEE5; --skin:#F4CFA6; --tealtext:#2F7F7B; --coraltext:#B4523C;
+  --tile:#FFFFFF; --overlay:rgba(36,22,34,.55);
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1E1420; --surface:#2A1D2B; --ink:#E9DCE7; --text:#F1E9EF; --muted:#B9C5CE;
+    --line:#46354A; --tile:#261A28; --tealtext:#7FD0CB; --coraltext:#F6A996; --overlay:rgba(0,0,0,.65);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1E1420; --surface:#2A1D2B; --ink:#E9DCE7; --text:#F1E9EF; --muted:#B9C5CE;
+  --line:#46354A; --tile:#261A28; --tealtext:#7FD0CB; --coraltext:#F6A996; --overlay:rgba(0,0,0,.65);
+  color-scheme: dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Atkinson Hyperlegible",Verdana,"Segoe UI",sans-serif;font-size:1.0625rem;line-height:1.6}
+h1,h2,h3{font-family:"Fredoka","Trebuchet MS","Segoe UI",sans-serif;color:var(--ink);font-weight:600;line-height:1.15;margin:0}
+a{color:var(--tealtext)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;padding:3rem 0 2rem}
+.brand{font-weight:700;color:var(--muted);font-size:.95rem;margin:0 0 1rem}
+.brand span{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:middle}
+h1{font-size:clamp(2.3rem,5.5vw,3.6rem);letter-spacing:-.01em}
+.lede{font-size:1.2rem;max-width:34em;margin:1rem 0 0;color:var(--text)}
+.hero svg{width:100%;height:auto;max-height:340px}
+
+/* the midline motif */
+.mid{stroke:var(--teal);stroke-width:2;stroke-dasharray:6 6}
+.lm{stroke:var(--ink);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.cx{stroke:var(--coral);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.hd{fill:var(--skin);stroke:var(--ink);stroke-width:2.5}
+.ob{stroke:var(--ink);stroke-width:2}
+.thin{stroke:var(--ink);stroke-width:2;fill:none}
+
+/* sections */
+section{padding:2.25rem 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(1.6rem,3.2vw,2.1rem);margin-bottom:1rem}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.cols p{margin:0 0 .9rem;max-width:36em}
+.note{background:var(--surface);border-left:6px solid var(--coral);padding:1.1rem 1.25rem;border-radius:0 12px 12px 0;margin-top:1.25rem;max-width:62em}
+.note h3{font-size:1.2rem;margin-bottom:.4rem}
+.note p{margin:.4rem 0}
+.signs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.6rem 1.5rem;padding:0;margin:.5rem 0 0;list-style:none}
+.signs li{padding-left:1.4rem;position:relative}
+.signs li::before{content:"";position:absolute;left:0;top:.55em;width:.6rem;height:.6rem;border-radius:50%;background:var(--teal)}
+
+/* activity grid */
+.intro-grid{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.intro-grid p{margin:0;max-width:38em;color:var(--muted)}
+.key{display:flex;gap:1rem;flex-wrap:wrap;font-size:.95rem;color:var(--muted)}
+.key i{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;background:var(--tile);border:2px solid var(--line);border-radius:18px;padding:.75rem .75rem 1rem;display:flex;flex-direction:column;gap:.4rem;transition:border-color .15s, transform .15s}
+.tile:hover{border-color:var(--teal)}
+.tile:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.tile svg{width:100%;height:auto;background:var(--surface);border-radius:12px}
+.tile h3{font-size:1.25rem;padding:0 .25rem}
+.tile .meta{display:flex;justify-content:space-between;align-items:center;padding:0 .25rem;font-size:.92rem;color:var(--muted)}
+.tag{font-weight:700;border-radius:999px;padding:.1rem .65rem;font-size:.85rem}
+.tag.gross{background:color-mix(in srgb,var(--teal) 22%,transparent);color:var(--tealtext)}
+.tag.fine{background:color-mix(in srgb,var(--coral) 24%,transparent);color:var(--coraltext)}
+.tag.write{background:color-mix(in srgb,var(--grey) 25%,transparent);color:var(--ink)}
+.open{color:var(--tealtext);font-weight:700}
+
+/* dialog */
+dialog{border:none;padding:0;border-radius:20px;max-width:760px;width:calc(100% - 2rem);max-height:calc(100% - 2rem);background:var(--bg);color:var(--text);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:var(--overlay)}
+.dlg{display:flex;flex-direction:column;max-height:calc(100vh - 2rem)}
+.dlg-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.25rem;border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0}
+.dlg-head h2{margin:0;font-size:1.6rem}
+.close{all:unset;cursor:pointer;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--surface);color:var(--ink);font-size:1.5rem;line-height:1;flex:none}
+.dlg-body{overflow:auto;padding:1.25rem}
+.dlg-top{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;align-items:start}
+.dlg-top svg{width:100%;height:auto;background:var(--surface);border-radius:14px}
+.dlg-body h3{font-size:1.15rem;margin:1.2rem 0 .4rem}
+.dlg-body p{margin:.3rem 0 .6rem}
+.dlg-body ol{margin:.2rem 0;padding-left:1.4rem}
+.dlg-body ol li{margin:.3rem 0}
+.ea{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:1rem}
+.ea div{background:var(--surface);border-radius:12px;padding:.75rem .9rem}
+.ea b{display:block;margin-bottom:.2rem}
+.ea .e b{color:var(--tealtext)} .ea .h b{color:var(--coraltext)}
+.video{display:inline-flex;align-items:center;gap:.6rem;background:var(--plum);color:#fff;text-decoration:none;font-weight:700;padding:.7rem 1.1rem;border-radius:999px;margin-top:.6rem}
+:root[data-theme="dark"] .video{background:var(--coral);color:#2E1F2C}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .video{background:var(--coral);color:#2E1F2C}}
+.video svg{width:16px;height:16px;flex:none}
+.vnote{font-size:.88rem;color:var(--muted);margin-top:.4rem}
+.src{font-size:.9rem;color:var(--muted);margin-top:1rem}
+.look{border-left:4px solid var(--teal);padding:.2rem 0 .2rem .8rem}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;font-size:.95rem;color:var(--muted)}
+footer h2{font-size:1.4rem}
+footer ul{padding-left:1.2rem;margin:.5rem 0}
+footer li{margin:.25rem 0}
+.stripe{display:flex;height:6px}
+.stripe i{flex:1}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;padding-top:2rem}
+  .hero svg{max-height:260px}
+  .cols{grid-template-columns:1fr;gap:0}
+  .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .dlg-top,.ea{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body><div style="background:#4d2f48;padding:8px 16px;margin:0;font:500 14px/1.4 Jost,system-ui,-apple-system,'Segoe UI',sans-serif;position:relative;z-index:1000;"><a href="../../school-improvement.html#inclusion-and-send" style="color:#ffffff;text-decoration:none;">&larr; Back to School improvement</a></div>
+<div class="stripe" aria-hidden="true"><i style="background:#5AB7B2"></i><i style="background:#F0907B"></i><i style="background:#7C98AB"></i><i style="background:#4D2F48"></i></div>
+<main class="wrap">
+
+<header class="hero">
+  <div>
+    <p class="brand"><span style="background:#4D2F48"></span><span style="background:#F0907B"></span><span style="background:#5AB7B2"></span>&nbsp;Nova Education Trust, staff lesson overview</p>
+    <h1>Crossing the midline</h1>
+    <p class="lede">Nine short activities that get pupils reaching, twisting and drawing across the middle of their bodies, to support gross motor skills, fine motor skills and handwriting. Tap any activity for a video, a description and directions for adults.</p>
+  </div>
+  <svg viewBox="0 0 260 230" role="img" aria-label="A child reaching their right hand across the dashed midline of their body to touch their left knee">
+    <line class="mid" x1="130" y1="6" x2="130" y2="226"/>
+    <text x="138" y="18" font-size="12" fill="var(--tealtext)" font-family="Atkinson Hyperlegible, sans-serif">the midline</text>
+    <path class="lm" d="M130 70 L130 135"/>
+    <path class="lm" d="M130 135 L120 180 L116 220"/>
+    <path class="lm" d="M130 135 L158 150 L150 188"/>
+    <path class="lm" d="M130 82 L156 98 L168 120"/>
+    <path class="cx" d="M130 82 L112 112 L152 146"/>
+    <circle class="hd" cx="130" cy="48" r="20"/>
+    <path d="M96 118 q-14 -14 -2 -30" fill="none" stroke="var(--coral)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M90 92 l4 -6 l5 5" fill="none" stroke="var(--coral)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</header>
+
+<section aria-labelledby="what">
+  <h2 id="what">What is crossing the midline?</h2>
+  <div class="cols">
+    <div>
+      <p>Imagine a line running from the top of the head, down the nose to the belly button. It splits the body into a left side and a right side. Crossing the midline means moving a hand, foot or the eyes across that line to work on the other side, or twisting the body around it.</p>
+      <p>We do it all day without noticing: reaching for a seatbelt, pulling on a sock, writing from one side of the page to the other. Children who find it hard tend to avoid it. They swap hands halfway across a page, turn their paper or their whole body, or colour the left of a picture with the left hand and the right with the right hand.</p>
+    </div>
+    <div>
+      <p><b>The science.</b> Each side of the brain controls the opposite side of the body, so the right side of the brain moves the left hand. Tasks like catching a ball or tying laces need both sides of the brain to work together, which some children find hard (<a href="https://www.somersetft.nhs.uk/children-and-young-peoples-therapy-service/crossing-the-midline-of-the-body/" target="_blank" rel="noopener">Somerset NHS</a>).</p>
+      <p>Crossing the midline develops gradually. Babies already reach across their bodies, and children become more willing to reach across with their preferred hand as they grow. Hand preference is much weaker at 4 to 5 years than at 8 to 11, and research links midline crossing with age and with how quickly children can move pegs (<a href="https://core.ac.uk/download/88903.pdf" target="_blank" rel="noopener">Hill and Khanem, 2009</a>). Not reaching across by around 3 to 4 years may signal a delay worth watching (<a href="https://doi.org/10.1002/brb3.1025" target="_blank" rel="noopener">Scharoun Benson, 2018</a>).</p>
+      <p>For handwriting, a child who avoids crossing keeps swapping hands, so neither hand gets the practice it needs to become skilled (<a href="https://www.somersetft.nhs.uk/children-and-young-peoples-therapy-service/crossing-the-midline-of-the-body/" target="_blank" rel="noopener">Somerset NHS</a>).</p>
+    </div>
+  </div>
+  <div class="note">
+    <h3>What the evidence does and does not say</h3>
+    <p>Midline crossing is a skill that can improve with practice: a motor skills training programme increased midline crossing in children with developmental coordination disorder (<a href="https://doi.org/10.3390/sym14061259" target="_blank" rel="noopener">Symmetry, 2022</a>).</p>
+    <p>Be cautious of claims that cross-body exercises "connect the two halves of the brain" to boost reading or learning. These ideas come from programmes such as Brain Gym, and reviews have found no good research to support them (<a href="https://blog.soton.ac.uk/edpsych/files/2015/08/Brain-Gym-Dec-2012-Lindsay-Patterson.pdf" target="_blank" rel="noopener">summary of Hyatt, 2007</a>; <a href="https://emerald.com/insight/content/doi/10.1108/S0735-004X20160000029008" target="_blank" rel="noopener">review of movement interventions</a>). Treat these activities as coordination practice and a useful movement break, and pair them with handwriting practice, as in our Core Strength and Fine Motor programmes.</p>
+  </div>
+</section>
+
+<section aria-labelledby="signs">
+  <h2 id="signs">Signs a pupil may be avoiding the midline</h2>
+  <ul class="signs">
+    <li>Swaps hands halfway across a page or a picture</li>
+    <li>Turns the paper or whole body instead of reaching across</li>
+    <li>Uses each hand only on its own side of the table</li>
+    <li>No clear writing hand by the end of Reception</li>
+    <li>Loses their place reading or copying across a line</li>
+    <li>Finds dressing, laces or using a knife and fork together hard</li>
+  </ul>
+</section>
+
+<section aria-labelledby="acts">
+  <div class="intro-grid">
+    <div>
+      <h2 id="acts">Nine activities</h2>
+      <p>Each takes 3 to 5 minutes. Mix one or two into a warm-up before writing. In every activity the coral shows the part of the body crossing the dashed midline.</p>
+    </div>
+    <div class="key" aria-label="Key">
+      <span><i style="background:var(--teal)"></i>Gross motor</span>
+      <span><i style="background:var(--coral)"></i>Fine motor</span>
+      <span><i style="background:var(--grey)"></i>Handwriting</span>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Safety and next steps</h2>
+    <ul>
+      <li>Clear space for whole-body activities, and keep small items away from pupils who mouth objects.</li>
+      <li>Pupils with a physical disability, a medical condition or an existing therapy programme should follow their therapist's advice.</li>
+      <li>If a pupil still avoids crossing the midline after a few months of regular practice, or has wider coordination difficulties, talk to the SENCo. In Nottingham and Nottinghamshire, children's occupational therapy is provided by <a href="https://www.nottinghamshirehealthcare.nhs.uk/cpo-ot-parents-carers" target="_blank" rel="noopener">Nottinghamshire Healthcare NHS Foundation Trust</a> (0300 123 3387), which accepts referrals from schools, GPs, paediatricians and therapists.</li>
+    </ul>
+    <h2 style="margin-top:1.5rem">Sources</h2>
+    <ul>
+      <li><a href="https://www.somersetft.nhs.uk/children-and-young-peoples-therapy-service/crossing-the-midline-of-the-body/" target="_blank" rel="noopener">Somerset NHS Foundation Trust: Crossing the midline of the body</a></li>
+      <li><a href="https://www.alderhey.nhs.uk/wp-content/uploads/2024/04/Crossing-Midline-Leaflet-PIAG-266.pdf" target="_blank" rel="noopener">Alder Hey Children's NHS Foundation Trust: Crossing midline leaflet</a></li>
+      <li><a href="https://www.theottoolbox.com/crossing-midline-march-gross-motor/" target="_blank" rel="noopener">The OT Toolbox: Crossing midline activities</a></li>
+      <li><a href="https://core.ac.uk/download/88903.pdf" target="_blank" rel="noopener">Hill and Khanem (2009): The development of hand preference in children, Brain and Cognition</a></li>
+      <li><a href="https://doi.org/10.3390/sym14061259" target="_blank" rel="noopener">Motor skills training programme reinforces crossing the body's midline in children with DCD (Symmetry, 2022)</a></li>
+      <li><a href="https://doi.org/10.1002/brb3.1025" target="_blank" rel="noopener">Scharoun Benson (2018): Hand selection in a preferential reaching task, Brain and Behavior</a></li>
+      <li><a href="https://blog.soton.ac.uk/edpsych/files/2015/08/Brain-Gym-Dec-2012-Lindsay-Patterson.pdf" target="_blank" rel="noopener">University of Southampton: Brain Gym evidence summary (citing Hyatt, 2007)</a></li>
+      <li><a href="https://emerald.com/insight/content/doi/10.1108/S0735-004X20160000029008" target="_blank" rel="noopener">Movement as behavioural moderator: what does the research say? (review of Brain Gym)</a></li>
+    </ul>
+    <p>General activities to support development; not a substitute for assessment by an occupational therapist.</p>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <div class="dlg">
+    <div class="dlg-head">
+      <h2 id="dlg-title"></h2>
+      <button class="close" id="close" aria-label="Close">&times;</button>
+    </div>
+    <div class="dlg-body" id="dlg-body"></div>
+  </div>
+</dialog>
+
+<script>
+const H = '<circle class="hd" cx="100" cy="30" r="12"/>';
+const M = '<line class="mid" x1="100" y1="2" x2="100" y2="158"/>';
+const SV = (inner,label)=>`<svg viewBox="0 0 200 160" role="img" aria-label="${label}">${inner}</svg>`;
+
+const acts = [
+{ id:"cross-crawl", name:"Cross crawl", type:"gross", tagText:"Gross motor", time:"3 minutes",
+  alt:"Child marching with right hand crossing to touch raised left knee",
+  svg: M+'<path class="lm" d="M100 44 L100 90"/><path class="lm" d="M100 90 L94 116 L92 145"/><path class="lm" d="M100 90 L120 100 L114 124"/><path class="lm" d="M100 52 L118 66 L126 84"/><path class="cx" d="M100 52 L88 74 L116 98"/>'+H,
+  what:"Pupils march on the spot, touching each lifted knee with the opposite hand. It is quick, needs no equipment and works for a whole class beside their desks.",
+  why:"Every touch takes a hand across the body while the pupil balances on one leg, building coordination between the two sides of the body and core control.",
+  setup:"Space to stand an arm's length apart. Music with a steady beat helps.",
+  steps:["Stand tall with feet hip-width apart.","Demonstrate facing the same way as the class, or mirror them and say \"the opposite hand\" rather than left or right.","March on the spot slowly. As one knee lifts, touch it with the opposite hand.","Keep going for 10 touches each side, counting together.","Speed up with the music, then slow right down for the last few."],
+  look:"The hand reaches all the way across rather than swinging on its own side, and the body stays facing forwards.",
+  easier:"Sit on a chair and tap the opposite knee, or hold a desk for balance.",
+  harder:"Touch elbow to opposite knee, go in slow motion, or tap the opposite heel behind.",
+  q:"cross crawl exercise for kids",
+  src:'<a href="https://www.somersetft.nhs.uk/children-and-young-peoples-therapy-service/crossing-the-midline-of-the-body/" target="_blank" rel="noopener">Somerset NHS</a>; <a href="https://www.theottoolbox.com/crossing-midline-march-gross-motor/" target="_blank" rel="noopener">The OT Toolbox</a>'},
+{ id:"simon-says", name:"Simon Says: cross touches", type:"gross", tagText:"Gross motor", time:"5 minutes",
+  alt:"Child touching their left shoulder with their right hand",
+  svg: M+'<rect x="8" y="8" width="66" height="26" rx="10" fill="var(--surface)" class="ob"/><path d="M60 34 l6 10 l2 -10" fill="var(--surface)" class="ob"/><text x="41" y="25" text-anchor="middle" font-size="10" fill="var(--ink)" font-family="Atkinson Hyperlegible, sans-serif">Simon says</text><path class="lm" d="M100 44 L100 92"/><path class="lm" d="M100 92 L90 122 L88 148"/><path class="lm" d="M100 92 L110 122 L112 148"/><path class="lm" d="M100 52 L118 70 L122 90"/><path class="cx" d="M100 52 L92 74 L112 56"/>'+H,
+  what:"A familiar game where every instruction sends a hand across the body: right hand to left shoulder, left hand to right ear, right elbow to left knee.",
+  why:"Pupils have to listen, plan and then cross the midline, which builds body awareness and left and right knowledge as well as coordination.",
+  setup:"Whole class standing. Optional coloured wristbands on the writing hand for younger pupils.",
+  steps:["Explain the rules: only move when the instruction starts with \"Simon says\".","Give one cross-body instruction at a time, e.g. \"Simon says, right hand on left shoulder\".","Use a mix of shoulders, ears, knees, hips and feet.","Say the instruction, pause, then demonstrate, so pupils process the words first.","Finish with two quick fire rounds and a calm final pose."],
+  look:"Pupils who touch the same-side body part, or turn their whole body instead of reaching. Note who needs to copy others.",
+  easier:"Use wristbands (\"band hand to the other knee\") instead of left and right; slow down.",
+  harder:"Two-step instructions, elbows to knees, or a pupil leading the game.",
+  q:"crossing the midline Simon says game kids",
+  src:'<a href="https://www.somersetft.nhs.uk/children-and-young-peoples-therapy-service/crossing-the-midline-of-the-body/" target="_blank" rel="noopener">Somerset NHS</a>'},
+{ id:"ribbon-eights", name:"Ribbon figure of eight", type:"gross", tagText:"Gross motor", time:"4 minutes",
+  alt:"Child drawing a large sideways figure of eight in the air with a ribbon",
+  svg: M+'<path d="M100 40 C80 12 40 12 40 40 C40 68 80 68 100 40 C120 12 160 12 160 40 C160 68 120 68 100 40" fill="none" stroke="var(--coral)" stroke-width="4" stroke-dasharray="2 7" stroke-linecap="round"/><path class="lm" d="M100 70 L100 112"/><path class="lm" d="M100 112 L90 136 L88 156"/><path class="lm" d="M100 112 L110 136 L112 156"/><path class="lm" d="M100 78 L116 92 L120 108"/><path class="cx" d="M100 78 L88 66 L72 54"/><line x1="72" y1="54" x2="62" y2="42" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><circle class="hd" cx="100" cy="56" r="12"/>',
+  what:"Pupils draw a giant sideways figure of eight in the air with a ribbon or scarf, keeping the centre of the eight in line with their nose.",
+  why:"The arm sweeps right across the body and back, and the eyes follow the ribbon from side to side, the same direction they track when reading and writing.",
+  setup:"A ribbon stick, scarf or strip of crepe paper per pupil. Space to swing arms safely.",
+  steps:["Stand or kneel facing forwards, feet still.","Hold the ribbon in the writing hand, arm straight in front.","Start in the middle, go up and to the left first, round and back through the middle, then up and round to the right.","Make the eight as big as the arm can reach, and keep the body still: only the arm moves.","After 5 eights, swap hands, then try both hands together holding one ribbon."],
+  look:"The centre of the eight stays in front of the body, and the pupil does not step sideways to reach.",
+  easier:"Use a scarf, go slowly to music, or follow an adult's ribbon.",
+  harder:"Smaller, faster eights; draw letters or names in the air.",
+  q:"ribbon figure of eight crossing midline children",
+  src:'<a href="https://www.somersetft.nhs.uk/children-and-young-peoples-therapy-service/crossing-the-midline-of-the-body/" target="_blank" rel="noopener">Somerset NHS</a>; <a href="https://www.theottoolbox.com/crossing-midline-march-gross-motor/" target="_blank" rel="noopener">The OT Toolbox</a>'},
+{ id:"balloon-tennis", name:"One-hand balloon tennis", type:"gross", tagText:"Gross motor", time:"5 minutes",
+  alt:"Child reaching across their body with one hand to hit a balloon on the other side",
+  svg: M+'<ellipse cx="44" cy="40" rx="20" ry="24" fill="var(--coral)" stroke="var(--ink)" stroke-width="2"/><path d="M44 64 q4 10 -2 18" class="thin"/><path class="lm" d="M100 44 L100 92"/><path class="lm" d="M100 92 L90 122 L86 148"/><path class="lm" d="M100 92 L112 120 L118 146"/><path class="lm" d="M100 52 L112 74 L112 92"/><path class="cx" d="M100 52 L84 52 L66 46"/>'+H,
+  what:"Pupils keep a balloon in the air using only one hand, while the adult sends it to the opposite side so they have to reach across.",
+  why:"Reaching across to hit a moving target combines midline crossing, trunk rotation, eye-hand coordination and balance.",
+  setup:"One balloon per pair. Clear space away from furniture.",
+  steps:["The pupil puts their other hand on their tummy or behind their back.","The adult or partner taps the balloon gently towards the side opposite the hitting hand.","The pupil reaches across and taps it back with an open hand.","Count how many taps the pair can keep going.","After a round, swap the hitting hand."],
+  look:"The pupil reaches and twists rather than shuffling sideways or switching hands.",
+  easier:"Catch the balloon with both hands instead of hitting it.",
+  harder:"Use a paper plate bat, aim at a target, or kick a ball into a goal on the opposite side.",
+  q:"balloon tennis crossing midline occupational therapy",
+  src:'<a href="https://www.somersetft.nhs.uk/children-and-young-peoples-therapy-service/crossing-the-midline-of-the-body/" target="_blank" rel="noopener">Somerset NHS</a>'},
+{ id:"beanbag-legs", name:"Beanbag legs", type:"gross", tagText:"Gross motor", time:"4 minutes",
+  alt:"Child sitting with legs out, placing a beanbag on the opposite leg",
+  svg: M+'<path class="lm" d="M100 74 L100 116"/><path class="lm" d="M100 116 L70 150"/><path class="lm" d="M100 116 L130 150"/><rect x="74" y="132" width="12" height="9" rx="2" fill="var(--teal)" class="ob"/><rect x="116" y="138" width="12" height="9" rx="2" fill="var(--teal)" class="ob"/><path class="lm" d="M100 84 L84 100 L80 116"/><path class="cx" d="M100 84 L110 108 L122 130"/><rect x="118" y="124" width="12" height="9" rx="2" fill="var(--coral)" class="ob"/><circle class="hd" cx="100" cy="60" r="12"/>',
+  what:"Sitting on the floor with legs out straight, pupils pick up beanbags with one hand and place them on the opposite leg, then swap.",
+  why:"Sitting takes balance out of the task, so pupils who find standing activities hard can focus on reaching across with control.",
+  setup:"A carpet space and 6 beanbags per pupil, in a pile beside one hip.",
+  steps:["Sit tall with legs straight out in front.","Put the beanbags by the right hip.","With the right hand, pick up one beanbag and place it on the left leg: knee, shin, then ankle.","Once all are placed, collect them with the left hand and place them on the right leg.","Finish by naming where each beanbag is."],
+  look:"The pupil keeps sitting tall and does not pass the beanbag to the other hand at the middle.",
+  easier:"Use fewer beanbags placed near the knee.",
+  harder:"Call out a body part or colour order; reach further down to the ankle.",
+  q:"beanbag crossing midline activity children sitting",
+  src:'<a href="https://www.somersetft.nhs.uk/children-and-young-peoples-therapy-service/crossing-the-midline-of-the-body/" target="_blank" rel="noopener">Somerset NHS</a>'},
+{ id:"sort-across", name:"Sort across the table", type:"fine", tagText:"Fine motor", time:"5 minutes",
+  alt:"Child at a table reaching across with one hand to drop an item into a pot on the other side",
+  svg: M+'<rect x="20" y="112" width="160" height="6" rx="2" fill="var(--grey)"/><path d="M28 112 l4 -22 h28 l4 22 z" fill="var(--surface)" class="ob"/><path d="M140 112 l4 -22 h28 l4 22 z" fill="var(--surface)" class="ob"/><circle cx="150" cy="100" r="5" fill="var(--teal)" class="ob"/><circle cx="162" cy="102" r="5" fill="var(--coral)" class="ob"/><circle cx="156" cy="92" r="5" fill="var(--grey)" class="ob"/><path class="lm" d="M100 64 L100 108"/><path class="lm" d="M100 72 L82 92 L80 108"/><path class="cx" d="M100 72 L76 82 L50 86"/><circle cx="46" cy="86" r="5" fill="var(--coral)" class="ob"/><circle class="hd" cx="100" cy="50" r="12"/>',
+  what:"Pupils sort small objects from a tray on one side of their body into pots on the other side, using one hand.",
+  why:"It brings midline crossing down to tabletop level, where writing happens, and adds pincer grasp practice from the Fine Motor programme.",
+  setup:"A tray of mixed items (buttons, counters, pompoms) and 2 or 3 pots. Place the tray on the side of the writing hand and the pots on the opposite side.",
+  steps:["Sit facing forwards with the chair pushed in, middle of the body in line with the middle of the table.","Place the tray beside the writing hand and the pots on the other side.","Pick up one item at a time and drop it in the matching pot.","Keep the other hand flat on the table to steady things.","Swap the layout for the other hand to finish."],
+  look:"The pupil keeps facing forwards rather than turning the chair or sliding the pots to the middle.",
+  easier:"Large objects and one pot; place the pot just over the midline.",
+  harder:"Use tweezers, sort by two rules, or race against a timer.",
+  q:"crossing midline sorting activity occupational therapy",
+  src:'<a href="https://www.somersetft.nhs.uk/children-and-young-peoples-therapy-service/crossing-the-midline-of-the-body/" target="_blank" rel="noopener">Somerset NHS</a>'},
+{ id:"rainbow-drawing", name:"Rainbow drawing", type:"write", tagText:"Handwriting", time:"5 minutes",
+  alt:"Child kneeling and drawing a large rainbow arc across paper on the floor",
+  svg: M+'<rect x="14" y="118" width="172" height="34" rx="3" fill="#fff" class="ob"/><path d="M28 150 Q100 70 172 150" fill="none" stroke="var(--coral)" stroke-width="5"/><path d="M40 150 Q100 86 160 150" fill="none" stroke="var(--teal)" stroke-width="5"/><path d="M52 150 Q100 102 148 150" fill="none" stroke="var(--grey)" stroke-width="5"/><path class="lm" d="M100 42 L100 84"/><path class="lm" d="M100 84 L88 100 L92 116"/><path class="lm" d="M100 84 L112 100 L108 116"/><path class="lm" d="M100 50 L118 70 L130 96"/><path class="cx" d="M100 50 L80 74 L56 104"/>'+H,
+  what:"Kneeling in front of a large sheet of paper, pupils draw a giant rainbow arc from one side to the other, keeping the same hand all the way.",
+  why:"The arm has to travel right across the body in one smooth stroke, the same left-to-right movement used in writing a line of text, while kneeling builds core stability.",
+  setup:"A1 or A2 paper, lining paper or a playground chalk area. Chunky crayons or chalk.",
+  steps:["Kneel up tall, knees still, with the middle of the body in line with the middle of the paper.","Start at the bottom corner on the writing hand side.","Draw one big arc up, over and down to the other corner without moving the knees or swapping hands.","Add more colours inside the first arc.","Finish by writing the colour names or letters along the arcs."],
+  look:"No swapping hands at the top of the arc, and knees stay still.",
+  easier:"Use chalk outside, or an adult dot at each end to aim for.",
+  harder:"Smaller arcs on A3, or write a word along each band.",
+  q:"rainbow drawing crossing midline kneeling occupational therapy",
+  src:'<a href="https://www.somersetft.nhs.uk/children-and-young-peoples-therapy-service/crossing-the-midline-of-the-body/" target="_blank" rel="noopener">Somerset NHS</a>'},
+{ id:"lazy-eights", name:"Lazy 8s on the wall", type:"write", tagText:"Handwriting", time:"4 minutes",
+  alt:"Child at a wall board drawing a sideways figure of eight that crosses a centre dot",
+  svg: M+'<rect x="14" y="8" width="172" height="80" rx="6" fill="#fff" stroke="var(--grey)" stroke-width="4"/><path d="M100 48 C82 20 40 20 40 48 C40 76 82 76 100 48 C118 20 160 20 160 48 C160 76 118 76 100 48" fill="none" stroke="var(--coral)" stroke-width="4"/><circle cx="100" cy="48" r="5" fill="var(--plum)"/><path class="lm" d="M100 112 L100 150"/><path class="lm" d="M100 120 L118 134 L122 150"/><path class="cx" d="M100 120 L84 104 L62 74"/><circle class="hd" cx="100" cy="100" r="11"/>',
+  what:"Pupils trace a large sideways figure of eight (a lazy 8) on a board at body height, starting at a centre dot in line with their nose.",
+  why:"The pen crosses the midline twice in every loop, building the smooth, continuous movement and eye tracking that handwriting needs.",
+  setup:"A whiteboard, chalkboard or paper taped to the wall. Mark a dot in the middle at the pupil's chest height.",
+  steps:["Stand facing the board with the dot in line with the middle of the body.","Start at the dot and go up and to the left first, round and back through the dot.","Then go up and round to the right and back to the dot.","Do 5 eights with one hand, then 5 with the other, then 5 with both hands together.","Make the eight as big as the pupil can reach without stepping."],
+  look:"The centre stays at the dot, and the pupil does not shuffle sideways.",
+  easier:"Trace over a pre-drawn eight, or the adult guides the elbow.",
+  harder:"Progress to paper on the table, smaller eights, or letters inside the loops.",
+  q:"lazy 8s occupational therapy children",
+  src:'<a href="https://www.somersetft.nhs.uk/children-and-young-peoples-therapy-service/crossing-the-midline-of-the-body/" target="_blank" rel="noopener">Somerset NHS</a>'},
+{ id:"music-dots", name:"Music stop dot game", type:"fine", tagText:"Fine motor", time:"5 minutes",
+  alt:"Paper with coloured dots down both edges; a hand reaches across to touch a dot on the opposite edge",
+  svg: M+'<rect x="34" y="14" width="132" height="132" rx="4" fill="#fff" class="ob"/><circle cx="46" cy="36" r="6" fill="var(--coral)"/><circle cx="46" cy="66" r="6" fill="var(--teal)"/><circle cx="46" cy="96" r="6" fill="var(--grey)"/><circle cx="46" cy="126" r="6" fill="var(--plum)"/><circle cx="154" cy="36" r="6" fill="var(--teal)"/><circle cx="154" cy="66" r="6" fill="var(--plum)"/><circle cx="154" cy="96" r="6" fill="var(--coral)"/><circle cx="154" cy="126" r="6" fill="var(--grey)"/><path d="M78 60 q10 -14 20 0 t20 0 t20 0" fill="none" stroke="var(--grey)" stroke-width="2.5"/><path class="cx" d="M188 150 L120 120 L52 96"/><text x="176" y="24" font-size="22" fill="var(--coral)">&#9834;</text>',
+  what:"Pupils draw freely to music in the middle of a sheet. When the music stops, the adult calls a hand and a colour, and pupils touch that dot on the opposite edge of the page.",
+  why:"It practises crossing the midline at writing scale, with quick listening and planning, so the movement becomes automatic rather than something pupils think about.",
+  setup:"A sheet per pupil with 4 coloured dots or stickers down each side (different order on each side). Pencils and music.",
+  steps:["Pupils sit facing forwards with the paper straight in front of them.","Play music while pupils draw patterns in the middle of the page.","Stop the music and call an instruction, e.g. \"Left hand, yellow!\"","Pupils put the pencil down and touch that colour on the opposite side of the page with the named hand.","Restart the music and repeat 8 to 10 times."],
+  look:"Pupils who touch the dot on their own side, or slide the paper round instead of reaching.",
+  easier:"Fewer colours, or number the dots; use the writing hand only.",
+  harder:"Two-step calls (\"left hand yellow, then right hand blue\"), or draw a line from dot to dot.",
+  q:"crossing the midline fine motor activity paper dots",
+  src:'<a href="https://www.theottoolbox.com/crossing-midline-march-gross-motor/" target="_blank" rel="noopener">The OT Toolbox</a>'}
+];
+
+const grid = document.getElementById('grid');
+grid.innerHTML = acts.map(a => `
+  <button class="tile" data-id="${a.id}" aria-haspopup="dialog">
+    ${SV(a.svg,a.alt)}
+    <h3>${a.name}</h3>
+    <span class="meta"><span class="tag ${a.type}">${a.tagText}</span><span>${a.time}</span></span>
+  </button>`).join('');
+
+const dlg = document.getElementById('dlg');
+const body = document.getElementById('dlg-body');
+const title = document.getElementById('dlg-title');
+let lastFocus = null;
+const play = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5 L20 12 L7 19.5 Z" fill="currentColor"/></svg>';
+
+function render(a){
+  title.textContent = a.name;
+  body.innerHTML = `
+    <div class="dlg-top">
+      ${SV(a.svg,a.alt)}
+      <div>
+        <span class="tag ${a.type}">${a.tagText}</span> <span style="color:var(--muted)">&nbsp;${a.time}</span>
+        <p style="margin-top:.6rem">${a.what}</p>
+        <a class="video" href="https://www.youtube.com/results?search_query=${encodeURIComponent(a.q)}" target="_blank" rel="noopener">${play}Watch demonstration videos</a>
+        <p class="vnote">Opens YouTube search results in a new tab. Preview a clip before showing it to pupils.</p>
+      </div>
+    </div>
+    <h3>Why it helps</h3>
+    <p>${a.why}</p>
+    <h3>You will need</h3>
+    <p>${a.setup}</p>
+    <h3>Directions for adults</h3>
+    <ol>${a.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+    <h3>What to look for</h3>
+    <p class="look">${a.look}</p>
+    <div class="ea">
+      <div class="e"><b>Make it easier</b>${a.easier}</div>
+      <div class="h"><b>Make it harder</b>${a.harder}</div>
+    </div>
+    <p class="src">Source: ${a.src}</p>`;
+}
+function openAct(id, fromHash){
+  const a = acts.find(x=>x.id===id); if(!a) return;
+  render(a);
+  if(!dlg.open){ lastFocus = document.activeElement; dlg.showModal(); }
+  body.scrollTop = 0;
+  if(!fromHash && location.hash !== '#'+id) history.replaceState(null,'','#'+id);
+}
+function closeAct(){
+  if(dlg.open) dlg.close();
+}
+dlg.addEventListener('close',()=>{
+  if(location.hash) history.replaceState(null,'',location.pathname+location.search);
+  if(lastFocus) lastFocus.focus();
+});
+grid.addEventListener('click',e=>{ const t=e.target.closest('.tile'); if(t) openAct(t.dataset.id); });
+document.getElementById('close').addEventListener('click',closeAct);
+dlg.addEventListener('click',e=>{ if(e.target===dlg) closeAct(); });
+function fromHash(){ const id = location.hash.slice(1); if(acts.some(a=>a.id===id)) openAct(id,true); else if(dlg.open) dlg.close(); }
+window.addEventListener('hashchange',fromHash);
+fromHash();
+</script>
+</body>
+</html>
