@@ -12,9 +12,9 @@
    not shown, so nothing breaks while an address is still to come.
    --------------------------------------------------------------------- */
 const LINKS = [
-  { label: "Staff training videos", title: "ILP staff training YouTube channel", url: "" },
-  { label: "ILP website",           title: "The Innovative Learning Partnership public website", url: "" },
-  { label: "Nova Strategy",         title: "Nova Strategy 2026 to 2030", url: "" }
+  { label: "Staff training videos", title: "ILP staff training YouTube channel", url: "https://www.youtube.com/@NovaILP" },
+  { label: "ILP website",           title: "The Innovative Learning Partnership public website", url: "https://nova-ilp.com/" },
+  { label: "Nova Strategy",         title: "Nova Strategy 2026 to 2030", url: "https://strategy.novaeducationtrust.net/" }
 ];
 
 /* The three main pages, in menu order. */
