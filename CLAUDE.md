@@ -104,6 +104,8 @@ The external links in the top right (staff training YouTube channel, ILP website
 
 Do not hard-code resources into the hub pages. Everything comes from `CATALOGUE`.
 
+**Version number on the shared files.** The four hub pages load `assets/site.css?v=...` and `assets/site.js?v=...`. Whenever you change `site.js` or `site.css` (including adding to `CATALOGUE`), change the `v=` value in all four hub pages to today's date plus a letter, for example `v=20261212a`. Otherwise browsers keep showing the old version for up to 10 minutes.
+
 ## Adding an item to the site
 
 Everything on the hub pages is built from one array called `CATALOGUE` in `assets/site.js`. To add something, add ONE object to that array and nothing else:
