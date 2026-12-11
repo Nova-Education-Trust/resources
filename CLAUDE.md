@@ -35,6 +35,7 @@ resources/<area>/     staff guides, briefings and tools, one folder per area:
   early-years/
   leadership/
 pupils/               pupil-facing tools only (these become Jamf web clips)
+safeguarding/         stand-alone safeguarding tools (see Stand-alone pages)
 ```
 
 Which folder:
@@ -42,6 +43,7 @@ Which folder:
 - A full playbook or standard goes in `playbooks/`.
 - A staff guide, briefing or staff tool goes in `resources/<area>/`.
 - Anything pupils open themselves goes in `pupils/`.
+- A safeguarding tool goes in `safeguarding/`.
 - Pictures used inside a page go in `assets/images/`, short video clips in `assets/videos/`, logos in `assets/logos/`.
 
 Keep a `.gitkeep` in any folder that is empty.
@@ -71,6 +73,16 @@ UK spelling. No em dashes anywhere: use commas, colons, brackets or full stops.
 
   Use `../index.html` from `playbooks/` and `../../index.html` from `resources/<area>/`.
 - **Pupil pages** (`pupils/`) do NOT get the back bar, because pupils open them from a home screen button.
+
+## Stand-alone pages (`safeguarding/`)
+
+Pages in `safeguarding/` stand on their own, like pupil pages but stricter:
+
+- Do NOT add them to `CATALOGUE` or link to them from the landing page or any other page.
+- Do NOT add the back bar. They must not link to any other page on this site.
+- They still get the noindex tag.
+- Before publishing, check the page only gives guidance: it must not collect, store (including localStorage) or send any information about a child, and must not include named pupils or case details. If it does, stop and say so in the pull request instead of publishing.
+- The content owner is Alex Dixon. Only publish changes she has sent.
 
 ## Adding an item to the landing page
 
