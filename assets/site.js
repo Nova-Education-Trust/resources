@@ -353,13 +353,15 @@ const CATALOGUE = [
   /* ---------- Coming soon ---------- */
   {
     title: "Therapeutic Learning Environments",
-    href: null,
+    href: "playbooks/therapeutic-environments-playbook.pdf",
     area: "behaviour-and-belonging",
+    alsoIn: ["inclusion-and-send"],
     type: "playbook",
     audience: "staff",
-    description: "Designing calm, therapeutic classrooms and spaces.",
+    description: "Designing calm, predictable classrooms, communal and breakout spaces that support regulation and emotional safety (PDF).",
     version: "",
-    status: "soon"
+    status: "live",
+    links: [{ label: "Appendix (PDF, Nova sign-in)", href: "https://torchacademygatewaytrust.sharepoint.com/sites/NovaPrimarySchools/Shared%20Documents/HTML%20SHARING/playbooks/therapeutic-environments-playbook-appendix.pdf" }]
   },
   {
     title: "Primary Playbook 26-27",
