@@ -1,0 +1,296 @@
+/* =====================================================================
+   Nova CPD and Resources: shared data and menu for the four hub pages
+   (index.html, playbooks.html, school-improvement.html, pupil-tools.html).
+
+   To add something to the site, add ONE object to CATALOGUE below.
+   The menu links and external links are set in NAV and LINKS.
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   LINKS: the external links in the top right of every hub page.
+   Paste the address between the quotes. A link with an empty url is
+   not shown, so nothing breaks while an address is still to come.
+   --------------------------------------------------------------------- */
+const LINKS = [
+  { label: "Staff training videos", title: "ILP staff training YouTube channel", url: "" },
+  { label: "ILP website",           title: "The Innovative Learning Partnership public website", url: "" },
+  { label: "Nova Strategy",         title: "Nova Strategy 2026 to 2030", url: "" }
+];
+
+/* The three main pages, in menu order. */
+const NAV = [
+  { key: "playbooks",   label: "Playbooks",               href: "playbooks.html" },
+  { key: "improvement", label: "School improvement",      href: "school-improvement.html" },
+  { key: "pupils",      label: "Pupil resources",         href: "pupil-tools.html" }
+];
+
+/* ---------------------------------------------------------------------
+   AREAS: the school improvement areas, their trust leads and colours.
+   Only change this if an area or lead changes.
+   --------------------------------------------------------------------- */
+const AREAS = [
+  { slug: "teaching-and-learning",   name: "Teaching and learning",                 lead: "Dave Edwards",                       colour: "#5ab7b2" },
+  { slug: "curriculum",              name: "Curriculum and subjects",               lead: "Dave Edwards",                       colour: "#f0907b" },
+  { slug: "inclusion-and-send",      name: "Inclusion and SEND",                    lead: "Rachel Mousley",                     colour: "#4d2f48" },
+  { slug: "behaviour-and-belonging", name: "Behaviour, belonging and environments", lead: "Robbie McGrath with Rachel Mousley", colour: "#7c98ab" },
+  { slug: "digital-and-ai",          name: "Digital and AI",                        lead: "Dave Edwards with Charlotte Pindar", colour: "#3e8f8a" },
+  { slug: "early-years",             name: "Early Years",                           lead: "Kelly Ryan",                         colour: "#d0705c" },
+  { slug: "leadership",              name: "Leadership and self-evaluation",        lead: "Robbie McGrath",                     colour: "#56707f" },
+  { slug: "safeguarding",            name: "Safeguarding",                          lead: "Alex Dixon",                         colour: "#8a3b55" }
+];
+
+/* =====================================================================
+   CATALOGUE: everything on the site, one object per item.
+   ---------------------------------------------------------------------
+   {
+     title:       "Shown on the card",
+     href:        "path/from/the/site/root.html"  (null while status is "soon"),
+     area:        one of the AREAS slugs above,
+     type:        "playbook", "standard", "guide", "briefing" or "tool",
+     audience:    "staff" or "pupils",
+     description: "One or two plain-English sentences",
+     version:     "1.0" or "" if not versioned,
+     status:      "live" or "soon"
+   }
+
+   Where things appear:
+   - type "playbook"        -> Playbooks page (and its area on School improvement)
+   - audience "staff"       -> School improvement page, under its area
+   - audience "pupils"      -> Pupil resources page
+   - Anything in safeguarding/ (stand-alone tools) is NEVER listed here.
+   ===================================================================== */
+const CATALOGUE = [
+  {
+    title: "Vulnerable Pupils and Belonging",
+    href: "playbooks/vulnerable-pupils-and-belonging.html",
+    area: "behaviour-and-belonging",
+    type: "playbook",
+    audience: "staff",
+    description: "Principles, evidence and practice for supporting vulnerable pupils and building belonging in every Nova primary school.",
+    version: "1.1",
+    status: "live"
+  },
+  {
+    title: "Writing at Nova",
+    href: "playbooks/writing-at-nova.html",
+    area: "curriculum",
+    type: "playbook",
+    audience: "staff",
+    description: "How writing is taught at Nova, from Nursery to Year 6.",
+    version: "",
+    status: "live"
+  },
+  {
+    title: "The Showbie Standard",
+    href: "resources/digital-and-ai/showbie-standard.html",
+    area: "digital-and-ai",
+    type: "standard",
+    audience: "staff",
+    description: "A guide to consistent classroom practice with Showbie across Nova primary schools.",
+    version: "1.2",
+    status: "live"
+  },
+  {
+    title: "SEND Curriculum Adaptations",
+    href: "resources/inclusion-and-send/send-curriculum-adaptations.html",
+    area: "inclusion-and-send",
+    type: "briefing",
+    audience: "staff",
+    description: "A staff briefing on adapting the curriculum offer for pupils with SEND.",
+    version: "",
+    status: "live"
+  },
+  {
+    title: "Colourful Semantics Sentence Builder",
+    href: "pupils/colourful-semantics.html",
+    area: "inclusion-and-send",
+    type: "tool",
+    audience: "pupils",
+    description: "Pupils pick a word for each colour, then read their sentence aloud.",
+    version: "",
+    status: "live"
+  },
+
+  /* ---------- Coming soon ---------- */
+  {
+    title: "ILP strands",
+    href: null,
+    area: "teaching-and-learning",
+    type: "playbook",
+    audience: "staff",
+    description: "The Innovative Learning Partnership strands, set out in one place.",
+    version: "",
+    status: "soon"
+  },
+  {
+    title: "Behaviour Playbook",
+    href: null,
+    area: "behaviour-and-belonging",
+    type: "playbook",
+    audience: "staff",
+    description: "Our shared approach to behaviour across Nova primary schools.",
+    version: "",
+    status: "soon"
+  },
+  {
+    title: "Therapeutic Learning Environments",
+    href: null,
+    area: "behaviour-and-belonging",
+    type: "playbook",
+    audience: "staff",
+    description: "Designing calm, therapeutic classrooms and spaces.",
+    version: "",
+    status: "soon"
+  },
+  {
+    title: "Primary Playbook 26-27",
+    href: null,
+    area: "leadership",
+    type: "playbook",
+    audience: "staff",
+    description: "Priorities and expectations for Nova primary schools in 2026 to 2027.",
+    version: "",
+    status: "soon"
+  },
+  {
+    title: "Reading, Maths and Vocabulary",
+    href: null,
+    area: "curriculum",
+    type: "playbook",
+    audience: "staff",
+    description: "How we teach reading, maths and vocabulary at Nova.",
+    version: "",
+    status: "soon"
+  }
+];
+
+/* =====================================================================
+   Below here: how the pages are drawn. No need to edit.
+   ===================================================================== */
+const TYPE_LABELS = { playbook: "Playbook", standard: "Standard", guide: "Guide", briefing: "Briefing", tool: "Tool" };
+
+function areaBySlug(slug) {
+  return AREAS.find(function (a) { return a.slug === slug; }) || { slug: slug, name: slug, lead: "", colour: "#7c98ab" };
+}
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text) node.textContent = text;
+  return node;
+}
+function isLive(item) { return item.status === "live" && !!item.href; }
+function sortLiveFirst(list) {
+  return list.slice().sort(function (a, b) {
+    if (isLive(a) === isLive(b)) return 0;
+    return isLive(a) ? -1 : 1;
+  });
+}
+function fullUrl(href) {
+  try { return new URL(href, window.location.href).href; } catch (e) { return href; }
+}
+
+/* Menu and external links, drawn into <header id="site-header"> */
+function renderHeader(currentKey) {
+  const host = document.getElementById("site-header");
+  if (!host) return;
+  host.className = "topbar";
+  const wrap = el("div", "wrap");
+
+  const brand = el("a", "brand");
+  brand.href = "index.html";
+  brand.setAttribute("aria-label", "Nova CPD and Resources home");
+  const img = el("img");
+  img.src = "assets/logos/nova-logo.png";
+  img.alt = "Nova Education Trust";
+  img.onerror = function () { brand.classList.add("no-logo"); };
+  brand.appendChild(img);
+  const fallback = el("span", "logo-fallback", "NOVA");
+  fallback.setAttribute("aria-hidden", "true");
+  brand.appendChild(fallback);
+  const divider = el("span", "brand-divider");
+  divider.setAttribute("aria-hidden", "true");
+  brand.appendChild(divider);
+  brand.appendChild(el("span", null, "CPD and Resources"));
+  wrap.appendChild(brand);
+
+  const nav = el("nav", "mainnav");
+  nav.setAttribute("aria-label", "Main");
+  NAV.forEach(function (n) {
+    const a = el("a", null, n.label);
+    a.href = n.href;
+    if (n.key === currentKey) a.setAttribute("aria-current", "page");
+    nav.appendChild(a);
+  });
+  wrap.appendChild(nav);
+
+  const live = LINKS.filter(function (l) { return l.url; });
+  if (live.length) {
+    const ext = el("nav", "extnav");
+    ext.setAttribute("aria-label", "Other Nova sites");
+    live.forEach(function (l) {
+      const a = el("a", null, l.label);
+      a.href = l.url;
+      a.title = l.title + " (opens in a new tab)";
+      a.target = "_blank";
+      a.rel = "noopener";
+      const arrow = el("span", "arrow", "↗");
+      arrow.setAttribute("aria-hidden", "true");
+      a.appendChild(arrow);
+      ext.appendChild(a);
+    });
+    wrap.appendChild(ext);
+  }
+  host.appendChild(wrap);
+}
+
+/* A resource card. options.copy adds a "Copy link" button. */
+function buildCard(item, options) {
+  options = options || {};
+  const live = isLive(item);
+  const card = el("article", "card" + (live ? "" : " is-soon"));
+  const area = areaBySlug(item.area);
+
+  const meta = el("div", "meta");
+  if (options.showArea !== false) {
+    const areaTag = el("span", "tag tag-area", area.name);
+    areaTag.style.background = area.colour;
+    meta.appendChild(areaTag);
+  }
+  meta.appendChild(el("span", "tag", TYPE_LABELS[item.type] || item.type));
+  if (!live) meta.appendChild(el("span", "tag soon", "Coming soon"));
+  card.appendChild(meta);
+
+  const h3 = el("h3");
+  if (live) {
+    const a = el("a", null, item.title);
+    a.href = item.href;
+    h3.appendChild(a);
+  } else {
+    h3.textContent = item.title;
+  }
+  card.appendChild(h3);
+  if (item.description) card.appendChild(el("p", null, item.description));
+
+  if (live && options.copy) {
+    const actions = el("div", "actions");
+    const open = el("a", "btn primary", "Open");
+    open.href = item.href;
+    actions.appendChild(open);
+    const copy = el("button", "btn", "Copy link");
+    copy.type = "button";
+    copy.addEventListener("click", function () {
+      const url = fullUrl(item.href);
+      const done = function () { copy.textContent = "Link copied"; setTimeout(function () { copy.textContent = "Copy link"; }, 2000); };
+      try {
+        navigator.clipboard.writeText(url).then(done, function () { window.prompt("Copy this link:", url); });
+      } catch (e) {
+        window.prompt("Copy this link:", url);
+      }
+    });
+    actions.appendChild(copy);
+    card.appendChild(actions);
+  } else if (live) {
+    card.appendChild(el("span", "open", "Open" + (item.version ? " (version " + item.version + ")" : "")));
+  }
+  return card;
+}

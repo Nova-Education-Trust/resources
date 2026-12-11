@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>School improvement | Nova CPD and Resources</title>
+<meta name="description" content="CPD, playbooks, staff resources and pupil tools for Nova Education Trust primary schools.">
+<link rel="icon" type="image/png" href="assets/logos/nova-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-header"></header>
+<main id="main">
+  <section class="pagehead">
+    <div class="wrap">
+      <p class="eyebrow">For staff</p>
+      <h1>School improvement</h1>
+      <p class="lede">CPD, guides, standards and staff tools for each area we are improving together. Choose an area to see what is ready to use.</p>
+    </div>
+  </section>
+  <section class="block">
+    <div class="wrap">
+      <div class="tiles" id="tiles" role="list"></div>
+      <p class="hint" id="hint">Choose an area above.</p>
+      <div id="panel-host" aria-live="polite"></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p class="motto">Teamwork. Innovation. Results. To transform lives.</p>
+    <p>Some links open Nova SharePoint and need a Nova sign-in.</p>
+    <p>Nova Education Trust, Primary School Improvement</p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+<script>
+renderHeader("improvement");
+(function () {
+  const tiles = document.getElementById("tiles");
+  const panelHost = document.getElementById("panel-host");
+  const hint = document.getElementById("hint");
+
+  function staffItems(slug) {
+    return sortLiveFirst(CATALOGUE.filter(function (i) { return i.area === slug && i.audience === "staff"; }));
+  }
+
+  AREAS.forEach(function (area) {
+    const items = staffItems(area.slug);
+    const liveCount = items.filter(isLive).length;
+    const tile = el("a", "tile");
+    tile.href = "#" + area.slug;
+    tile.setAttribute("role", "listitem");
+    tile.dataset.slug = area.slug;
+    tile.style.setProperty("--area", area.colour);
+    tile.appendChild(el("span", "name", area.name));
+    tile.appendChild(el("span", "lead", "Lead: " + area.lead));
+    tile.appendChild(el("span", "count", liveCount ? liveCount + (liveCount === 1 ? " resource" : " resources") + " ready" : "Coming soon"));
+    tiles.appendChild(tile);
+  });
+
+  function show(slug) {
+    const area = AREAS.find(function (a) { return a.slug === slug; });
+    tiles.querySelectorAll(".tile").forEach(function (t) {
+      t.setAttribute("aria-current", t.dataset.slug === slug ? "true" : "false");
+    });
+    panelHost.innerHTML = "";
+    if (!area) { hint.hidden = false; return; }
+    hint.hidden = true;
+    const panel = el("section", "panel");
+    panel.id = "panel";
+    panel.style.setProperty("--area", area.colour);
+    panel.appendChild(el("h2", null, area.name));
+    panel.appendChild(el("p", "lead", "Trust lead: " + area.lead));
+    const items = staffItems(slug);
+    if (!items.length) {
+      panel.appendChild(el("div", "empty-state", "Nothing here yet. Resources for this area are on the way."));
+    } else {
+      const cards = el("div", "cards");
+      items.forEach(function (item) { cards.appendChild(buildCard(item, { showArea: false })); });
+      panel.appendChild(cards);
+    }
+    panelHost.appendChild(panel);
+  }
+
+  function fromHash(scroll) {
+    const slug = decodeURIComponent((window.location.hash || "").slice(1));
+    show(slug);
+    if (scroll && slug) {
+      const p = document.getElementById("panel");
+      if (p) p.scrollIntoView({ block: "start" });
+    }
+  }
+  window.addEventListener("hashchange", function () { fromHash(true); });
+  fromHash(false);
+})();
+</script>
+</body>
+</html>

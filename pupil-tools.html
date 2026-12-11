@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Pupil resources and tools | Nova CPD and Resources</title>
+<meta name="description" content="CPD, playbooks, staff resources and pupil tools for Nova Education Trust primary schools.">
+<link rel="icon" type="image/png" href="assets/logos/nova-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-header"></header>
+<main id="main">
+  <section class="pagehead">
+    <div class="wrap">
+      <p class="eyebrow">For pupils</p>
+      <h1>Pupil resources and tools</h1>
+      <p class="lede">Tools for children to use on their iPads. Each one opens on its own, with no links to the rest of this site.</p>
+    </div>
+  </section>
+  <section class="block">
+    <div class="wrap">
+      <div class="cards" id="pupil-list"></div>
+      <div class="info">
+        <div>
+          <h3>In a lesson</h3>
+          <p>Use "Copy link" and paste it into a Showbie assignment or class folder. Pupils tap it to open the tool.</p>
+        </div>
+        <div>
+          <h3>Every day</h3>
+          <p>For tools pupils use often, ask Liam Dean for a Jamf button on the iPad home screen. It opens the tool full screen.</p>
+        </div>
+        <div>
+          <h3>Keep it safe</h3>
+          <p>These pages are public. They never hold pupil names, photos or data.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p class="motto">Teamwork. Innovation. Results. To transform lives.</p>
+    <p>Some links open Nova SharePoint and need a Nova sign-in.</p>
+    <p>Nova Education Trust, Primary School Improvement</p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+<script>
+renderHeader("pupils");
+(function () {
+  const host = document.getElementById("pupil-list");
+  const items = sortLiveFirst(CATALOGUE.filter(function (i) { return i.audience === "pupils"; }));
+  if (!items.length) host.appendChild(el("div", "empty-state", "Pupil tools are on the way."));
+  items.forEach(function (item) { host.appendChild(buildCard(item, { copy: true })); });
+})();
+</script>
+</body>
+</html>
