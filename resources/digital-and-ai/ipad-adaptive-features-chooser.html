@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>iPad adaptive features chooser | inNOVAtive learning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --plum:#4D2F48; --plum-2:#6b4a65; --teal:#5AB7B2; --teal-ink:#2f7f7a; --coral:#F0907B; --coral-ink:#b5503a;
+  --slate:#7C98AB; --bg:#F4EEF2; --paper:#ffffff; --ink:#2b1f29; --muted:#5f5560; --line:#e2d6de; --tint:#EAE0E6;
+  --sans:"Jost","Century Gothic","Questrial","Segoe UI",system-ui,sans-serif;
+  --serif:"Lora",Georgia,"Times New Roman",serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#1e171d; --paper:#2a2128; --ink:#f3ecf1; --muted:#c3b5bf; --line:#43363f; --tint:#352a33;
+    --plum:#e7c9df; --plum-2:#cfa9c6; --teal-ink:#7fd3ce; --coral-ink:#f5a796;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1e171d; --paper:#2a2128; --ink:#f3ecf1; --muted:#c3b5bf; --line:#43363f; --tint:#352a33;
+  --plum:#e7c9df; --plum-2:#cfa9c6; --teal-ink:#7fd3ce; --coral-ink:#f5a796;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px); -webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.5}
+a{color:var(--teal-ink)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* masthead */
+.mast{background:#4D2F48;color:#fff}
+.mast .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:14px;padding-bottom:14px}
+.brand{font-weight:600;letter-spacing:.01em;font-size:15px}
+.brand span{font-weight:400;opacity:.8}
+.mast .tag{font-size:14px;opacity:.85;font-style:italic;font-family:var(--serif)}
+
+/* hero */
+.hero{padding:40px 0 18px}
+.hero h1{font-size:clamp(38px,7vw,72px);line-height:1;margin:0 0 16px;font-weight:600;color:var(--plum);letter-spacing:-.02em}
+.hero p{font-family:var(--serif);font-size:18px;max-width:62ch;margin:0;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;font-size:14px;color:var(--muted)}
+.legend b{font-weight:600}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.dot.all{background:var(--teal)} .dot.some{background:var(--coral)}
+
+/* controls */
+.controls{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line)}
+.controls .wrap{display:flex;flex-direction:column;gap:10px}
+.viewtabs{display:flex;gap:6px}
+.viewtabs button{border:0;background:transparent;padding:6px 2px;margin-right:14px;font-weight:500;color:var(--muted);border-bottom:3px solid transparent;cursor:pointer}
+.viewtabs button[aria-selected="true"]{color:var(--plum);border-color:var(--coral)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1.5px solid var(--line);background:var(--paper);padding:7px 14px;border-radius:999px;cursor:pointer;font-size:15px}
+.chip[aria-pressed="true"]{background:#4D2F48;border-color:#4D2F48;color:#fff}
+.search{width:100%;max-width:420px;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:inherit}
+
+/* main layout */
+main{padding:24px 0 120px}
+.grid{display:grid;grid-template-columns:1fr;gap:28px}
+@media (min-width:900px){.grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr)} .results{position:sticky;top:150px;max-height:calc(100vh - 170px);overflow:auto;padding-right:4px}}
+
+.blist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.bbtn{display:block;width:100%;text-align:left;border:0;background:transparent;padding:14px 14px 14px 18px;border-left:4px solid transparent;cursor:pointer;font-family:var(--serif);font-size:18px;line-height:1.35;border-radius:0 10px 10px 0}
+.bbtn:hover{background:var(--tint)}
+.bbtn[aria-current="true"]{background:var(--paper);border-left-color:var(--coral);box-shadow:0 1px 0 var(--line)}
+.bbtn small{display:block;font-family:var(--sans);font-size:13px;color:var(--muted);margin-top:4px}
+.count{font-size:14px;color:var(--muted);margin:0 0 10px 18px}
+
+/* results */
+.empty{border:2px dashed var(--line);border-radius:16px;padding:28px;color:var(--muted);font-family:var(--serif)}
+.empty h2{font-family:var(--sans);color:var(--plum);margin:0 0 8px;font-size:22px}
+.empty ol{padding-left:20px;margin:10px 0 0}
+.empty li{margin:6px 0}
+.rhead h2{font-family:var(--serif);font-weight:500;font-size:clamp(22px,3vw,28px);line-height:1.25;margin:0 0 10px;color:var(--plum)}
+.note{background:var(--tint);border-radius:12px;padding:12px 16px;font-size:15px;margin:0 0 18px}
+.note strong{color:var(--plum)}
+
+.card{background:var(--paper);border-radius:14px;padding:18px 18px 14px;margin-bottom:14px;border:1px solid var(--line);position:relative}
+.card.first{border-color:var(--teal);border-width:2px}
+.firsttag{position:absolute;top:-11px;left:16px;background:var(--teal);color:#123;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px}
+.ctop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.card h3{margin:0;font-size:21px;font-weight:600;line-height:1.2}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pill{font-size:12.5px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.pill.all{border-color:var(--teal);color:var(--teal-ink)}
+.pill.some{border-color:var(--coral);color:var(--coral-ink)}
+.add{flex:0 0 auto;border:1.5px solid var(--plum-2);background:transparent;color:var(--plum);border-radius:10px;padding:6px 12px;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap}
+.add[aria-pressed="true"]{background:#4D2F48;border-color:#4D2F48;color:#fff}
+.card p{margin:10px 0 0;font-family:var(--serif);font-size:16px}
+.card p b{font-family:var(--sans);font-weight:600;color:var(--plum)}
+.path{font-size:14px;margin-top:12px;color:var(--muted);overflow-x:auto;white-space:nowrap}
+.path span{display:inline-block;background:var(--tint);padding:2px 8px;border-radius:6px;margin:2px 0;color:var(--ink)}
+.path i{font-style:normal;margin:0 4px}
+details{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+summary{cursor:pointer;font-weight:500;color:var(--teal-ink);list-style:none;padding:4px 0}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";display:inline-block;width:18px;font-weight:600}
+details[open] summary::before{content:"−"}
+details ol{margin:6px 0 4px;padding-left:22px;font-size:15.5px}
+details li{margin:4px 0}
+.watch{border-left:3px solid var(--coral);padding-left:12px}
+.works{margin-top:10px;font-size:15px}
+.works div{padding:8px 12px;background:var(--tint);border-radius:10px;margin-top:6px}
+.works b{color:var(--plum)}
+.links{margin-top:10px;font-size:14px}
+.links a{margin-right:14px;display:inline-block}
+
+/* A to Z */
+.az{columns:1;gap:28px}
+@media (min-width:700px){.az{columns:2}}
+.az .card{break-inside:avoid}
+
+/* plan tray */
+.tray{position:fixed;left:0;right:0;bottom:0;z-index:10;background:#4D2F48;color:#fff;padding:10px 20px calc(10px + env(safe-area-inset-bottom,0px))}
+.tray .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0}
+.tray button{border:0;border-radius:10px;padding:9px 16px;font-weight:600;cursor:pointer;background:var(--coral);color:#2b1f29}
+.tray[hidden]{display:none}
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(30,20,28,.55);display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.sheet .panel{background:var(--paper);color:var(--ink);width:100%;max-width:720px;max-height:85%;overflow:auto;border-radius:18px 18px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px))}
+.sheet h2{margin:0 0 4px;color:var(--plum)}
+.sheet p{font-family:var(--serif);color:var(--muted);margin:0 0 14px}
+.planlist{list-style:none;padding:0;margin:0 0 14px}
+.planlist li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.planlist button{border:0;background:transparent;color:var(--coral-ink);cursor:pointer;font-size:14px}
+textarea{width:100%;min-height:180px;font:14px/1.45 var(--sans);padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn{border:0;border-radius:10px;padding:10px 16px;font-weight:600;cursor:pointer;background:#4D2F48;color:#fff}
+.btn.ghost{background:transparent;color:var(--plum);border:1.5px solid var(--line)}
+.status{font-size:14px;color:var(--teal-ink);margin-top:8px;min-height:1.2em}
+
+/* guidance */
+.guide{margin-top:48px;border-top:1px solid var(--line);padding-top:28px;display:grid;gap:24px}
+@media (min-width:900px){.guide{grid-template-columns:3fr 2fr}}
+.guide h2{color:var(--plum);margin:0 0 10px;font-size:24px}
+.guide ol{font-family:var(--serif);padding-left:22px;margin:0}
+.guide li{margin:8px 0}
+.aside{background:var(--paper);border-radius:14px;padding:18px;border:1px solid var(--line);font-family:var(--serif);font-size:16px}
+.aside h3{font-family:var(--sans);margin:0 0 8px;color:var(--plum)}
+.aside p{margin:0 0 10px}
+footer{font-size:13.5px;color:var(--muted);padding:24px 0 40px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@media print{.mast,.controls,.tray,.sheet,.add{display:none!important} body{background:#fff}}
+</style>
+</head>
+<body><div style="background:#4d2f48;padding:8px 16px;margin:0;font:500 14px/1.4 Jost,system-ui,-apple-system,'Segoe UI',sans-serif;position:relative;z-index:1000;"><a href="../../school-improvement.html#digital-and-ai" style="color:#ffffff;text-decoration:none;">&larr; Back to School improvement</a></div>
+<header class="mast">
+  <div class="wrap">
+    <div class="brand">Nova Education Trust <span>| inNOVAtive learning</span></div>
+    <div class="tag">Useful for all, essential for some</div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>What's getting in the way?</h1>
+    <p>Pick what you're seeing in class. You'll get the iPad features worth trying first, how to switch them on, and how they work alongside Showbie, Magma and Kaligo.</p>
+    <div class="legend">
+      <div><span class="dot all"></span><b>Useful for all:</b> fine to teach the whole class</div>
+      <div><span class="dot some"></span><b>Essential for some:</b> for named pupils, agreed with your SENCo</div>
+    </div>
+  </div>
+</section>
+
+<div class="controls">
+  <div class="wrap">
+    <div class="viewtabs" role="tablist">
+      <button role="tab" id="tab-barrier" aria-selected="true">Start from a barrier</button>
+      <button role="tab" id="tab-az" aria-selected="false">All features A to Z</button>
+    </div>
+    <div class="chips" id="chips" aria-label="Filter by task"></div>
+    <input class="search" id="search" type="search" placeholder="Search features, e.g. dictation" aria-label="Search features" hidden>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <div id="view-barrier" class="grid">
+      <div>
+        <p class="count" id="count"></p>
+        <ul class="blist" id="blist"></ul>
+      </div>
+      <div class="results" id="results" aria-live="polite"></div>
+    </div>
+    <div id="view-az" hidden><div class="az" id="azlist"></div></div>
+
+    <section class="guide">
+      <div>
+        <h2>Before you switch anything on</h2>
+        <ol>
+          <li>Name the barrier, not the label. "Can't decode Year 4 text yet" tells you what to adapt; "dyslexic" doesn't.</li>
+          <li>Ask whether the barrier is the thing you're teaching. If the lesson is phonics, fluency or handwriting, don't remove the challenge. Adapt around it in other subjects instead.</li>
+          <li>Start with one feature. Teach it like any other routine: I do, we do, you do.</li>
+          <li>Review after two to three weeks. Keep it, change it or stop it, and talk to the pupil about what's helping.</li>
+          <li>Write it into the pupil's IEP or pupil profile. Where a pupil is below PITA 4 or below target, mention it in their Tracker+ note too, so the next adult knows.</li>
+        </ol>
+      </div>
+      <div class="aside">
+        <h3>Digital dignity quick wins</h3>
+        <p>Start with the four that make the biggest difference: rewind the teacher, speech to text, headphones to listen back, and accessibility features pupils can set up themselves.</p>
+        <h3>Setting greyed out or missing?</h3>
+        <p>Nova iPads are centrally managed, so some settings are switched off by design. Speak to your school's inNOVAtor, who can raise it with Sync.</p>
+        <h3>Shared class sets</h3>
+        <p>Settings stay on the device, not with the child. On shared iPads, use the Accessibility Shortcut so the pupil can switch their feature on and off, and reset at the end of the session.</p>
+      </div>
+    </section>
+    <footer>
+      Settings paths checked against iPadOS 26 and 27 (October 2026). Apple renamed Spoken Content to Read &amp; Speak in iPadOS 26, so older guides may differ. Built from the Nova guidance Useful for all, essential for some and the Apple Innovators visit action plan (June 2026). Step-by-step guides with screenshots: <a href="https://mcmw.abilitynet.org.uk" target="_blank" rel="noopener">AbilityNet My Computer My Way</a>.
+    </footer>
+  </div>
+</main>
+
+<div class="tray" id="tray" hidden>
+  <div class="wrap">
+    <span id="traytext">0 features in plan</span>
+    <button id="openplan">View plan</button>
+  </div>
+</div>
+
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheettitle">
+  <div class="panel">
+    <h2 id="sheettitle">Adaptation plan</h2>
+    <p>Copy this into an IEP, pupil profile, Tracker+ note or a message to your SENCo. No pupil details are stored here.</p>
+    <ul class="planlist" id="planlist"></ul>
+    <textarea id="plantext" readonly aria-label="Plan summary"></textarea>
+    <div class="row">
+      <button class="btn" id="copy">Copy summary</button>
+      <button class="btn ghost" id="print">Print</button>
+      <button class="btn ghost" id="clear">Clear plan</button>
+      <button class="btn ghost" id="close">Close</button>
+    </div>
+    <div class="status" id="status"></div>
+  </div>
+</div>
+
+<script>
+const S = "Settings";
+const A = "Accessibility";
+const TASKS = [
+  {id:"all",label:"All"},
+  {id:"reading",label:"Reading"},
+  {id:"writing",label:"Writing"},
+  {id:"maths",label:"Maths"},
+  {id:"listening",label:"Listening and instructions"},
+  {id:"focus",label:"Focus and regulation"},
+  {id:"speaking",label:"Speaking and sharing"},
+  {id:"physical",label:"Physical and sensory"}
+];
+
+const F = {
+  speakSel:{name:"Speak Selection",level:"all",strand:"Independent Practice",
+    does:"Reads aloud any text the pupil selects, at a speed they choose, with words highlighted as they're spoken.",
+    inclass:"Lets a pupil access a question, instruction or paragraph independently when decoding is the barrier but understanding isn't. Also good for proofreading: hearing their own writing read back.",
+    watch:"Keep it out of phonics and reading fluency practice, where decoding is the learning.",
+    path:[S,A,"Read & Speak","Speak Selection"],
+    steps:["Turn on Speak Selection.","Tap Highlight Content and choose Words so pupils can follow along.","Back in Read & Speak, set Speaking Rate to a comfortable pace.","To use: select text, then tap Speak in the pop-up menu."],
+    works:[["Showbie","Press and hold on the text in an assignment and choose Speak."],["Magma","Select the question text and tap Speak, useful for word problems where reading isn't the maths."]],
+    links:[["AbilityNet guide","https://mcmw.abilitynet.org.uk/how-to-read-selected-text-aloud-using-speak-selection-in-ios-26-on-your-iphone-or-ipad"],["Showbie help","https://support.showbie.com/en/articles/6781784-using-spoken-content-in-showbie"]]},
+  speakScreen:{name:"Speak Screen",level:"all",strand:"Independent Practice",
+    does:"Reads the whole screen aloud, with an on-screen controller for pause, skip and speed.",
+    inclass:"Better than Speak Selection for longer texts, such as a full page of a knowledge organiser or a source in history.",
+    watch:"The two-finger swipe takes practice. Model it with the class first.",
+    path:[S,A,"Read & Speak","Speak Screen"],
+    steps:["Turn on Speak Screen.","Turn on Speech Controller if the pupil needs the on-screen buttons.","To use: swipe down from the top of the screen with two fingers."],
+    works:[["Showbie","Works on PDFs and text in assignments. Pupils can pause the controller to annotate as they go."]],
+    links:[["AbilityNet guide","https://mcmw.abilitynet.org.uk/how-to-enable-your-device-to-read-aloud-the-text-that-is-on-the-screen-in-ios-26-on-your-iphone-or-ipad"]]},
+  reader:{name:"Accessibility Reader",level:"all",strand:"Independent Practice",
+    does:"Opens text in a clean, full-screen view where the pupil can change font, size, spacing and colours, and have it read aloud.",
+    inclass:"Turns a crowded worksheet or web page into something a pupil can track. Also built into the Magnifier app for printed text.",
+    watch:"Works best on real text. Scanned or photographed worksheets may not convert well, so share typed versions in Showbie where you can.",
+    path:[S,A,"Read & Speak","Accessibility Reader"],
+    steps:["Turn on Accessibility Reader.","Optionally turn on Autoplay so text is read aloud as it opens.","Add it to Control Centre for quick access.","To use: open it from Control Centre, the Accessibility Shortcut or the Speak Screen controller."],
+    works:[["Showbie","Upload typed text rather than photos so Accessibility Reader can reformat it."]],
+    links:[["AbilityNet guide","https://mcmw.abilitynet.org.uk/how-to-make-reading-or-listening-to-content-easier-on-your-iphone-or-ipad-with-accessibility-reader-in-ios-26"]]},
+  liveText:{name:"Live Text with the Camera",level:"all",strand:"Independent Practice",
+    does:"Recognises printed text through the camera so the pupil can select it and have it read aloud.",
+    inclass:"Bridges printed books, labels and worksheets to the read-aloud tools above.",
+    watch:"Lighting and handwriting reduce accuracy. Best with clear print.",
+    path:[S,"General","Language & Region","Live Text"],
+    steps:["Check Live Text is on (it usually is by default).","Make sure Speak Selection is on too.","To use: open Camera, point at the text, tap the text icon, select the words and tap Speak."],
+    works:[],links:[]},
+  textSize:{name:"Larger Text and Bold Text",level:"all",strand:"Workflow: Simple and Safe",
+    does:"Increases text size and weight across apps that support it.",
+    inclass:"A quick win for pupils who squint, lean in or lose their place. Pair with Per-App Settings so it only changes the apps that matter.",
+    watch:"Very large sizes can break some app layouts. Check Showbie and Magma still look right.",
+    path:[S,A,"Display & Text Size"],
+    steps:["Tap Larger Text and drag the slider.","Turn on Bold Text if needed.","For one app only, use Per-App Settings instead."],
+    works:[],links:[]},
+  perApp:{name:"Per-App Settings",level:"all",strand:"Workflow: Simple and Safe",
+    does:"Applies display and reading settings to individual apps rather than the whole iPad.",
+    inclass:"Larger, bolder text in Showbie without making every other app awkward.",
+    watch:"Easy to forget it's set. Note it in the pupil's plan.",
+    path:[S,A,"Per-App Settings"],
+    steps:["Tap Add App and choose the app.","Tap the app name and set the features you want for it."],
+    works:[["Showbie","The most common choice for per-app text size."]],
+    links:[["AbilityNet guide","https://mcmw.abilitynet.org.uk/how-to-apply-accessibility-settings-to-individual-apps-in-ios-26-on-your-iphone-or-ipad"]]},
+  colour:{name:"Colour Tint",level:"some",strand:"Independent Practice",
+    does:"Adds a colour wash over the whole screen.",
+    inclass:"Some pupils report that a tint makes reading on screen more comfortable.",
+    watch:"Evidence that coloured overlays improve reading is weak. Trial it as a comfort adjustment, review after a few weeks, and don't let it replace reading intervention.",
+    path:[S,A,"Display & Text Size","Colour Filters"],
+    steps:["Turn on Colour Filters.","Choose Colour Tint.","Adjust Intensity and Hue with the pupil."],
+    works:[],links:[]},
+  zoom:{name:"Zoom",level:"some",strand:"Independent Practice",
+    does:"Magnifies part or all of the screen.",
+    inclass:"For pupils with low vision who need more than larger text.",
+    watch:"Three-finger gestures confuse younger pupils. Teach them explicitly. Work with your QTVI where one is involved.",
+    path:[S,A,"Zoom"],
+    steps:["Turn on Zoom.","Choose Window Zoom or Full Screen Zoom.","To use: double-tap with three fingers, then drag with three fingers to move around."],
+    works:[],links:[]},
+  magnifier:{name:"Magnifier",level:"some",strand:"Independent Practice",
+    does:"Uses the camera as a magnifying glass, with zoom, contrast and freeze frame.",
+    inclass:"For reading the board, a book or a model at the front without leaving their seat.",
+    watch:"A pupil who regularly can't see the board needs a seating and vision review, not just an app.",
+    path:["Magnifier app"],
+    steps:["Open Magnifier from the Home Screen or App Library.","Add it to the Accessibility Shortcut or Control Centre for quick access.","Tap the shutter to freeze an image and zoom into it."],
+    works:[],links:[]},
+  shortcut:{name:"Accessibility Shortcut",level:"all",strand:"Workflow: Simple and Safe",
+    does:"Switches chosen features on and off with a triple-click of the top or Home button.",
+    inclass:"Lets pupils turn their own support on when they need it. Essential on shared class sets.",
+    watch:"Keep it to one or two features so pupils know what the triple-click does.",
+    path:[S,A,"Accessibility Shortcut"],
+    steps:["Tick the features you want the shortcut to control.","To use: triple-click the top button (or Home button on older iPads)."],
+    works:[],links:[]},
+  dictation:{name:"Dictation",level:"some",strand:"Independent Practice",
+    does:"Turns speech into typed text using the microphone on the keyboard.",
+    inclass:"Gets a pupil's ideas down when transcription is stopping composition. Useful for capturing a first draft or a planning stage.",
+    watch:"Transcription is part of writing. Plan which pieces are dictated and keep handwriting and spelling practice going elsewhere. Pupils need to rehearse sentences first or dictation produces rambling text.",
+    path:[S,"General","Keyboard","Enable Dictation"],
+    steps:["Turn on Enable Dictation.","To use: tap the microphone on the keyboard and speak, saying punctuation such as \"full stop\"."],
+    works:[["Showbie","Pupils can dictate into a text note on their work, then edit."],["Kaligo","Keep Kaligo practice running alongside so transcription still develops."]],
+    links:[]},
+  typing:{name:"Typing Feedback",level:"some",strand:"Feedback",
+    does:"Speaks each word as it's typed and can read out word predictions before the pupil picks one.",
+    inclass:"Helps pupils catch their own spelling and word errors as they write.",
+    watch:"Needs headphones in a quiet classroom.",
+    path:[S,A,"Read & Speak","Typing Feedback"],
+    steps:["Turn on Speak Words.","Turn on Hold to Speak Predictions if the pupil uses predictive text."],
+    works:[],links:[]},
+  predictive:{name:"Predictive text and spell check",level:"some",strand:"Independent Practice",
+    does:"Suggests words as the pupil types and flags misspellings.",
+    inclass:"Reduces the load of spelling for pupils whose spelling is far behind their vocabulary.",
+    watch:"Switch Auto-Correction off for spelling assessments and for pupils who accept the first suggestion without reading it.",
+    path:[S,"General","Keyboard"],
+    steps:["Turn Predictive on or off.","Set Auto-Correction and Check Spelling to suit the pupil and the task."],
+    works:[],links:[]},
+  scribble:{name:"Scribble",level:"all",strand:"Independent Practice",
+    does:"Converts Apple Pencil handwriting in any text box into typed text.",
+    inclass:"Keeps pupils handwriting while producing legible text for others to read. A middle ground between handwriting and dictation.",
+    watch:"Needs a compatible Apple Pencil. Very unclear handwriting won't convert well, which is useful feedback in itself.",
+    path:[S,"Apple Pencil","Scribble"],
+    steps:["Turn on Scribble.","To use: write with Apple Pencil in any text field."],
+    works:[["Kaligo","Pair with Kaligo practice so letter formation still improves."]],
+    links:[]},
+  kaligo:{name:"Kaligo handwriting practice",level:"all",strand:"Feedback",
+    does:"Personalised handwriting practice with Apple Pencil, giving feedback on letter formation as the pupil writes.",
+    inclass:"Short, regular practice for pupils whose handwriting is slow, effortful or hard to read.",
+    watch:"This is practice, not a workaround. Little and often beats long sessions.",
+    path:["Kaligo app"],
+    steps:["Assign practice through Kaligo for the pupil or group.","Build in a short daily slot, not just when there's spare time."],
+    works:[["Kaligo","Charlotte Pindar supports the rollout if you need help getting started."]],
+    links:[]},
+  voiceNotes:{name:"Showbie voice notes",level:"all",strand:"Feedback",
+    does:"Adds recorded audio to an assignment or a pupil's work.",
+    inclass:"Record instructions or a model reading so pupils can replay them. Pupils can record an explanation before writing (oral rehearsal) or as evidence of understanding. Newer feedback features include audio to text and faster playback.",
+    watch:"Keep teacher recordings short. Two sentences beats two minutes. Pupils need headphones to listen back.",
+    path:["Showbie app","Assignment","Voice note"],
+    steps:["Open the assignment or the pupil's work.","Tap the voice note tool and record.","Pin it next to the part of the page it refers to."],
+    works:[["Showbie","Heat maps show you who's replaying instructions, a useful assessment signal."]],
+    links:[]},
+  captions:{name:"Live Captions",level:"some",strand:"Direct Instruction",
+    does:"Shows real-time captions of audio on the iPad, including videos and speech picked up by the microphone.",
+    inclass:"For pupils with hearing loss, or who process spoken language slowly, when watching video or during direct instruction.",
+    watch:"Availability depends on device and language settings, so check it appears on your iPads. Accuracy drops with background noise. Work with your Teacher of the Deaf where one is involved.",
+    path:[S,A,"Live Captions"],
+    steps:["Turn on Live Captions.","To caption speech in the room, tap the microphone button on the captions panel."],
+    works:[],links:[]},
+  mono:{name:"Mono Audio and balance",level:"some",strand:"Workflow: Simple and Safe",
+    does:"Sends all sound to both ears and lets you shift the left/right balance.",
+    inclass:"For pupils with hearing in one ear who'd otherwise miss half of a stereo recording.",
+    watch:"Agree settings with your Teacher of the Deaf or audiology advice.",
+    path:[S,A,"Audio & Visual"],
+    steps:["Turn on Mono Audio.","Adjust Balance if advised."],
+    works:[],links:[]},
+  bgSounds:{name:"Background Sounds",level:"some",strand:"Independent Practice",
+    does:"Plays steady sounds such as rain or balanced noise through headphones to mask distractions.",
+    inclass:"Helps some pupils settle during independent practice in a busy room.",
+    watch:"Trial it and review. Headphones off during direct instruction and talk tasks.",
+    path:[S,A,"Audio & Visual","Background Sounds"],
+    steps:["Turn on Background Sounds.","Choose a sound and set the volume low.","Add it to the Accessibility Shortcut so the pupil can toggle it."],
+    works:[],links:[]},
+  guided:{name:"Guided Access",level:"some",strand:"Workflow: Simple and Safe",
+    does:"Locks the iPad into one app, can disable parts of the screen and set a time limit.",
+    inclass:"For pupils who drift into other apps or tap things they shouldn't during independent work.",
+    watch:"The adult keeps the passcode. If it's greyed out, it's managed centrally: ask your inNOVAtor.",
+    path:[S,A,"Guided Access"],
+    steps:["Turn on Guided Access and set a passcode.","Open the app, then triple-click the top or Home button.","Circle any areas to disable and tap Start."],
+    works:[["Showbie","Lock a pupil into Showbie for the independent task."]],
+    links:[]},
+  classroom:{name:"Apple Classroom (teacher)",level:"all",strand:"Workflow: Simple and Safe",
+    does:"Lets you open an app on every pupil's iPad, lock them into it, view screens and pause the class.",
+    inclass:"The class-wide version of Guided Access. Cuts transition time and keeps everyone in the right place.",
+    watch:"Tell pupils when you're viewing screens. It's for support, not surveillance. Pair it with the \"3, 2, 1 iPads down\" routine.",
+    path:["Classroom app (teacher iPad)"],
+    steps:["Open Classroom and choose your class.","Select pupils and tap Open or Lock in App.","Use Lock to pause screens for direct instruction."],
+    works:[["Showbie","Open Showbie for the whole class in one tap."],["Magma","Lock the class into Magma for the task."]],
+    links:[]},
+  motion:{name:"Reduce Motion",level:"some",strand:"Workflow: Simple and Safe",
+    does:"Cuts down animations and screen movement.",
+    inclass:"For pupils who find moving screens distracting, overwhelming or nauseating.",
+    watch:"Changes how the iPad looks, so tell the pupil what to expect.",
+    path:[S,A,"Motion"],
+    steps:["Turn on Reduce Motion.","Turn off Auto-Play Message Effects and Auto-Play Animated Images if needed."],
+    works:[],links:[]},
+  touch:{name:"Touch Accommodations",level:"some",strand:"Workflow: Simple and Safe",
+    does:"Adjusts how the screen responds: ignores repeated taps, needs a longer hold, or uses the first or last touch.",
+    inclass:"For pupils with tremor or limited fine motor control who trigger the wrong thing.",
+    watch:"Changes how the iPad feels for everyone, so only on the pupil's own device. Involve OT advice where it exists.",
+    path:[S,A,"Touch","Touch Accommodations"],
+    steps:["Turn on Touch Accommodations.","Try Ignore Repeat first, then Hold Duration if needed."],
+    works:[],links:[]},
+  assistive:{name:"AssistiveTouch",level:"some",strand:"Workflow: Simple and Safe",
+    does:"Adds an on-screen button that performs gestures and button presses with a single tap.",
+    inclass:"For pupils who can't manage multi-finger gestures or the physical buttons.",
+    watch:"The floating button can cover content. Pupils can drag it to the edge.",
+    path:[S,A,"Touch","AssistiveTouch"],
+    steps:["Turn on AssistiveTouch.","Customise Top Level Menu to the few actions the pupil needs."],
+    works:[],links:[]},
+  voiceControl:{name:"Voice Control",level:"some",strand:"Workflow: Simple and Safe",
+    does:"Controls the whole iPad by voice: opening apps, tapping, scrolling and typing.",
+    inclass:"Specialist support for pupils with significant physical access needs.",
+    watch:"Needs setup time and a quiet space. Plan it with your SENCo and OT.",
+    path:[S,A,"Voice Control"],
+    steps:["Tap Set Up Voice Control and follow the prompts.","Say \"show names\" or \"show numbers\" to reveal what can be tapped."],
+    works:[],links:[]},
+  liveSpeech:{name:"Live Speech",level:"some",strand:"Assessment",
+    does:"The pupil types and the iPad speaks it aloud.",
+    inclass:"Gives pupils who are non-speaking, selectively mute or anxious about speaking a way to contribute to discussion and answer questions.",
+    watch:"A bridge to participation, not a reason to stop building talk. Agree it with the pupil, family and SENCo.",
+    path:[S,A,"Live Speech"],
+    steps:["Turn on Live Speech and choose a voice.","Add favourite phrases the pupil uses often.","To use: triple-click the top or Home button and type."],
+    works:[["Showbie","Pupils can also record typed or spoken answers as voice notes for you to assess later."]],
+    links:[]},
+  translate:{name:"Apple Translate",level:"some",strand:"Independent Practice",
+    does:"Translates speech, typed text and printed text through the camera.",
+    inclass:"Helps new-to-English pupils understand instructions and key vocabulary in the first weeks.",
+    watch:"Support, not a substitute for teaching English. Check translations of key subject vocabulary, which can be wrong.",
+    path:["Translate app"],
+    steps:["Download the languages needed so it works offline.","Use Conversation mode for short exchanges.","Use the Camera tab for printed text."],
+    works:[["Showbie","Add a voice note in English alongside translated key words so the English model is always there. Feedback can also be translated for families."]],
+    links:[]},
+  rewind:{name:"Rewind the teacher",level:"all",strand:"Direct Instruction",
+    does:"A short recording of your modelling, with your voice and face over it, that pupils can pause and replay during independent practice.",
+    inclass:"Pupils rewind the I do instead of waiting for you, so your time goes to the pupils who need it most. Obvious in maths, and increasingly useful for the foundation skills in writing.",
+    watch:"Follow your school's agreed rewind-the-teacher plan (central Showbie bank, pinned in the lesson, or made in the moment) and the method in the relevant playbook, so the model pupils replay matches what's taught. One step, one model, kept short. Pupils need headphones to listen back.",
+    path:["Showbie app","Assignment","Record and pin"],
+    steps:["Record the model in Showbie so your face and voice sit over the modelling, or use Screen Recording.","If Screen Recording isn't in Control Centre: open Control Centre, tap +, choose Add a Control, then Screen Recording.","Pin the recording to the assignment next to the step it supports.","Teach pupils when to rewind, so it becomes a routine rather than an extra."],
+    works:[["Showbie","Pin it alongside the Pitstop toolkit so help is always on the page."]],
+    links:[]},
+  pitstop:{name:"Pinned scaffolds and the Pitstop toolkit",level:"all",strand:"Independent Practice",
+    does:"Showbie's pinning tool keeps scaffolds, word banks, models and the Pitstop 'what to do when stuck' toolkit visible on the task.",
+    inclass:"Pupils help themselves before putting a hand up, so you can target your support during independent practice.",
+    watch:"Use the trust's Showbie routines and naming conventions so the Pitstop looks the same in every class.",
+    path:["Showbie app","Assignment","Pin"],
+    steps:["Open the assignment.","Add the scaffold or Pitstop toolkit and pin it to the page.","Teach the order pupils use their help in, as set out in your Showbie routines guide."],
+    works:[["Showbie","Pair with a pinned rewind-the-teacher clip."]],
+    links:[]},
+  showAnother:{name:"Show it another way: Clips, Keynote, Freeform",level:"all",strand:"Assessment",
+    does:"Pupils evidence learning through video, audio, images or diagrams instead of extended writing.",
+    inclass:"A barrier in writing no longer hides what a pupil knows. Assess against the same criteria you'd use for a written answer.",
+    watch:"Be clear what you're assessing. If the objective is writing, this isn't the route.",
+    path:["Clips, Keynote or Freeform app"],
+    steps:["Agree the success criteria first.","Model one example of a good recorded answer.","Pupils upload the finished piece to Showbie."],
+    works:[["Showbie","Uploads sit with the rest of the pupil's work in the assignment."],["Magma","The microphone feature lets pupils voice-note their reasoning on a maths question."],["ILP site","Charlotte's Everyone Can Create how-to videos show staff different ways to share learning."]],
+    links:[]},
+  freeform:{name:"Freeform shared boards",level:"all",strand:"Independent Practice",
+    does:"A shared whiteboard where pupils add text, images, drawings and sticky notes together.",
+    inclass:"Gives every pupil in a group a visible role and a way in. Also works for concept maps that break dense reading into something manageable.",
+    watch:"Set roles or areas before the board opens, or the most confident pupils fill it. If sharing doesn't work, check with your inNOVAtor.",
+    path:["Freeform app"],
+    steps:["Create the board and share it with the group.","Set out roles or areas on the board in advance.","Export or screenshot the finished board into Showbie."],
+    works:[],links:[]},
+  organise:{name:"Reminders, Clock timers and Showbie assignments",level:"all",strand:"Workflow: Simple and Safe",
+    does:"Turns tasks, steps and deadlines into visible lists, timers and alerts.",
+    inclass:"For pupils who lose track of what to do next. A Reminders checklist breaks a task into steps; a Clock timer makes time visible.",
+    watch:"One system, not three. Showbie assignments first; Reminders only where a pupil needs steps broken down.",
+    path:["Reminders and Clock apps"],
+    steps:["Create a short checklist in Reminders with the task broken into steps.","Pupils tick each step as they go.","Set a Clock timer for timed tasks."],
+    works:[["Showbie","Assignments already show what's due. Teach pupils to check there first."]],
+    links:[]},
+  voiceOver:{name:"VoiceOver",level:"some",strand:"Direct Instruction",
+    does:"A full screen reader that describes everything on screen and changes how the iPad is controlled.",
+    inclass:"For pupils with significant visual impairment, set up with your QTVI.",
+    watch:"Not for reading difficulties. It changes every gesture, so sighted pupils find it confusing. Use Speak Selection or Speak Screen for reading barriers.",
+    path:[S,A,"VoiceOver"],
+    steps:["Plan set-up and training with your QTVI.","Add VoiceOver to the Accessibility Shortcut so an adult can switch it off quickly."],
+    works:[],links:[]},
+  magma:{name:"Magma Maths follow-up",level:"all",strand:"Assessment",
+    does:"Shows you every pupil's working live and generates personalised follow-up practice.",
+    inclass:"Spot who's secure, who's ready and who has a gap during We Do, then move each group on without holding the class back.",
+    watch:"The follow-up only helps if it's acted on. Build time into the lesson for it.",
+    path:["Magma Maths"],
+    steps:["Set the task in Magma.","Watch responses during guided practice.","Assign the generated follow-up to the pupils who need it."],
+    works:[["Magma","Sign in through Safari to get Launch, Heatmap and Stats. Pupils can use the microphone to voice-note their reasoning."],["Showbie","Non-Magma maths work is uploaded to Showbie."]],
+    links:[]},
+  ttrs:{name:"TT Rock Stars",level:"all",strand:"Independent Practice",
+    does:"Short, regular multiplication fact practice.",
+    inclass:"Builds the fluency that frees up working memory for reasoning. Use heat-map data to direct which facts each pupil works on.",
+    watch:"Little and often. Magma fluency mode is being rolled out and may replace TT Rock Stars, so check your school's current position.",
+    path:["TT Rock Stars"],
+    steps:["Check the heat map for the pupil's weakest facts.","Set targeted practice rather than general play."],
+    works:[],links:[]},
+  mathNotes:{name:"Math Notes",level:"some",strand:"Independent Practice",
+    does:"Solves handwritten calculations in the Calculator or Notes app when you write an equals sign.",
+    inclass:"Removes the calculation load when calculation isn't the learning, for example handling data in science or geography.",
+    watch:"It gives answers. Never use it in maths lessons where calculation is the focus.",
+    path:["Calculator app","Math Notes"],
+    steps:["Open Calculator and tap Math Notes (or use Notes with Apple Pencil).","Write the calculation followed by an equals sign."],
+    works:[],links:[]},
+  readingProgress:{name:"Microsoft Reading Progress",level:"all",strand:"Feedback",
+    does:"Pupils record themselves reading aloud and you get accuracy, fluency and prosody data.",
+    inclass:"Targeted fluency practice with real data on what's improving.",
+    watch:"This builds reading. It's not an access tool, so pair it with read-aloud features elsewhere if the pupil can't access text in other lessons.",
+    path:["Microsoft Teams","Reading Progress"],
+    steps:["Set a Reading Progress assignment at the right level.","Review the errors flagged and feed back on one focus at a time."],
+    works:[],links:[]}
+};
+
+const B = [
+  {id:"decode",text:"They understand it when it's read to them, but can't read it themselves yet",tasks:["reading","maths"],
+    note:"Protect decoding practice in phonics and reading lessons. Use read-aloud tools so the pupil can access learning everywhere else.",
+    f:["speakSel","speakScreen","reader","liveText","rewind"]},
+  {id:"fluency",text:"Reading is slow and effortful, and it's tiring them out",tasks:["reading"],
+    note:"Two jobs here: build fluency directly, and reduce the load while it develops.",
+    f:["readingProgress","speakSel","reader","textSize"]},
+  {id:"busy",text:"The page looks busy, or they keep losing their place",tasks:["reading","maths","physical"],
+    note:"Simplify the page first. Fewer items on screen often helps more than any setting.",
+    f:["reader","textSize","perApp","colour","freeform"]},
+  {id:"see",text:"They can't see the board, book or screen clearly",tasks:["physical","reading"],
+    note:"Check seating and raise vision concerns with home and your SENCo alongside any iPad support.",
+    f:["magnifier","zoom","textSize","shortcut","voiceOver"]},
+  {id:"ideas",text:"Their ideas are bigger than their handwriting or spelling allows",tasks:["writing"],
+    note:"Separate composition from transcription for some tasks, but keep transcription practice going.",
+    f:["dictation","voiceNotes","scribble","typing","predictive"]},
+  {id:"handwriting",text:"Handwriting is slow, tiring or hard to read",tasks:["writing","physical"],
+    note:"Practise and adapt at the same time: Kaligo builds the skill, other tools stop it blocking learning in other subjects.",
+    f:["kaligo","scribble","dictation","touch"]},
+  {id:"spelling",text:"Spelling stops them checking or improving their own writing",tasks:["writing"],
+    note:"Hearing their writing read back is often the fastest way to self-correct.",
+    f:["typing","speakSel","predictive"]},
+  {id:"instructions",text:"They miss or forget spoken instructions",tasks:["listening"],
+    note:"Give instructions in more than one form: said, written and replayable.",
+    f:["rewind","voiceNotes","pitstop","speakSel","captions"]},
+  {id:"model",text:"They can't hold onto the model once I've moved on",tasks:["listening","maths","writing"],
+    note:"Rewind the teacher is the priority quick win here: a replayable model keeps pupils going without waiting for you.",
+    f:["rewind","pitstop","voiceNotes"]},
+  {id:"stuck",text:"They get stuck and wait for an adult",tasks:["focus","maths","writing"],
+    note:"Build the help into the task so pupils can unstick themselves, then check and adapt from what you see.",
+    f:["pitstop","rewind","speakSel"]},
+  {id:"hearing",text:"They struggle to hear clearly in a noisy room",tasks:["listening","physical"],
+    note:"Work with your Teacher of the Deaf where one is involved, and check seating first.",
+    f:["captions","mono","bgSounds"]},
+  {id:"offtask",text:"They drift into other apps or tap things they shouldn't",tasks:["focus"],
+    note:"Tighten the routine before the tech: clear instructions, short tasks, a check-in point, and \"3, 2, 1 iPads down\".",
+    f:["classroom","guided","organise"]},
+  {id:"organise",text:"They lose track of steps, tasks or deadlines",tasks:["focus"],
+    note:"Make the next step visible. A predictable routine does more than any app.",
+    f:["organise","pitstop","guided"]},
+  {id:"settle",text:"Noise or busy screens make it hard for them to settle",tasks:["focus","physical"],
+    note:"Pair with the regulation strategies in the Primary Behaviour Playbook. The iPad is one part of it.",
+    f:["bgSounds","motion","reader"]},
+  {id:"facts",text:"Slow recall of number facts is slowing everything down",tasks:["maths"],
+    note:"Build fluency directly and remove the load when facts aren't the focus.",
+    f:["ttrs","magma","mathNotes"]},
+  {id:"gaps",text:"Gaps in earlier steps mean they can't access today's maths",tasks:["maths"],
+    note:"Find the gap during We Do and act on it the same lesson where you can.",
+    f:["magma","rewind","speakSel"]},
+  {id:"explain",text:"They find it hard to explain their thinking or contribute aloud",tasks:["speaking"],
+    note:"Offer another route in, then build towards speaking to a partner and the class.",
+    f:["voiceNotes","liveSpeech","dictation"]},
+  {id:"show",text:"Writing gets in the way of showing what they know",tasks:["writing","speaking"],
+    note:"Separate what you're assessing from how it's recorded. Same criteria, different route.",
+    f:["showAnother","voiceNotes","dictation"]},
+  {id:"group",text:"Group work leaves them on the edge",tasks:["speaking"],
+    note:"Give a defined role and a visible place to contribute.",
+    f:["freeform","voiceNotes"]},
+  {id:"eal",text:"They're new to English",tasks:["speaking","reading","listening"],
+    note:"Home language can support understanding. Keep the English model visible and audible alongside it.",
+    f:["translate","speakSel","voiceNotes","liveText"]},
+  {id:"motor",text:"Precise taps, gestures or buttons are difficult for them",tasks:["physical"],
+    note:"Involve OT advice where it exists. Start with the smallest change that works.",
+    f:["touch","assistive","dictation","voiceControl"]}
+];
+
+const state = {task:"all", barrier:null, view:"barrier", plan:[], q:""};
+try{ const s = JSON.parse(localStorage.getItem("nova-ipad-plan")||"[]"); if(Array.isArray(s)) state.plan = s.filter(k=>F[k]); }catch(e){}
+function savePlan(){ try{ localStorage.setItem("nova-ipad-plan", JSON.stringify(state.plan)); }catch(e){} }
+
+const $ = id => document.getElementById(id);
+
+function renderChips(){
+  $("chips").innerHTML = TASKS.map(t=>`<button class="chip" data-t="${t.id}" aria-pressed="${state.task===t.id}">${t.label}</button>`).join("");
+}
+function visibleBarriers(){ return B.filter(b=> state.task==="all" || b.tasks.includes(state.task)); }
+function renderBarriers(){
+  const list = visibleBarriers();
+  $("count").textContent = `${list.length} barrier${list.length===1?"":"s"}. Pick the one that sounds most like the pupil.`;
+  $("blist").innerHTML = list.map(b=>{
+    const labels = b.tasks.map(t=>TASKS.find(x=>x.id===t).label).join(", ");
+    return `<li><button class="bbtn" data-b="${b.id}" aria-current="${state.barrier===b.id}">${b.text}<small>${labels}</small></button></li>`;
+  }).join("");
+}
+function card(k, first){
+  const f = F[k];
+  const path = f.path.map(p=>`<span>${p}</span>`).join("<i>›</i>");
+  const works = f.works.length ? `<div class="works">${f.works.map(w=>`<div><b>${w[0]}:</b> ${w[1]}</div>`).join("")}</div>` : "";
+  const links = f.links.length ? `<div class="links">${f.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join("")}</div>` : "";
+  const inPlan = state.plan.includes(k);
+  return `<article class="card${first?" first":""}">
+    ${first?'<span class="firsttag">Try this first</span>':""}
+    <div class="ctop"><div><h3>${f.name}</h3>
+      <div class="meta"><span class="pill ${f.level}">${f.level==="all"?"Useful for all":"Essential for some"}</span><span class="pill">ILP: ${f.strand}</span></div></div>
+      <button class="add" data-add="${k}" aria-pressed="${inPlan}">${inPlan?"In plan":"Add to plan"}</button></div>
+    <p>${f.does}</p>
+    <p><b>In class:</b> ${f.inclass}</p>
+    <div class="path" aria-label="Where to find it">${path}</div>
+    <details><summary>Switch it on</summary><ol>${f.steps.map(s=>`<li>${s}</li>`).join("")}</ol></details>
+    <p class="watch"><b>Watch for:</b> ${f.watch}</p>
+    ${works}${links}
+  </article>`;
+}
+function renderResults(){
+  const b = B.find(x=>x.id===state.barrier);
+  if(!b){
+    $("results").innerHTML = `<div class="empty"><h2>Choose a barrier</h2>
+      Each one gives you a short list of features in the order worth trying.
+      <ol><li>Narrow the list with a task above if it helps.</li><li>Pick the barrier that best describes what you see.</li><li>Add features to a plan, then copy it into Tracker+ or send it to your SENCo.</li></ol></div>`;
+    return;
+  }
+  $("results").innerHTML = `<div class="rhead"><h2>${b.text}</h2><p class="note"><strong>Start here:</strong> ${b.note}</p></div>` + b.f.map((k,i)=>card(k,i===0)).join("");
+}
+function renderAZ(){
+  const q = state.q.trim().toLowerCase();
+  let keys = Object.keys(F).sort((a,b)=>F[a].name.localeCompare(F[b].name));
+  if(state.task!=="all"){
+    const set = new Set(); B.filter(b=>b.tasks.includes(state.task)).forEach(b=>b.f.forEach(k=>set.add(k)));
+    keys = keys.filter(k=>set.has(k));
+  }
+  if(q) keys = keys.filter(k=> (F[k].name+" "+F[k].does+" "+F[k].inclass).toLowerCase().includes(q));
+  $("azlist").innerHTML = keys.length ? keys.map(k=>card(k,false)).join("") : `<div class="empty"><h2>No matches</h2>Try a different word, or set the task filter back to All.</div>`;
+}
+function renderTray(){
+  const n = state.plan.length;
+  $("tray").hidden = n===0;
+  $("traytext").textContent = `${n} feature${n===1?"":"s"} in plan`;
+}
+function planText(){
+  const b = B.find(x=>x.id===state.barrier);
+  let t = "iPad adaptations\n";
+  if(b) t += `Barrier: ${b.text}\n`;
+  t += "\n";
+  state.plan.forEach(k=>{
+    const f = F[k];
+    t += `- ${f.name} (${f.level==="all"?"useful for all":"essential for some"}): ${f.path.join(" > ")}\n  Use: ${f.inclass}\n`;
+  });
+  t += "\nTaught to pupil on: ____\nReview date: ____\nOutcome (keep / change / stop): ____";
+  return t;
+}
+function renderPlan(){
+  $("planlist").innerHTML = state.plan.map(k=>`<li><span>${F[k].name}</span><button data-rm="${k}">Remove</button></li>`).join("");
+  $("plantext").value = planText();
+}
+function renderAll(){
+  renderChips();
+  if(state.view==="barrier"){ renderBarriers(); renderResults(); } else { renderAZ(); }
+  renderTray();
+}
+
+document.addEventListener("click", e=>{
+  const t = e.target.closest("[data-t]");
+  if(t){ state.task = t.dataset.t; if(state.barrier && !visibleBarriers().some(b=>b.id===state.barrier)) state.barrier=null; renderAll(); return; }
+  const b = e.target.closest("[data-b]");
+  if(b){ state.barrier = b.dataset.b; renderBarriers(); renderResults();
+    if(window.innerWidth<900){ $("results").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth", block:"start"}); }
+    else { $("results").scrollTop = 0; }
+    return; }
+  const a = e.target.closest("[data-add]");
+  if(a){ const k=a.dataset.add; const i=state.plan.indexOf(k); if(i>-1) state.plan.splice(i,1); else state.plan.push(k); savePlan();
+    document.querySelectorAll(`[data-add="${k}"]`).forEach(btn=>{ const on=state.plan.includes(k); btn.setAttribute("aria-pressed",on); btn.textContent=on?"In plan":"Add to plan"; });
+    renderTray(); return; }
+  const r = e.target.closest("[data-rm]");
+  if(r){ state.plan = state.plan.filter(k=>k!==r.dataset.rm); savePlan(); renderPlan(); renderAll(); if(!state.plan.length) closeSheet(); return; }
+});
+$("tab-barrier").onclick = ()=>{ state.view="barrier"; $("tab-barrier").setAttribute("aria-selected","true"); $("tab-az").setAttribute("aria-selected","false"); $("view-barrier").hidden=false; $("view-az").hidden=true; $("search").hidden=true; renderAll(); };
+$("tab-az").onclick = ()=>{ state.view="az"; $("tab-az").setAttribute("aria-selected","true"); $("tab-barrier").setAttribute("aria-selected","false"); $("view-barrier").hidden=true; $("view-az").hidden=false; $("search").hidden=false; renderAll(); };
+$("search").oninput = e=>{ state.q = e.target.value; renderAZ(); };
+function openSheet(){ renderPlan(); $("status").textContent=""; $("sheet").hidden=false; $("copy").focus(); }
+function closeSheet(){ $("sheet").hidden=true; $("openplan").focus(); }
+$("openplan").onclick = openSheet;
+$("close").onclick = closeSheet;
+$("sheet").addEventListener("click", e=>{ if(e.target.id==="sheet") closeSheet(); });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape" && !$("sheet").hidden) closeSheet(); });
+$("clear").onclick = ()=>{ state.plan=[]; savePlan(); closeSheet(); renderAll(); };
+$("print").onclick = ()=>{ window.print(); };
+$("copy").onclick = async ()=>{
+  const txt = $("plantext").value;
+  try{ await navigator.clipboard.writeText(txt); $("status").textContent = "Copied. Paste it into Tracker+ or an email."; }
+  catch(err){ const ta=$("plantext"); ta.focus(); ta.select(); try{ document.execCommand("copy"); $("status").textContent="Copied. Paste it into Tracker+ or an email."; }catch(e2){ $("status").textContent="Text selected. Use your device's copy option."; } }
+};
+renderAll();
+</script>
+</body>
+</html>

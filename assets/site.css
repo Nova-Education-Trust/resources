@@ -146,3 +146,10 @@ footer a { color: var(--white); }
   .door, .tile { transition: none; }
   .door:hover, .tile:hover { transform: none; }
 }
+
+/* Extra links on a card (appendices, PDFs) */
+.card .morelinks { display: flex; flex-wrap: wrap; gap: 6px 14px; position: relative; z-index: 2; font-family: var(--heading); font-size: 14px; font-weight: 500; }
+.card .morelinks a { color: var(--plum); }
+/* Subject headings inside an area panel */
+.panel h3.subject { font-family: var(--heading); font-weight: 600; font-size: 20px; color: var(--plum); margin: 24px 0 12px; }
+.panel h3.subject:first-of-type { margin-top: 4px; }

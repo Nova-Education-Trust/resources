@@ -47,7 +47,7 @@ renderHeader("improvement");
   const hint = document.getElementById("hint");
 
   function staffItems(slug) {
-    return sortLiveFirst(CATALOGUE.filter(function (i) { return i.area === slug && i.audience === "staff"; }));
+    return sortLiveFirst(CATALOGUE.filter(function (i) { return inArea(i, slug) && i.audience === "staff"; }));
   }
 
   AREAS.forEach(function (area) {
@@ -80,6 +80,18 @@ renderHeader("improvement");
     const items = staffItems(slug);
     if (!items.length) {
       panel.appendChild(el("div", "empty-state", "Nothing here yet. Resources for this area are on the way."));
+    } else if (items.some(function (i) { return i.subject; })) {
+      /* Group by subject (Curriculum), in the order subjects first appear, with "Other" last */
+      const order = [];
+      items.forEach(function (i) { const k = i.subject || "Other"; if (order.indexOf(k) === -1) order.push(k); });
+      order.sort(function (a, b) { return (a === "Other") - (b === "Other") || a.localeCompare(b); });
+      order.forEach(function (subject) {
+        panel.appendChild(el("h3", "subject", subject));
+        const cards = el("div", "cards");
+        items.filter(function (i) { return (i.subject || "Other") === subject; })
+          .forEach(function (item) { cards.appendChild(buildCard(item, { showArea: false })); });
+        panel.appendChild(cards);
+      });
     } else {
       const cards = el("div", "cards");
       items.forEach(function (item) { cards.appendChild(buildCard(item, { showArea: false })); });
