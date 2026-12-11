@@ -4,7 +4,7 @@ This repository is Nova-Education-Trust/resources. It is published with GitHub P
 
 ## Master copies live in SharePoint
 
-The master copy of every file is kept in SharePoint: **Nova Primary Schools > HTML SHARING**. That folder has exactly the same folders as this repository (`playbooks`, `resources/<area>`, `pupils`, `assets/images`, `assets/videos`, `assets/logos`), so a file's SharePoint folder tells you where it goes here. Keep the two matching: same folder, same file name.
+The master copy of every file is kept in SharePoint: **Nova Primary Schools > HTML SHARING**. That folder has exactly the same folders as this repository (`playbooks`, `resources/<area>`, `pupils`, `safeguarding`, `assets/images`, `assets/videos`, `assets/logos`), so a file's SharePoint folder tells you where it goes here. Keep the two matching: same folder, same file name.
 
 ## Never do these
 
@@ -17,15 +17,20 @@ The master copy of every file is kept in SharePoint: **Nova Primary Schools > HT
 ## Folder structure
 
 ```
-index.html            landing page (renders everything from CATALOGUE)
-CNAME                 do not touch
+index.html               home page: three doors plus "Recently added"
+playbooks.html           Playbooks page
+school-improvement.html  School improvement page: area tiles, staff resources per area
+pupil-tools.html         Pupil resources and tools page
+CNAME                    do not touch
 README.md             short note for staff
 CLAUDE.md             this file
 assets/
+  site.css            shared styles for the four hub pages
+  site.js             LINKS, NAV, AREAS and CATALOGUE, plus the shared menu
   logos/              logos (nova-logo.png)
   images/             photos and pictures used inside pages
   videos/             short clips used inside pages
-playbooks/            full playbooks and standards
+playbooks/            full playbooks only
 resources/<area>/     staff guides, briefings and tools, one folder per area:
   teaching-and-learning/
   curriculum/
@@ -34,14 +39,17 @@ resources/<area>/     staff guides, briefings and tools, one folder per area:
   digital-and-ai/
   early-years/
   leadership/
+  safeguarding/       staff safeguarding CPD and guidance (listed on the site)
 pupils/               pupil-facing tools only (these become Jamf web clips)
+safeguarding/         stand-alone safeguarding tools (see Stand-alone pages)
 ```
 
 Which folder:
 
-- A full playbook or standard goes in `playbooks/`.
-- A staff guide, briefing or staff tool goes in `resources/<area>/`.
+- A full playbook goes in `playbooks/`.
+- A standard, staff guide, briefing or staff tool goes in `resources/<area>/`. For example the Showbie Standard is in `resources/digital-and-ai/`.
 - Anything pupils open themselves goes in `pupils/`.
+- Staff safeguarding CPD or guidance that should be listed goes in `resources/safeguarding/`. A stand-alone safeguarding tool (such as Alex Dixon's triage tool) goes in the top-level `safeguarding/` and is never listed.
 - Pictures used inside a page go in `assets/images/`, short video clips in `assets/videos/`, logos in `assets/logos/`.
 
 Keep a `.gitkeep` in any folder that is empty.
@@ -63,26 +71,50 @@ UK spelling. No em dashes anywhere: use commas, colons, brackets or full stops.
 ## Every HTML page
 
 - Put `<meta name="robots" content="noindex, nofollow">` in its `<head>`.
-- **Staff pages** (everything outside `pupils/`) get a slim plum bar straight after `<body>` linking back to the landing page, using a relative path that works from the page's folder:
+- **Staff pages** in `playbooks/` and `resources/<area>/` get a slim plum bar straight after `<body>` linking back to the hub page they are listed on:
 
   ```html
-  <div style="background:#4d2f48;padding:8px 16px;margin:0;font:500 14px/1.4 Jost,system-ui,-apple-system,'Segoe UI',sans-serif;position:relative;z-index:1000;"><a href="../index.html" style="color:#ffffff;text-decoration:none;">&larr; Back to Nova CPD and Resources</a></div>
+  <div style="background:#4d2f48;padding:8px 16px;margin:0;font:500 14px/1.4 Jost,system-ui,-apple-system,'Segoe UI',sans-serif;position:relative;z-index:1000;"><a href="../playbooks.html" style="color:#ffffff;text-decoration:none;">&larr; Back to Playbooks</a></div>
   ```
 
-  Use `../index.html` from `playbooks/` and `../../index.html` from `resources/<area>/`.
+  From `playbooks/` use `href="../playbooks.html"` and the text "Back to Playbooks". From `resources/<area>/` use `href="../../school-improvement.html#<area>"` (for example `#digital-and-ai`) and the text "Back to School improvement".
 - **Pupil pages** (`pupils/`) do NOT get the back bar, because pupils open them from a home screen button.
 
-## Adding an item to the landing page
+## Stand-alone pages (top-level `safeguarding/`)
 
-The playbook cards, the school improvement area lists and the resource cards are all built from one array called `CATALOGUE` near the top of the script in `index.html`. To add something, add ONE object to that array and nothing else:
+Pages in `safeguarding/` stand on their own, like pupil pages but stricter:
+
+- Do NOT add them to `CATALOGUE` or link to them from any hub page or any other page.
+- Do NOT add the back bar. They must not link to any other page on this site.
+- They still get the noindex tag.
+- Before publishing, check the page only gives guidance: it must not collect, store (including localStorage) or send any information about a child, and must not include named pupils or case details. If it does, stop and say so in the pull request instead of publishing.
+- The content owner is Alex Dixon. Only publish changes she has sent.
+
+## The hub pages
+
+There are four hub pages, all sharing one menu, `assets/site.css` and `assets/site.js`:
+
+- **Home** (`index.html`): three doors (Playbooks, School improvement, Pupil resources and tools) and the three most recently added live items.
+- **Playbooks** (`playbooks.html`): every item with `type: "playbook"`.
+- **School improvement** (`school-improvement.html`): one tile per area in `AREAS`. Choosing a tile shows that area's staff items (any type, including its playbooks). Each area has its own address, for example `school-improvement.html#digital-and-ai`.
+- **Pupil resources and tools** (`pupil-tools.html`): every item with `audience: "pupils"`, with Open and Copy link buttons (for Showbie).
+
+The external links in the top right (staff training YouTube channel, ILP website, Nova Strategy) are set in `LINKS` at the top of `assets/site.js`. A link with an empty `url` is hidden.
+
+Do not hard-code resources into the hub pages. Everything comes from `CATALOGUE`.
+
+## Adding an item to the site
+
+Everything on the hub pages is built from one array called `CATALOGUE` in `assets/site.js`. To add something, add ONE object to that array and nothing else:
 
 ```js
 {
   title: "Phonics Quick Guide",
   href: "resources/curriculum/phonics-quick-guide.html",
   area: "curriculum",          // teaching-and-learning, curriculum, inclusion-and-send,
-                               // behaviour-and-belonging, digital-and-ai, early-years, leadership
-  type: "guide",               // playbook, guide, briefing, tool or standard
+                               // behaviour-and-belonging, digital-and-ai, early-years,
+                               // leadership, safeguarding
+  type: "guide",               // playbook, standard, guide, briefing or tool
   audience: "staff",           // staff or pupils
   description: "One or two plain-English sentences.",
   version: "1.0",              // or ""
@@ -90,16 +122,18 @@ The playbook cards, the school improvement area lists and the resource cards are
 }
 ```
 
-- `playbook` and `standard` items show in the Playbooks section; other types show in Resources and tools.
-- Every item shows under its area in School improvement.
-- `audience: "pupils"` items also show under the Pupil tools filter.
+- `type: "playbook"` items show on the Playbooks page and under their area on School improvement.
+- Every other `audience: "staff"` item shows under its area on School improvement.
+- `audience: "pupils"` items show on Pupil resources and tools.
+- Nothing from the top-level `safeguarding/` folder is ever added.
 - When a "soon" item goes live, change `status` to `"live"` and fill in `href`.
 
 ## Live addresses
 
 A file's live address is the site address plus its path in the repository, for example:
 
-- https://ilp.novaeducationtrust.net/playbooks/showbie-standard.html
+- https://ilp.novaeducationtrust.net/resources/digital-and-ai/showbie-standard.html
+- https://ilp.novaeducationtrust.net/playbooks/vulnerable-pupils-and-belonging.html
 - https://ilp.novaeducationtrust.net/resources/inclusion-and-send/send-curriculum-adaptations.html
 - https://ilp.novaeducationtrust.net/pupils/colourful-semantics.html
 
@@ -107,6 +141,6 @@ A file's live address is the site address plus its path in the repository, for e
 
 - Check every `href` in `CATALOGUE` points to a file that exists, and that the logo loads.
 - Check no file is over 50MB.
-- Check the landing page at laptop width (1280px) and iPad width (820px).
+- Check the four hub pages at laptop width (1280px) and iPad width (820px).
 - Confirm `CNAME` is unchanged (`git diff main -- CNAME` shows nothing).
 - After moving or renaming a file, search every HTML file for links to the old path and fix them.

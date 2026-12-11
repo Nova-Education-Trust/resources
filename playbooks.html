@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Playbooks | Nova CPD and Resources</title>
+<meta name="description" content="CPD, playbooks, staff resources and pupil tools for Nova Education Trust primary schools.">
+<link rel="icon" type="image/png" href="assets/logos/nova-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-header"></header>
+<main id="main">
+  <section class="pagehead">
+    <div class="wrap">
+      <p class="eyebrow">For everyone</p>
+      <h1>Playbooks</h1>
+      <p class="lede">What we have aligned across Nova primary schools, and why. Playbooks are a starting point, not a script: shared principles and a strong evidence base that each school makes its own.</p>
+    </div>
+  </section>
+  <section class="block">
+    <div class="wrap">
+      <div class="cards" id="playbook-list"></div>
+      <p class="hint">Looking for a standard, guide or staff tool? They are in <a href="school-improvement.html">School improvement</a>, under each area.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p class="motto">Teamwork. Innovation. Results. To transform lives.</p>
+    <p>Some links open Nova SharePoint and need a Nova sign-in.</p>
+    <p>Nova Education Trust, Primary School Improvement</p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+<script>
+renderHeader("playbooks");
+(function () {
+  const host = document.getElementById("playbook-list");
+  sortLiveFirst(CATALOGUE.filter(function (i) { return i.type === "playbook"; }))
+    .forEach(function (item) { host.appendChild(buildCard(item)); });
+})();
+</script>
+</body>
+</html>
